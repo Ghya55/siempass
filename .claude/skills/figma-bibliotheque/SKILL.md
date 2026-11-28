@@ -9,13 +9,14 @@ description: Organisation du fichier Figma de SiemPass (pages, variables, compos
 |---|---|
 | `00 · Fondations` | Variables, styles de texte, grilles, icônes |
 | `01 · Composants · Site` | Composants du site public |
-| `02 · Composants · Back-office` | Section `v3 · Thème · Back-office` : les composants officiels du back-office. Section `Ancien style (v1) · …` : composants encore utilisés par le scanner, la fiche /p et les écrans non refaits ; jamais pour un nouvel écran |
+| `02 · Composants · Back-office` | Section `v3 · Thème · Back-office` : les composants officiels du back-office. Section `Partenaire · mobile (marque du site)` : scanner et fiche /p, écrans mobiles vus par les partenaires, aux couleurs du site ; jamais pour un écran du back-office |
 | `10+ · Site · <Feature>` | Écrans du site, une page par grosse feature (`10 · Site · Lieux`) |
-| `50+ · BO · <Feature>` | Écrans du back-office (Partenaires, Venues, Events, Passes, Sales). Les écrans v3 n'ont pas de suffixe ; un cadre suffixé `· ancien style` attend sa déclinaison v3 |
+| `49 · BO · Connexion` | Écran de connexion (hors coque) |
+| `50+ · BO · <Feature>` | Écrans du back-office, tous en v3 : `50` Partenaires (et, en bas de page, le scanner et la fiche /p), `51` Venues, `52` Events, `53` Passes, `54` Sales, `55` Documentation, `56` Artists |
 | `90 · Essais` | Essais visuels, un cadre par essai, jamais de vrai composant |
 | `99 · Archive` | Versions remplacées (`· v1`), écrans et composants, marquées, jamais supprimées |
 Des composants partagés par les deux produits (boutons de base, champs) vivent dans `01` et sont réutilisés dans `02`.
-Plusieurs composants portent le même nom dans les deux sections de `02` (AdminSidebar, PartnerRow, FormAlert…) : toujours prendre celui de la section v3.
+Un seul nom existe encore deux fois dans `02` : `DetailItem` (v3, et celui de la fiche /p dans la section mobile). Une modale = `DialogOverlay` + `Dialog` par-dessus l'écran ; un panneau = `SidePanel` dans le slot `panel`, une seule action principale par panneau.
 Un écran du back-office = un cadre 1440 contenant une instance `AdminShell` ; la page va dans le slot `content`, un panneau latéral dans le slot `panel` (`hasPanel`). L'entrée active du menu se règle sur l'`AdminSidebar` imbriqué.
 
 ## Variables
