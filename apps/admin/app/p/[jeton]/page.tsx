@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,9 +16,6 @@ export const metadata: Metadata = {
   description: "Your SiemPass partner page.",
 };
 
-/** La fiche se lit en base à chaque ouverture : le back-office vient peut-être de la changer. */
-export const dynamic = "force-dynamic";
-
 type ProprietesPage = {
   readonly params: Promise<{ readonly jeton: string }>;
 };
@@ -28,7 +26,7 @@ type ProprietesPage = {
  * Tous les champs sont en lecture seule, l'avantage compris (PART-6, DEMO-5) : pas un seul
  * `input` sur cet écran, et c'est la règle, pas un oubli.
  */
-export default async function FichePartenairePage({ params }: ProprietesPage) {
+async function FichePartenaireContenu({ params }: ProprietesPage) {
   const { jeton } = await params;
   const partenaire = await lirePartenaireParJeton(jeton);
 
@@ -83,5 +81,15 @@ export default async function FichePartenairePage({ params }: ProprietesPage) {
         </Link>
       </main>
     </div>
+  );
+}
+
+/* Lue en base à chaque affichage, derrière `<Suspense>` : rien n'est pré-rendu ni mis en cache.
+   FIGMA-MANQUANT: pas d'état de chargement dessiné pour cet écran ; rien ne s'affiche en attendant. */
+export default function FichePartenairePage(props: ProprietesPage) {
+  return (
+    <Suspense fallback={null}>
+      <FichePartenaireContenu {...props} />
+    </Suspense>
   );
 }

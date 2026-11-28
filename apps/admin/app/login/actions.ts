@@ -1,6 +1,6 @@
 "use server";
 
-import { creerClientAdmin } from "../lib/supabase-serveur";
+import { creerClientAdmin } from "@/app/lib/supabase-serveur";
 
 export type SaisieConnexion = {
   readonly adresse: string;

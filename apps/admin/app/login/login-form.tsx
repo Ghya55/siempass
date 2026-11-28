@@ -2,10 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type FC } from "react";
-import { Button } from "../components/button";
-import { Field } from "../components/field";
-import { FormAlert } from "../components/form-alert";
-import { CHEMIN_APRES_CONNEXION } from "../lib/chemins";
+import { Button } from "@/app/components/button";
+import { Field } from "@/app/components/field";
+import { FormAlert } from "@/app/components/form-alert";
+import { CHEMIN_APRES_CONNEXION } from "@/app/lib/chemins";
 import { seConnecter } from "./actions";
 import styles from "./page.module.css";
 

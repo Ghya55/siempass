@@ -22,6 +22,22 @@ jobs:
       - run: npm ci
       - run: npm run check
 
+  navigation:
+    name: Navigation du back-office (Playwright)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+        working-directory: apps/admin
+      # Build de production servi face à un faux Supabase local (apps/admin/e2e) : ni base, ni
+      # compte, ni réseau. Prouve qu'un appui du menu affiche l'écran avant les données.
+      - run: npm run test:e2e -w @siempass/admin
+
   migrations:
     name: Migrations sur base jetable
     runs-on: ubuntu-latest
