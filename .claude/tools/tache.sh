@@ -2,7 +2,8 @@
 # tache.sh — le mécanique git d'une tâche, zéro token.
 #   tache.sh etat                          PR ouvertes et leurs fichiers, derniers merges, ce qui attend Ghya
 #   tache.sh debut <type>/<slug>           nouvelle branche depuis origin/staging (feat|fix|design|spec|chore)
-#   tache.sh livrer "<titre>" [desc.md]    rebase sur staging, contrôles, push, PR, attente de la CI, merge
+#   tache.sh livrer "<titre>" [desc.md]    rebase sur staging, contrôles, push, PR, attente de la CI, merge,
+#                                          puis attente de la CI de staging (migrations appliquées)
 #   tache.sh prod --demande-par-ghya       promeut staging vers main (production) : seulement sur demande de Ghya
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
@@ -25,7 +26,11 @@ pr_de() { # $1 = branche, $2 = base → numéro de la PR ouverte, vide sinon
 }
 
 attendre_ci() { # $1 = numéro de PR ; vrai si tout est vert ou s'il n'y a pas de CI
-  local sha; sha="$(api "repos/$REPO/pulls/$1" --jq .head.sha)"
+  attendre_checks "$(api "repos/$REPO/pulls/$1" --jq .head.sha)"
+}
+
+attendre_checks() { # $1 = sha ; vrai si tous ses contrôles sont verts ou s'il n'y en a pas
+  local sha="$1"
   sleep 20
   for _ in $(seq 1 120); do
     local etat; etat="$(api "repos/$REPO/commits/$sha/check-runs?per_page=100" --jq '
@@ -34,7 +39,7 @@ attendre_ci() { # $1 = numéro de PR ; vrai si tout est vert ou s'il n'y a pas d
       elif ([.check_runs[] | select(.conclusion as $c | ["success","skipped","neutral"] | index($c) | not)] | length) > 0 then "rouge"
       else "vert" end')"
     case "$etat" in
-      aucune) echo "· pas de CI sur cette PR"; return 0 ;;
+      aucune) echo "· pas de CI sur ce commit"; return 0 ;;
       vert) echo "· CI verte"; return 0 ;;
       rouge) api "repos/$REPO/commits/$sha/check-runs" --jq '.check_runs[] | select(.conclusion != "success") | "  ✗ \(.name) : \(.html_url)"'; return 1 ;;
     esac
@@ -82,10 +87,15 @@ case "${1:-}" in
     elif [ -n "$desc" ]; then api -X PATCH "repos/$REPO/pulls/$pr" -f body="$body" >/dev/null; fi
     echo "· PR #$pr : https://github.com/$REPO/pull/$pr"
     attendre_ci "$pr" || die "CI rouge sur #$pr : corrige, commite, relance livrer"
-    api -X PUT "repos/$REPO/pulls/$pr/merge" -f merge_method=squash -f commit_title="$title (#$pr)" >/dev/null \
+    fusion="$(api -X PUT "repos/$REPO/pulls/$pr/merge" -f merge_method=squash -f commit_title="$title (#$pr)" --jq .sha)" \
       || die "merge refusé (conflit arrivé entre-temps ?) : relance livrer"
     git push -q origin --delete "$branch" 2>/dev/null || true
     echo "✓ #$pr mergée dans $BASE"
+    # Le merge déclenche la CI de staging, dont l'application des migrations à la base réelle :
+    # tant qu'elle n'est pas verte, le code est en ligne sans ses tables (panne du 28/11, #42).
+    attendre_checks "$fusion" \
+      || die "#$pr est mergée mais la CI de $BASE est rouge ou annulée : migrations peut-être non appliquées. Relance le job en échec (gh api -X POST repos/$REPO/actions/runs/<id>/rerun-failed-jobs) et vérifie avant d'annoncer la livraison"
+    echo "✓ $BASE à jour : migrations appliquées"
     ;;
   prod)
     [ "${2:-}" = "--demande-par-ghya" ] || die "la mise en prod se fait seulement sur demande explicite de Ghya"
