@@ -19,6 +19,8 @@ export type EventsScreenProps = {
   chargementEchoue: boolean;
   /** Adresse du compte connecté, affichée dans la barre latérale. */
   adresseConnectee: string;
+  /** Prénom du compte connecté, pour l'avatar de l'en-tête ; `null` s'il n'a pas de profil. */
+  prenomConnecte: string | null;
 };
 
 type Panneau =
@@ -35,6 +37,7 @@ export const EventsScreen: FC<EventsScreenProps> = ({
   lieux,
   chargementEchoue,
   adresseConnectee,
+  prenomConnecte,
 }) => {
   const router = useRouter();
   const [panneau, setPanneau] = useState<Panneau>(PANNEAU_FERME);
@@ -82,7 +85,7 @@ export const EventsScreen: FC<EventsScreenProps> = ({
 
   return (
     <AdminShell
-      adresse={adresseConnectee}
+      adresse={adresseConnectee} prenom={prenomConnecte}
       panneau={
         <>
           {panneau.etat === "creation" && (

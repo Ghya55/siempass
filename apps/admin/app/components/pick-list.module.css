@@ -26,7 +26,8 @@
   width: 100%;
   overflow: clip;
   border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-control);
+  /* Une boîte, pas un contrôle : dans la coque, `radius/control` est une pilule (999). */
+  border-radius: var(--radius-field);
   background: var(--color-surface-default);
 }
 

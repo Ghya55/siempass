@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { lireCompteConnecte } from "../lib/compte";
 import { creerClientAdmin } from "../lib/supabase-serveur";
 import { SalesScreen } from "./sales-screen";
 import { statutDeLaVente, type VenteAffichee } from "./vente";
@@ -14,7 +15,7 @@ export const dynamic = "force-dynamic";
 /* PASS-1 : lecture seule. Aucune action de cette page n'écrit dans la base (PASS-17). */
 export default async function SalesPage() {
   const supabase = await creerClientAdmin();
-  const { data: session } = await supabase.auth.getUser();
+  const compte = await lireCompteConnecte(supabase);
 
   const [ventes, partenaires, offres] = await Promise.all([
     /* PASS-2 : toutes les ventes, du plus récent au plus ancien. */
@@ -44,6 +45,6 @@ export default async function SalesPage() {
   }
 
   return (
-    <SalesScreen adresseConnectee={session.user?.email ?? ""} chargementEchoue={erreur !== null} ventes={affichees} />
+    <SalesScreen adresseConnectee={compte.adresse} prenomConnecte={compte.prenom} chargementEchoue={erreur !== null} ventes={affichees} />
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PARAMETRE_PARTENAIRE } from "../lib/chemins";
+import { lireCompteConnecte } from "../lib/compte";
 import { creerClientAdmin } from "../lib/supabase-serveur";
 import { COLONNES_DU_LIEU, type Lieu, type PartenaireDuLieu } from "./lieu";
 import { VenuesScreen } from "./venues-screen";
@@ -21,7 +22,7 @@ export default async function VenuesPage({ searchParams }: VenuesPageProps) {
   const filtre = parametres[PARAMETRE_PARTENAIRE];
 
   const supabase = await creerClientAdmin();
-  const { data: session } = await supabase.auth.getUser();
+  const compte = await lireCompteConnecte(supabase);
 
   /* Ordre du tableau : le plus récent d'abord ; partenaires par prénom (validés par Ghya le
      15/11). */
@@ -46,7 +47,7 @@ export default async function VenuesPage({ searchParams }: VenuesPageProps) {
 
   return (
     <VenuesScreen
-      adresseConnectee={session.user?.email ?? ""}
+      adresseConnectee={compte.adresse} prenomConnecte={compte.prenom}
       erreurChargement={erreur === null ? null : erreur.message}
       lieux={lieux}
       partenaireFiltre={partenaireFiltre}

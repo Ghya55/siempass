@@ -17,7 +17,9 @@ export const metadata: Metadata = {
  */
 export default function LoginPage() {
   return (
-    <main className={styles.page}>
+    /* Hors coque, mais dans la portée du thème : « Field » et « Button » lisent ses variables.
+       FIGMA-MANQUANT: l'écran de connexion n'est dessiné ni dans « BO v3 » ni ailleurs. */
+    <main className={styles.page} data-theme-scope="back-office">
       <section className={styles.carte}>
         <header className={styles.entete}>
           <span className={styles.marque}>SiemPass</span>
