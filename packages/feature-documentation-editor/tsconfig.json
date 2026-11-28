@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    /* Seule exception au socle : les types publics de BlockNote 0.57 ne compilent pas sous
+       `exactOptionalPropertyTypes` (`isToggleable?` du titre, `extensions` des styles, éditeur
+       contre menus). L'option reste active partout ailleurs ; ce paquet ne s'expose qu'à travers
+       `editor.d.ts` et `src/blocs.ts`, vérifiés sous les règles strictes par l'app qui les lit. */
+    "exactOptionalPropertyTypes": false
+  },
+  "include": ["**/*.ts", "**/*.tsx", "css-modules.d.ts"],
+  "exclude": ["node_modules"]
+}
