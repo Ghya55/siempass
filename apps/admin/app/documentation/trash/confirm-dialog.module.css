@@ -1,0 +1,34 @@
+/* FIGMA-MANQUANT: boîte non dessinée ; surfaces du thème « BO v3 ». */
+.dialog {
+  max-width: 360px;
+  padding: var(--space-lg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  box-shadow: 0 16px 40px 0 var(--shadow-card);
+  color: var(--text-primary);
+}
+
+.dialog::backdrop {
+  background: var(--shadow-shell);
+}
+
+.question {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-family-text);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.detail {
+  margin: 0 0 var(--space-lg);
+  color: var(--text-muted);
+  font-size: var(--font-size-md);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}

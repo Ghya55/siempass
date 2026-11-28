@@ -1,0 +1,4 @@
+/* La place de l'éditeur pendant son chargement : la page ne saute pas à son arrivée. */
+.chargement {
+  min-height: 240px;
+}

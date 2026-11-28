@@ -1,0 +1,51 @@
+/* L'éditeur habillé par le thème du back-office (`packages/tokens/back-office.css`) : chaque
+   couleur de BlockNote reçoit une variable de la coque, en clair comme en sombre, sans valeur en
+   dur. `[data-color-scheme]` : plus précis que la règle sombre de la librairie
+   (`.bn-root[data-color-scheme=dark]`), quelle que soit l'ordre des feuilles.
+
+   FIGMA-MANQUANT: éditeur non dessiné (décision du 28/11) ; les correspondances ci-dessous sont un
+   choix de placeholder, à revoir par Alex. */
+.editeur :global(.bn-root[data-color-scheme]) {
+  --bn-font-family: var(--font-family-text);
+  --bn-border-radius: var(--space-xs);
+  --bn-border-radius-small: var(--space-2xs);
+  --bn-border-radius-medium: var(--space-xs);
+  --bn-border-radius-large: var(--radius-item);
+
+  --bn-colors-editor-text: var(--text-primary);
+  --bn-colors-editor-background: var(--surface-page);
+  --bn-colors-menu-text: var(--text-primary);
+  --bn-colors-menu-background: var(--surface-raised);
+  --bn-colors-tooltip-text: var(--text-primary);
+  --bn-colors-tooltip-background: var(--surface-sunken);
+  --bn-colors-hovered-text: var(--text-primary);
+  --bn-colors-hovered-background: var(--surface-hover);
+  --bn-colors-selected-text: var(--accent-on);
+  --bn-colors-selected-background: var(--accent-bg);
+  --bn-colors-disabled-text: var(--text-muted);
+  --bn-colors-disabled-background: var(--surface-sunken);
+  --bn-colors-shadow: var(--shadow-card);
+  --bn-colors-border: var(--border-subtle);
+  --bn-colors-side-menu: var(--text-muted);
+}
+
+.editeur :global(.bn-editor) {
+  min-height: 240px;
+}
+
+/* Lien et code en ligne : couleurs du thème. */
+.editeur :global(.bn-editor a) {
+  color: var(--accent-text);
+}
+
+.editeur :global(.bn-editor code) {
+  padding: 1px var(--space-2xs);
+  border-radius: var(--space-2xs);
+  background: var(--surface-sunken);
+}
+
+
+/* La case de « To-do list » : l'accent du thème plutôt que le bleu du navigateur. */
+.editeur :global(.bn-editor input[type="checkbox"]) {
+  accent-color: var(--accent-bg);
+}

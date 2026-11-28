@@ -1,0 +1,37 @@
+/* FIGMA-MANQUANT: lignes non dessinées ; carte et lignes du tableau des pages de liste. */
+.liste {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  list-style: none;
+}
+
+.ligne {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  min-height: 52px;
+  padding: var(--space-xs) var(--space-md);
+  color: var(--text-muted);
+}
+
+.ligne + .ligne {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.nom {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: var(--font-size-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

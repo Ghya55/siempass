@@ -1,0 +1,55 @@
+/* FIGMA-MANQUANT: indicateur non dessiné ; texte discret, couleurs du thème. */
+.etat,
+.echec {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+}
+
+.etat {
+  color: var(--text-muted);
+}
+
+.echec {
+  color: var(--text-primary);
+}
+
+.echec svg {
+  color: var(--color-status-danger-fg);
+}
+
+.reessayer {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent-text);
+  font-family: var(--font-family-text);
+  font-size: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.reessayer:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.roue {
+  animation: tourner 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roue {
+    animation: none;
+  }
+}
+
+@keyframes tourner {
+  to {
+    transform: rotate(360deg);
+  }
+}

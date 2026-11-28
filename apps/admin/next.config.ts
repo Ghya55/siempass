@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   // c'est Next qui les transpile, comme le reste de l'app.
   transpilePackages: [
     "@siempass/db",
+    "@siempass/feature-documentation-editor",
     "@siempass/feature-venue-page",
     "@siempass/site-header",
     "@siempass/tokens",

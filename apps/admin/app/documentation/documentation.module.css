@@ -1,0 +1,45 @@
+/* FIGMA-MANQUANT: écrans de Documentation non dessinés (décision du 28/11) ; marges et titre des
+   pages de liste (`pageHeader`, 263:119), sur la surface de la coque. */
+.page {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--space-md);
+  align-items: flex-start;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 28px var(--space-xl) var(--space-xl);
+}
+
+.titre {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.texte {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-md);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.erreur {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-field);
+  background: var(--status-neutral-bg);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.lien {
+  color: var(--accent-text);
+  font-weight: 500;
+}
