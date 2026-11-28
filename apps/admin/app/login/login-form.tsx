@@ -4,17 +4,14 @@ import { useRouter } from "next/navigation";
 import { useState, type FC } from "react";
 import { Button } from "../components/button";
 import { Field } from "../components/field";
+import { FormAlert } from "../components/form-alert";
 import { CHEMIN_APRES_CONNEXION } from "../lib/chemins";
 import { seConnecter } from "./actions";
 import styles from "./page.module.css";
 
 /**
- * Formulaire de connexion du back-office.
- *
- * FIGMA-MANQUANT: aucun écran de connexion n'existe dans le fichier Figma — DEMO-4 et DEMO-20
- * en interdisaient un jusqu'à la décision du 10/11. Rendu volontairement sobre, avec les
- * composants `Field` et `Button` existants et les variables de `@siempass/tokens` : rien n'est
- * inventé au-delà du strict nécessaire. Attend Alex.
+ * Formulaire de connexion du back-office (350:2863 ; refus 350:2937, champs vides 350:2972, envoi
+ * en cours 350:3012).
  */
 export const LoginForm: FC = () => {
   const router = useRouter();
@@ -42,7 +39,7 @@ export const LoginForm: FC = () => {
 
   return (
     <form
-      className={styles.formulaire}
+      className={styles.form}
       noValidate
       onSubmit={(evenement) => {
         evenement.preventDefault();
@@ -69,13 +66,9 @@ export const LoginForm: FC = () => {
         onChange={setMotDePasse}
         value={motDePasse}
       />
-      {/* Le refus porte sur le couple, pas sur un champ : il s'affiche sous le formulaire et non
-          sous une saisie, pour ne pas désigner laquelle serait fautive. */}
-      {erreur !== null && (
-        <p aria-live="polite" className={styles.erreur} role="status">
-          {erreur}
-        </p>
-      )}
+      {/* Le refus porte sur le couple, pas sur un champ : une alerte sous les deux saisies, pour
+          ne pas désigner laquelle serait fautive. */}
+      {erreur !== null && <FormAlert message={erreur} />}
       <Button disabled={enCours} label="Sign in" tone="primary" type="submit" />
     </form>
   );

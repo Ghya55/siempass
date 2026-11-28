@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useState, type FC } from "react";
 import { CircleAlert, Plus, Ticket } from "lucide-react";
-import type { EtatBadge } from "../components/badge";
 import { AdminListPage, AdminShell } from "../components/admin-shell";
 import { Button } from "../components/button";
 import { EmptyState } from "../components/empty-state";
@@ -11,6 +10,7 @@ import { PageHeader } from "../components/page-header";
 import { TableCard } from "../components/table-card";
 import { PassTicket, type PassTicketState } from "../components/pass-ticket";
 import type { ResultatEcriture } from "../lib/ecriture";
+import type { EtatAffiche } from "../lib/etat";
 import { enregistrerOffre, retourEnBrouillon } from "./actions";
 import {
   etatAffiche,
@@ -43,7 +43,7 @@ type Panneau =
 
 const PANNEAU_FERME: Panneau = { etat: "ferme" };
 
-const VARIANTE: Record<EtatBadge, PassTicketState> = {
+const VARIANTE: Record<EtatAffiche, PassTicketState> = {
   brouillon: "brouillon",
   "en ligne": "enLigne",
   termine: "termine",

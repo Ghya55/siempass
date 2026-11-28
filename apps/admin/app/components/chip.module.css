@@ -1,21 +1,45 @@
-/* Relevé sur 234:470 : 32 px de haut, pilule, l'actif en accent atténué. */
+/* Figma `Chip` (332:646), selected=false (332:642). */
 .chip,
-.chipChoisi {
-  padding: 6px var(--space-sm);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-default);
-  color: var(--color-text-default);
+.chipSelected {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 var(--space-sm);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  color: var(--text-primary);
   font-family: var(--font-family-text);
   font-size: var(--font-size-sm);
-  font-weight: 600;
-  line-height: 1.4;
+  font-weight: 500;
+  line-height: normal;
   white-space: nowrap;
   cursor: pointer;
+  outline: none;
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
-.chipChoisi {
-  border-color: var(--color-accent-default);
-  background: var(--color-accent-subtle);
-  color: var(--color-text-accent);
+/* selected=true (332:644). */
+.chipSelected {
+  border-color: var(--accent-text);
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+}
+
+/* FIGMA-MANQUANT: ni survol ni focus dessinés. Focus : l'anneau et le halo du bouton (284:428). */
+.chip:focus-visible,
+.chipSelected:focus-visible {
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px var(--focus-halo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .chipSelected {
+    transition: none;
+  }
 }

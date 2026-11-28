@@ -53,12 +53,11 @@
   outline: none;
 }
 
-/* FIGMA-MANQUANT: le champ multiligne n'est pas dessiné dans « BO v3 ». Même habillage, hauteur
-   d'avant, marge intérieure verticale pour que le texte ne colle pas au bord. */
+/* kind=multiline (333:758) : 96 px, 10 px au-dessus et au-dessous du texte, interligne de 20 px. */
 .multiligne {
-  height: 88px;
+  height: 96px;
   padding: 10px 14px;
-  line-height: 1.45;
+  line-height: 20px;
   resize: vertical;
 }
 
@@ -72,14 +71,19 @@
   border-color: var(--status-danger-text);
 }
 
-.cadreListe {
+.cadre {
   position: relative;
   width: 100%;
 }
 
-/* kind=select (284:533) : 10 px à droite du chevron, dont la place est réservée. */
-.liste {
+/* kind=select (284:533) et kind=date (333:646) : 10 px à droite de l'icône de 20 px, dont la
+   place est réservée. */
+.liste,
+.date {
   padding-right: calc(10px + 20px + var(--space-2xs));
+}
+
+.liste {
   appearance: none;
   cursor: pointer;
 }
@@ -89,7 +93,8 @@
   color: var(--text-muted);
 }
 
-.chevron {
+/* `icon` (284:535, 333:649) : chevron ou calendrier, en `text/muted`. */
+.icone {
   position: absolute;
   top: 50%;
   right: 10px;
@@ -99,31 +104,49 @@
   pointer-events: none;
 }
 
+/* kind=date : le bouton natif du sélecteur prend la place de l'icône du Figma et s'efface ; il
+   reste la cible du clic. Sans ce bouton (Firefox), le navigateur garde son icône : la nôtre
+   n'est pas affichée. */
+.iconeDate {
+  display: none;
+}
+
+@supports selector(::-webkit-calendar-picker-indicator) {
+  .iconeDate {
+    display: inline-flex;
+  }
+
+  .date::-webkit-calendar-picker-indicator {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    transform: translateY(-50%);
+    opacity: 0;
+    cursor: pointer;
+  }
+}
+
+/* kind=photo (333:804) : zone en pointillé de 120 px, icône de 20 px puis l'invite. */
 .photo {
   display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 88px;
-  padding: var(--space-sm);
+  height: 120px;
+  padding: 0 14px;
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-field);
   background: var(--surface-sunken);
   color: var(--text-muted);
   font-size: 14px;
-  line-height: 1.45;
-  text-align: center;
-}
-
-/* `errorRow` (284:502) : icône de 16 px et message de 13 px, en `status/danger-text`. */
-.erreur {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  margin: 0;
-  color: var(--status-danger-text);
-  font-size: var(--font-size-sm);
   line-height: normal;
+  text-align: center;
 }
 
 @media (prefers-reduced-motion: reduce) {

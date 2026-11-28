@@ -2,16 +2,17 @@
 
 import type { FC } from "react";
 import { Calendar, Clock, MapPin, QrCode } from "lucide-react";
-import { Badge, type EtatBadge } from "./badge";
+import { StatusPill, type StatusPillProps } from "./status-pill";
 import styles from "./pass-ticket.module.css";
 
 /* Variant `state` du Figma : brouillon, enLigne, termine. */
 export type PassTicketState = "brouillon" | "enLigne" | "termine";
 
-const BADGE: Record<PassTicketState, EtatBadge> = {
-  brouillon: "brouillon",
-  enLigne: "en ligne",
-  termine: "termine",
+/* La pastille du talon : « Ended » est un pass en ligne dont la date fixe est passée (CAT-20). */
+const PASTILLE: Record<PassTicketState, StatusPillProps> = {
+  brouillon: { tone: "neutral", label: "Draft" },
+  enLigne: { tone: "success", label: "Live" },
+  termine: { tone: "warning", label: "Ended" },
 };
 
 const CLASSE: Record<PassTicketState, string | undefined> = {
@@ -36,7 +37,8 @@ export type PassTicketProps = {
 /* Figma `PassTicket` (235:501) : la carte d'un pass du catalogue, en forme de billet. La tête
    porte nom, prix et validité ; le talon, détaché par une perforation, le contenu et l'état.
    Le billet garde les couleurs du site, identiques en clair et en sombre (décision prise) :
-   `data-theme-scope="site"` en fait un îlot « site » dans la coque (voir globals.css). */
+   `data-theme-scope="site"` en fait un îlot « site » dans la coque (voir globals.css). Seule la
+   `StatusPill` suit le thème du back-office : ses variables ne sont pas celles du site. */
 export const PassTicket: FC<PassTicketProps> = ({
   state,
   isSelected,
@@ -47,6 +49,8 @@ export const PassTicket: FC<PassTicketProps> = ({
   events,
   onClick,
 }) => {
+  const pastille = PASTILLE[state];
+
   return (
     <button
       aria-pressed={isSelected}
@@ -85,7 +89,7 @@ export const PassTicket: FC<PassTicketProps> = ({
           </span>
         )}
         <span className={styles.pied}>
-          <Badge state={BADGE[state]} />
+          <StatusPill label={pastille.label} tone={pastille.tone} />
           <QrCode aria-hidden="true" className={styles.qr} size={20} />
         </span>
       </span>

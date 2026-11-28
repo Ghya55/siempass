@@ -4,10 +4,9 @@ titre: "Partenaire"
 statut: brouillon
 porteur: Quentin
 figma:
-  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=304-1147  # formulaire
-  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=7-210  # panneau
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=339-1895  # formulaire
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=339-1239  # panneau
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=7-474  # fiche partenaire
-  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=7-388  # état en ligne
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=7-608  # carte lieu
 maj: 2026-11-14
 ---

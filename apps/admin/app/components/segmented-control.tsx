@@ -11,13 +11,15 @@ export type SegmentedOption<Valeur extends string> = {
 export type SegmentedControlProps<Valeur extends string> = {
   /* Nom accessible du groupe : le libellé du champ (« Validity », « Venues »). */
   label: string;
-  options: readonly SegmentedOption<Valeur>[];
+  /* Deux segments, toujours : `firstLabel` et `secondLabel` du Figma, chacun avec sa valeur. */
+  options: readonly [SegmentedOption<Valeur>, SegmentedOption<Valeur>];
+  /* `selected` du Figma (first, second), exprimé par la valeur choisie. */
   value: Valeur;
   onChange: (valeur: Valeur) => void;
 };
 
-/* Figma `SegmentedControl` (instance de `ValidityField` 234:470 et de `PickList` 234:434) : deux
-   choix exclusifs, le choisi en blanc sur le fond atténué. Rendu en groupe de boutons radio. */
+/* Figma `SegmentedControl` (332:657) : choix exclusif entre deux modes, pleine largeur, deux
+   segments égaux en pilule. Rendu en groupe de boutons radio. */
 export const SegmentedControl = <Valeur extends string>({
   label,
   options,
@@ -25,14 +27,14 @@ export const SegmentedControl = <Valeur extends string>({
   onChange,
 }: SegmentedControlProps<Valeur>): ReturnType<FC> => {
   return (
-    <div aria-label={label} className={styles.groupe} role="radiogroup">
+    <div aria-label={label} className={styles.segmentedControl} role="radiogroup">
       {options.map((option) => {
-        const choisi = option.value === value;
+        const selected = option.value === value;
 
         return (
           <button
-            aria-checked={choisi}
-            className={choisi ? styles.optionChoisie : styles.option}
+            aria-checked={selected}
+            className={selected ? styles.segmentSelected : styles.segment}
             key={option.value}
             onClick={() => {
               onChange(option.value);

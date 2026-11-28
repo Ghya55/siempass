@@ -1,4 +1,4 @@
-/* `sidebar` (263:84) : 240 px, dans la couleur de la coque (le fond est celui de `.coquille`). */
+/* Figma `AdminSidebar` (287:721) : 240 px, dans la couleur de la coque (le fond est celui de `.coquille`). */
 .sidebar {
   position: relative;
   display: flex;
@@ -47,25 +47,22 @@
   list-style: none;
 }
 
-.sortie:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
 .spacer {
   flex: 1 0 0;
   min-height: 0;
 }
 
-.compte {
+/* `account` (336:945). */
+.account {
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
-  gap: var(--space-xs);
+  gap: 6px;
   width: 100%;
 }
 
-/* Une adresse est longue : elle se coupe plutôt qu'elle n'élargit la colonne. */
-.adresse {
+/* `email` (336:946). Une adresse est longue : elle se coupe plutôt qu'elle n'élargit la colonne. */
+.email {
   overflow: hidden;
   padding: 0 var(--space-sm);
   color: var(--shell-text-muted);
@@ -73,33 +70,4 @@
   line-height: normal;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-/* Même gabarit, et même survol, qu'un `NavItem` inactif (284:610, 284:616). */
-.sortie {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  width: 100%;
-  height: 36px;
-  padding: 0 var(--space-sm);
-  border: none;
-  border-radius: var(--radius-item);
-  background: none;
-  color: var(--shell-text-muted);
-  font-family: var(--font-family-text);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: normal;
-  cursor: pointer;
-}
-
-.sortie:hover:not(:disabled) {
-  background: var(--shell-item-hover);
-  color: var(--shell-text);
-}
-
-.sortie:disabled {
-  opacity: 0.5;
-  cursor: default;
 }

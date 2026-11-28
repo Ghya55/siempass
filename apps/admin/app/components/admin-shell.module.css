@@ -8,9 +8,8 @@
   background: var(--shell-bg);
 }
 
-/* `shellGlow` (263:286) : ellipse iris de 520 × 360, centrée au-dessus de la marque et floutée.
-   FIGMA-MANQUANT: le rayon du flou ne passe pas par le MCP (le calque arrive en image, que le
-   proxy refuse). 70 px est déduit du débord de 140 px du calque exporté. */
+/* `shellGlow` (287:740) : ellipse iris de 520 × 360, centrée au-dessus de la marque et floutée.
+   Flou de calque de 140 dans Figma, soit un écart-type de 70 px en CSS. */
 .shellGlow {
   position: absolute;
   top: -220px;
@@ -68,12 +67,13 @@
 }
 
 /* Page de liste : en-tête fixe (`pageHeader`, 263:119), puis la zone qui défile. Marges du cadre
-   `content` : 28 px en haut, 32 px sur les côtés et en bas, 20 px entre l'en-tête et le tableau. */
+   `content` : 28 px en haut, 32 px sur les côtés et en bas, 20 px entre l'en-tête, la barre de
+   filtre (340:5115) et le tableau. */
 .enteteFixe {
   display: flex;
   flex-shrink: 0;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: 20px;
   align-items: flex-start;
   padding: 28px var(--space-xl) 20px;
 }

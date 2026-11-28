@@ -1,49 +1,59 @@
-.banniere {
+/* Figma `InviteBanner` (335:750). */
+.inviteBanner {
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: var(--space-xs);
   align-items: flex-start;
   width: 100%;
   padding: var(--space-md);
-  border-radius: var(--radius-card);
-  background: var(--color-status-success-bg);
+  border-radius: var(--radius-field);
+  background: var(--status-success-bg);
 }
 
-.titre {
+/* `title` (335:729) : coche de 18 px et « Invite sent », en `status/success-text`. */
+.title {
   display: flex;
   gap: var(--space-xs);
   align-items: center;
   margin: 0;
-  color: var(--color-status-success-fg);
-  font-size: var(--font-size-sm);
+  color: var(--status-success-text);
+  font-size: 14px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: normal;
+  white-space: nowrap;
 }
 
-.texte {
+.text {
   width: 100%;
   margin: 0;
-  color: var(--color-text-default);
+  color: var(--text-primary);
   font-size: var(--font-size-sm);
-  line-height: 1.4;
+  line-height: 18px;
 }
 
-.ligneLien {
+/* `linkRow` (335:734). */
+.linkRow {
   display: flex;
   gap: var(--space-xs);
   align-items: center;
   width: 100%;
 }
 
-.lien {
+/* `linkBox` (335:735) : pilule de 30 px ; un lien plus long que la boîte se coupe, le texte
+   complet reste au survol et dans le presse-papiers. */
+.linkBox {
   flex: 1 0 0;
   min-width: 0;
-  padding: var(--space-xs) var(--space-sm);
-  border: 1px solid var(--color-border-default);
+  height: 30px;
+  padding: 0 var(--space-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-control);
-  background: var(--color-surface-default);
-  color: var(--color-text-default);
+  background: var(--surface-raised);
+  color: var(--text-primary);
   font-size: var(--font-size-sm);
-  line-height: 1.4;
-  overflow-wrap: anywhere;
+  line-height: 28px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

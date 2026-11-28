@@ -6,17 +6,17 @@ porteur: Quentin
 figma:
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=305-1630  # Venues · tableau
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=305-2004  # Venues · vide
-  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=126-195  # Venues · filtré sur un partenaire
-  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=126-272  # Venues · filtré, partenaire sans lieu (VEN-22)
-  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=157-1571  # fiche du lieu (panneau) · brouillon
-  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=157-1801  # fiche du lieu (panneau) · en ligne
-  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=157-1851  # fiche du lieu (panneau) · création
-  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=160-1872  # fiche du lieu (panneau) · création, partenaire prérempli (VEN-22)
-  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=157-1901  # fiche du lieu (panneau) · erreurs de publication (VEN-23)
-  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=128-244  # éditeur · article vide
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=340-5115  # Venues · filtré sur un partenaire
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=340-5342  # Venues · filtré, partenaire sans lieu (VEN-22)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=340-5440  # fiche du lieu (panneau) · brouillon
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=340-5773  # fiche du lieu (panneau) · en ligne
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=340-6108  # fiche du lieu (panneau) · création
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=340-6451  # fiche du lieu (panneau) · création, partenaire prérempli (VEN-22)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=340-7019  # fiche du lieu (panneau) · erreurs de publication (VEN-23)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=348-4009  # éditeur · article vide
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=305-2126  # éditeur · rempli
-  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=128-740  # éditeur · bloc en déplacement
-  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=128-1241  # éditeur · échec d'envoi d'une photo (VEN-25)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=348-4228  # éditeur · bloc en déplacement
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=348-4475  # éditeur · échec d'envoi d'une photo (VEN-25)
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=125-273  # fiche d'un lieu · complète
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=125-352  # fiche · sans photo d'en-tête (VEN-19)
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=125-409  # fiche · sans bloc (VEN-20)

@@ -66,9 +66,7 @@
   box-shadow: 0 1px 2px 0 var(--shadow-accent);
 }
 
-/* state=focus (284:368) : anneau `focus/ring` et halo par-dessus les ombres.
-   FIGMA-MANQUANT: l'étendue du halo arrive à 0 par le MCP ; 3 px, comme le halo du champ et du
-   bloc de l'éditeur (300:665). */
+/* state=focus (284:368) : anneau `focus/ring` et halo `focus/halo` de 3 px, par-dessus les ombres. */
 .primary:focus-visible {
   border-color: var(--focus-ring);
   box-shadow:

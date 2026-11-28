@@ -8,38 +8,36 @@
   width: 100%;
 }
 
-/* Les deux états ci-dessous (bloc en déplacement, emplacement laissé) ne sont pas redessinés en
-   v3 : ancien style. */
-
-/* state=dragging (125:101, 125:139) : l'image que le navigateur fait suivre au pointeur. */
+/* state=dragging (336:1027, 336:1068) : l'image que le navigateur fait suivre au pointeur. Surface
+   relevée, filet `focus/ring`, 8 px autour du bloc. L'ombre du Figma (`shadow/content`) est posée,
+   mais l'image de glisser du navigateur s'arrête au bord du bloc : elle ne la montre pas. */
 .block[data-lifted="true"] {
-  padding-block: var(--space-xs);
-  border: 2px solid var(--color-accent-default);
-  /* Une boîte, pas un contrôle : dans la coque, `radius/control` est une pilule (999). */
-  border-radius: var(--radius-field);
-  background: var(--color-surface-default);
+  padding: var(--space-xs);
+  border: 1px solid var(--focus-ring);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  box-shadow:
+    0 24px 64px 0 var(--shadow-content),
+    0 4px 12px 0 var(--shadow-content);
 }
 
 .block[data-lifted="true"] .handle {
-  color: var(--color-accent-default);
+  background: none;
+  color: var(--accent-text);
 }
 
-/* `dropSlot` (128:931) : l'emplacement laissé par le bloc déplacé, à sa hauteur. */
+/* state=dropSlot (336:1036, 336:1079) : l'emplacement laissé par le bloc déplacé, à sa hauteur. */
 .dropSlot {
-  border: 1px dashed var(--color-border-strong);
-  /* Une boîte, pas un contrôle : dans la coque, `radius/control` est une pilule (999). */
+  border: 1px dashed var(--border-strong);
   border-radius: var(--radius-field);
-  background: var(--color-surface-muted);
+  background: var(--surface-sunken);
 }
 
 .dropSlot > * {
   visibility: hidden;
 }
 
-/* `handle` (300:650) et `remove` (300:654) : 36 px, icône de 20 px.
-   FIGMA-MANQUANT: la couleur des deux icônes ne passe pas par le MCP (elles arrivent en image) ;
-   sur le rendu, c'est le texte atténué. Ni survol ni focus dessinés : texte principal au survol,
-   anneau `focus/ring` au clavier. */
+/* `handle` (300:650) et `remove` (300:654) : 36 px, icône de 20 px en `text/muted`. */
 .handle,
 .remove {
   display: flex;
@@ -53,6 +51,9 @@
   background: none;
   color: var(--text-muted);
   outline: none;
+  transition-property: background-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
 .handle {
@@ -67,11 +68,20 @@
   cursor: pointer;
 }
 
-.remove:hover,
+/* state=handleHover (336:1010) : fond `surface/hover`, icône en `text/primary`. */
 .handle:hover {
+  background: var(--surface-hover);
   color: var(--text-primary);
 }
 
+/* state=removeHover (336:1023) : fond `status/danger-bg`, icône en `status/danger-text`. */
+.remove:hover {
+  background: var(--status-danger-bg);
+  color: var(--status-danger-text);
+}
+
+/* FIGMA-MANQUANT: le focus au clavier de la poignée et de la corbeille n'est pas dessiné ; anneau
+   `focus/ring`. */
 .handle:focus-visible,
 .remove:focus-visible {
   box-shadow: 0 0 0 2px var(--focus-ring);
@@ -117,8 +127,8 @@
   opacity: 1;
 }
 
-/* kind=photo (300:672) : cadre de 220 de haut, la photo le remplit. Le cadre sans photo et la
-   ligne d'échec ne sont pas redessinés en v3 : ancien style. */
+/* kind=photo (300:672) : cadre de 220 de haut, la photo le remplit ; la ligne d'échec dessous, à
+   8 px (336:1116). */
 .photoField {
   display: flex;
   flex-direction: column;
@@ -126,36 +136,67 @@
   gap: var(--space-xs);
 }
 
-.photo,
-.photoEmpty {
-  display: block;
+/* `photoWrap` (336:1102) : la photo, et l'indicateur d'envoi centré par-dessus. */
+.photoWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   height: 220px;
+}
+
+.photo,
+.photoEmpty {
+  width: 100%;
+  height: 100%;
   border-radius: var(--radius-card);
-  background: var(--color-surface-brand-strong);
-  transition: opacity 150ms ease-out;
+  background: var(--surface-sunken);
+  transition: opacity 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .photo {
+  display: block;
   object-fit: cover;
 }
 
+/* Le cadre d'un bloc qui n'a pas encore de photo (voir le FIGMA-MANQUANT du composant). */
 .photoEmpty {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-text-accent);
+  color: var(--text-muted);
 }
 
-/* FIGMA-MANQUANT: état d'envoi en cours non dessiné (placeholder). */
+/* state=uploading (336:1094) : la photo à 45 %. */
 .photo[data-uploading="true"],
 .photoEmpty[data-uploading="true"] {
-  opacity: 0.6;
-  cursor: progress;
+  opacity: 0.45;
+}
+
+/* `icon/loader-circle` (336:1103) : arc de 24 px en `accent/text` ; la rotation est du code. */
+.loader {
+  position: absolute;
+  color: var(--accent-text);
+  animation: rotation 900ms linear infinite;
+}
+
+@keyframes rotation {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .paragraph {
+  .handle,
+  .remove,
+  .paragraph,
+  .photo,
+  .photoEmpty {
     transition: none;
+  }
+
+  .loader {
+    animation: none;
   }
 }

@@ -1,19 +1,21 @@
 "use client";
 
 import { useEffect, useState, type FC } from "react";
-import { Button } from "../components/button";
+import { Button, type TailleBouton } from "../components/button";
 
 const DELAI_DE_CONFIRMATION_MS = 4000;
 
 export type DeleteButtonProps = {
+  /* « sm » dans une ligne du tableau (337:7101), « md » dans le pied de la fiche (336:724). */
+  size: TailleBouton;
   disabled: boolean;
   onDelete: () => void;
 };
 
 /* ART-8 : « Delete » en deux clics. Le premier arme le bouton (« Confirm delete »), le second
-   supprime ; sans second clic, le bouton se désarme seul.
-   FIGMA-MANQUANT: pas de bouton destructif dans la bibliothèque : le bouton secondaire sert. */
-export const DeleteButton: FC<DeleteButtonProps> = ({ disabled, onDelete }) => {
+   supprime ; sans second clic, le bouton se désarme seul. C'est le `Button` secondaire du Figma
+   (350:2090, 350:2382), avec ce comportement en plus. */
+export const DeleteButton: FC<DeleteButtonProps> = ({ size, disabled, onDelete }) => {
   const [arme, setArme] = useState(false);
 
   useEffect(() => {
@@ -43,6 +45,7 @@ export const DeleteButton: FC<DeleteButtonProps> = ({ disabled, onDelete }) => {
         setArme(false);
         onDelete();
       }}
+      size={size}
       tone="secondary"
     />
   );

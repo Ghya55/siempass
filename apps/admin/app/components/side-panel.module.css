@@ -43,9 +43,18 @@
   overflow-wrap: anywhere;
 }
 
-/* `close` (300:767) : 36 px, icône de 20 px.
-   FIGMA-MANQUANT: la couleur de la croix ne passe pas par le MCP (elle arrive en image) ; sur le
-   rendu, c'est le texte atténué. Ni survol ni focus dessinés : anneau `focus/ring` au clavier. */
+/* Sous-titre (336:723). */
+.subtitle {
+  width: 100%;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* `close` (300:767) : 36 px, croix de 20 px en `text/muted`.
+   FIGMA-MANQUANT: ni survol ni focus dessinés ; anneau `focus/ring` au clavier. */
 .close {
   display: inline-flex;
   flex-shrink: 0;
@@ -66,11 +75,11 @@
   box-shadow: 0 0 0 2px var(--focus-ring);
 }
 
-/* `actions` (300:770). */
+/* `actions` (300:770) : 8 px entre deux boutons (340:5440). */
 .actions {
   display: flex;
   flex-shrink: 0;
-  gap: var(--space-sm);
+  gap: var(--space-xs);
   align-items: flex-start;
   width: 100%;
   padding: var(--space-md) var(--space-lg);
@@ -98,13 +107,19 @@
   padding: var(--space-lg);
 }
 
-/* `footer` (300:772). */
+/* `footer` (300:772) : l'action secondaire à gauche, l'action principale à droite. */
 .footer {
   display: flex;
   flex-shrink: 0;
+  gap: var(--space-sm);
   align-items: center;
-  justify-content: flex-end;
   width: 100%;
   padding: var(--space-md) var(--space-lg);
   border-top: 1px solid var(--border-subtle);
+}
+
+/* `spacer` (336:726). */
+.spacer {
+  flex: 1 0 0;
+  min-width: 0;
 }

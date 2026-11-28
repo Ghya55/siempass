@@ -3,6 +3,7 @@
 import { Fragment, useMemo, type FC } from "react";
 import type { EditorBlock as EditorBlockData } from "./article";
 import { AddBlockBar } from "./add-block-bar";
+import { DropIndicator } from "./drop-indicator";
 import { EditorBlock } from "./editor-block";
 import { useBlockReorder } from "./use-block-reorder";
 import styles from "./article-section.module.css";
@@ -20,7 +21,7 @@ export type ArticleSectionProps = {
 
 /**
  * Figma `ArticleSection` (300:731), la zone « Article » (bloc 4 de la spec) : les blocs dans l'ordre,
- * l'indicateur de dépôt (`DropIndicator`, 125:195) pendant un glisser, et sous le dernier bloc,
+ * l'indicateur de dépôt (`DropIndicator`, 332:669) pendant un glisser, et sous le dernier bloc,
  * toujours, `AddBlockBar`.
  */
 export const ArticleSection: FC<ArticleSectionProps> = ({
@@ -65,9 +66,4 @@ export const ArticleSection: FC<ArticleSectionProps> = ({
       </div>
     </section>
   );
-};
-
-/** Figma `DropIndicator` (125:195) : trait de 4 à l'accent, là où le bloc sera déposé. */
-const DropIndicator: FC = () => {
-  return <div className={styles.dropIndicator} aria-hidden="true" />;
 };

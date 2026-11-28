@@ -1,27 +1,41 @@
-.barre {
+/* Figma `VenueFilterBar` (332:670). */
+.venueFilterBar {
   display: flex;
-  gap: var(--space-md);
+  gap: var(--space-sm);
   align-items: center;
 }
 
-.filtre {
-  padding: var(--space-2xs) var(--space-sm);
-  border-radius: var(--radius-pill);
-  background: var(--color-accent-subtle);
-  color: var(--color-text-accent);
+/* `filter` (332:671) : pilule de 28 px en accent atténué. */
+.filter {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-full);
+  background: var(--accent-subtle);
+  color: var(--accent-text);
   font-size: var(--font-size-sm);
-  font-weight: 600;
-  line-height: 1.4;
+  font-weight: 500;
+  line-height: normal;
   white-space: nowrap;
 }
 
-/* Le Figma écrit ce texte en Inter 13 px sans variable (124:288) : les tokens de même valeur
-   sont repris, --font-size-sm et la police du texte. */
-.lien {
-  color: var(--color-text-accent);
+/* « Show all venues » (332:673). */
+.link {
+  border-radius: var(--radius-item);
+  color: var(--accent-text);
   font-size: var(--font-size-sm);
-  font-weight: 600;
-  line-height: 1.4;
+  font-weight: 500;
+  line-height: normal;
   text-decoration: underline;
+  text-underline-position: from-font;
   white-space: nowrap;
+  outline: none;
+}
+
+/* FIGMA-MANQUANT: le focus du lien n'est pas dessiné ; anneau `focus/ring` au clavier. */
+.link:focus-visible {
+  box-shadow: 0 0 0 2px var(--focus-ring);
 }

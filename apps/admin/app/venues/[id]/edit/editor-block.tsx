@@ -2,20 +2,21 @@
 
 import { memo, useCallback, useRef, type ChangeEvent, type DragEvent, type FC, type KeyboardEvent } from "react";
 import { assertNever, type EditorBlock as EditorBlockData } from "./article";
-import { GripVertical, Image as ImageIcon, Trash } from "lucide-react";
+import { GripVertical, Image as ImageIcon, LoaderCircle, Trash } from "lucide-react";
 import { UploadFailed } from "./upload-failed";
 import { usePhotoPicker } from "./use-photo-picker";
 import styles from "./editor-block.module.css";
 
-/** Côtés des icônes, relevés sur 300:651 et 300:655. */
+/** Côtés des icônes, relevés sur 300:651, 300:655 et 336:1103. */
 const GRIP_SIZE = 20 as const;
 const TRASH_SIZE = 20 as const;
 const FRAME_ICON_SIZE = 24 as const;
+const LOADER_SIZE = 24 as const;
 
 export type EditorBlockProps = {
   readonly block: EditorBlockData;
   readonly index: number;
-  /** Le bloc est en cours de déplacement : son emplacement reste en creux (`dropSlot`, 128:931). */
+  /** Le bloc est en cours de déplacement : son emplacement reste en creux (state=dropSlot). */
   readonly isDropSlot: boolean;
   readonly onTextChange: (id: string, text: string) => void;
   readonly onRemove: (id: string) => void;
@@ -29,8 +30,10 @@ export type EditorBlockProps = {
 
 /**
  * Figma `EditorBlock` (300:673) : poignée, contenu, corbeille (VEN-13). `kind` est la variante
- * Figma ; `state=dragging` est l'image que le navigateur fait suivre au pointeur (le bloc est
- * marqué `data-lifted` le temps de la capture), `state=uploadFailed` se déduit de l'envoi.
+ * Figma. La propriété `state` n'est pas une prop : focus, handleHover et removeHover sont les états
+ * natifs, portés par le CSS ; dragging est l'image que le navigateur fait suivre au pointeur (le
+ * bloc est marqué `data-lifted` le temps de la capture) ; dropSlot vient de `isDropSlot` ;
+ * uploading et uploadFailed se déduisent de l'envoi de la photo.
  */
 export const EditorBlock: FC<EditorBlockProps> = memo(function EditorBlock({
   block,
@@ -72,7 +75,7 @@ export const EditorBlock: FC<EditorBlockProps> = memo(function EditorBlock({
 
   return (
     <div ref={blockRef} className={isDropSlot ? styles.dropSlot : styles.block} onDragOver={dragOver}>
-      {/* FIGMA-MANQUANT: la poignée et la corbeille n'ont pas de libellé ; noms accessibles
+      {/* La poignée et la corbeille n'ont pas de libellé dans le Figma : noms accessibles
           « Move block » et « Delete block », non affichés. */}
       <button
         className={styles.handle}
@@ -153,23 +156,27 @@ const PhotoContent: FC<PhotoContentProps> = ({ block, onPhotoPick, onPhotoRetry 
     }
   }, [id, onPhotoRetry, picker, upload.status]);
 
-  // FIGMA-MANQUANT: aucun état « envoi en cours » ni « premier envoi en échec » (pas de photo
-  // précédente) n'est dessiné. Placeholder : cadre vide atténué pendant l'envoi ; en échec sans
-  // photo, cadre vide et la ligne d'échec de 125:160.
+  // state=uploading (336:1091) : la photo s'atténue, l'indicateur tourne au centre.
+  // state=uploadFailed (336:1105) : la photo précédente reste, la ligne d'échec dessous.
+  // FIGMA-MANQUANT: le premier envoi d'un bloc (pas encore de photo) n'est dessiné ni en cours ni
+  // en échec ; le cadre vide tient la place de la photo, avec le même indicateur ou la même ligne.
   const isUploading = upload.status === "uploading";
   const hasFailed = upload.status === "failed" || (url === null && !isUploading);
 
   return (
     <div className={styles.photoField}>
       <input {...picker.inputProps} />
-      {url === null ? (
-        <div className={styles.photoEmpty} aria-busy={isUploading} data-uploading={isUploading}>
-          <ImageIcon size={FRAME_ICON_SIZE} />
-        </div>
-      ) : (
-        // eslint-disable-next-line @next/next/no-img-element -- photo du bucket Supabase, comme VenuePhoto.
-        <img className={styles.photo} src={url} alt="" aria-busy={isUploading} data-uploading={isUploading} />
-      )}
+      <div className={styles.photoWrap} aria-busy={isUploading}>
+        {url === null ? (
+          <div className={styles.photoEmpty} data-uploading={isUploading}>
+            <ImageIcon aria-hidden="true" size={FRAME_ICON_SIZE} />
+          </div>
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element -- photo du bucket Supabase, comme VenuePhoto.
+          <img className={styles.photo} src={url} alt="" data-uploading={isUploading} />
+        )}
+        {isUploading ? <LoaderCircle aria-hidden="true" className={styles.loader} size={LOADER_SIZE} /> : null}
+      </div>
       {hasFailed ? <UploadFailed onRetry={retry} /> : null}
     </div>
   );

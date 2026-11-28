@@ -1,5 +1,6 @@
-/* 234:470 : libellé, sélecteur, champ et raccourcis espacés de 8 px. */
-.champ {
+/* Figma `ValidityField` (335:727) : libellé, sélecteur, champ et raccourcis, à 8 px l'un de
+   l'autre. */
+.validityField {
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
@@ -8,14 +9,16 @@
 }
 
 .label {
-  color: var(--color-text-default);
+  color: var(--text-primary);
   font-size: var(--font-size-sm);
-  font-weight: 600;
-  line-height: 1.4;
+  font-weight: 500;
+  line-height: normal;
 }
 
-.raccourcis {
+/* `shortcuts` (335:718). Passe à la ligne si le panneau est plus étroit que les quatre pilules. */
+.shortcuts {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs);
+  align-items: flex-start;
 }

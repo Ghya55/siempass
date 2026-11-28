@@ -109,7 +109,7 @@ export const PartnersScreen: FC<PartnersScreenProps> = ({
                 tone="primary"
               />
             }
-            /* « 10 partners » (263:122). Le singulier n'est pas dessiné : accord anglais. */
+            /* « 10 partners » (339:1239). Le singulier n'est pas dessiné : accord anglais. */
             subtitle={partenaires.length === 1 ? "1 partner" : `${partenaires.length} partners`}
             title="Partners"
           />

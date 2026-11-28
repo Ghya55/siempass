@@ -1,33 +1,62 @@
-/* Relevé sur 234:470 et 234:434 : 40 px de haut, fond atténué, l'option choisie en surface. */
-.groupe {
+/* Figma `SegmentedControl` (332:657) : 40 px, surface creusée, 4 px autour des segments. */
+.segmentedControl {
   display: flex;
+  flex-shrink: 0;
   gap: var(--space-2xs);
+  align-items: center;
   width: 100%;
+  height: 40px;
   padding: var(--space-2xs);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-control);
-  background: var(--color-surface-muted);
+  background: var(--surface-sunken);
 }
 
-.option,
-.optionChoisie {
+/* Un segment non choisi (332:650). */
+.segment,
+.segmentSelected {
+  display: flex;
   flex: 1 0 0;
+  align-items: center;
+  justify-content: center;
   min-width: 0;
-  padding: 6px var(--space-sm);
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: none;
-  color: var(--color-text-muted);
+  color: var(--text-muted);
   font-family: var(--font-family-text);
   font-size: var(--font-size-sm);
   font-weight: 500;
-  line-height: 1.4;
+  line-height: normal;
   white-space: nowrap;
   cursor: pointer;
+  outline: none;
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
-.optionChoisie {
-  border-color: var(--color-border-default);
-  background: var(--color-surface-default);
-  color: var(--color-text-default);
-  font-weight: 600;
+/* Le segment choisi (332:648) : surface relevée, filet, ombre d'un pixel. */
+.segmentSelected {
+  border-color: var(--border-subtle);
+  background: var(--surface-raised);
+  box-shadow: 0 1px 2px 0 var(--shadow-card);
+  color: var(--text-primary);
+}
+
+/* FIGMA-MANQUANT: ni survol ni focus dessinés. Focus : l'anneau et le halo du bouton (284:428). */
+.segment:focus-visible,
+.segmentSelected:focus-visible {
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px var(--focus-halo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segment,
+  .segmentSelected {
+    transition: none;
+  }
 }

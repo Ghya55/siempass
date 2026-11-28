@@ -1,0 +1,14 @@
+/* Figma `FieldError` (332:662) : icône de 16 px et message de 13 px, en `status/danger-text`. */
+.fieldError {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  color: var(--status-danger-text);
+  font-size: var(--font-size-sm);
+  line-height: normal;
+}
+
+.icon {
+  flex-shrink: 0;
+}

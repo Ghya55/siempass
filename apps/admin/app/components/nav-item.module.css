@@ -7,20 +7,25 @@
   width: 100%;
   height: 36px;
   padding: 0 var(--space-sm);
+  border: none;
   border-radius: var(--radius-item);
+  background: none;
   color: var(--shell-text-muted);
+  font-family: var(--font-family-text);
   font-size: 14px;
   font-weight: 500;
   line-height: normal;
+  text-align: left;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
   transition-property: background-color, color;
   transition-duration: 150ms;
   transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* state=hover (284:616). */
-.navItem:hover {
+.navItem:hover:not(:disabled) {
   background: var(--shell-item-hover);
   color: var(--shell-text);
 }
@@ -31,9 +36,8 @@
   outline-offset: 2px;
 }
 
-/* state=active (284:622) : dégradé vertical, ombre portée de la coque, reflet d'un pixel.
-   FIGMA-MANQUANT: la couleur des icônes ne passe pas par le MCP (elles arrivent en image). Sur le
-   rendu, celle de l'entrée active est dans l'accent de la coque : `shell/accent`. */
+/* state=active (284:622) : dégradé vertical, ombre portée de la coque, reflet d'un pixel ; l'icône
+   passe à l'accent de la coque (`shell/accent`). */
 .navItemActive {
   background: linear-gradient(to bottom, var(--shell-item-active-top), var(--shell-item-active));
   box-shadow:
@@ -44,6 +48,12 @@
 
 .navItemActive svg {
   color: var(--shell-accent);
+}
+
+/* L'entrée « Sign out » pendant la déconnexion. */
+.navItem:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 @media (prefers-reduced-motion: reduce) {

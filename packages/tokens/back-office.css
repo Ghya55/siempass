@@ -1,13 +1,14 @@
 /* Thème du back-office — collection Figma « Thème · Back-office » (fichier rmCEVKTs8zzTMOuSQFnXno),
    modes « clair » et « sombre ». Nom CSS = nom Figma (« / » -> « - »).
-   Les 51 variables de la collection, relues dans Figma mode par mode le 28/11 ; elles se
-   remplacent en bloc à la prochaine livraison d'Alex, jamais à la main.
+   Les 53 variables de la collection, relues dans Figma mode par mode (51 le 28/11, `radius/check`
+   et `overlay/scrim` le 29/11) ; elles se remplacent en bloc à la prochaine livraison d'Alex,
+   jamais à la main.
 
    Pourquoi un fichier à part, et une portée : `radius/control` (999) et `radius/card` existent
    déjà dans tokens.css avec la valeur du site (`--radius-control: 8px`). Une variable n'a qu'une
    valeur par portée : celles-ci ne valent donc que sous `[data-theme-scope="back-office"]`,
-   l'attribut que pose la coque du back-office. Le site public n'importe pas ce fichier ; /login et
-   /p/… , hors coque, gardent tokens.css.
+   l'attribut que posent la coque du back-office et l'écran de connexion. Le site public n'importe
+   pas ce fichier ; /p/… (page du partenaire, scanner) garde tokens.css.
 
    Le clair est le défaut. Le sombre se pose par `data-theme="dark"` sur <html>.
 
@@ -70,6 +71,9 @@
   --shadow-card: #1e173512;
   --shadow-accent: #5843dd4d;
 
+  --overlay-scrim: #1e173573;
+
+  --radius-check: 6px;
   --radius-item: 12px;
   --radius-field: 12px;
   --radius-card: 16px;
@@ -128,4 +132,6 @@
   --shadow-content: #00000073;
   --shadow-card: #00000052;
   --shadow-accent: #00000073;
+
+  --overlay-scrim: #00000099;
 }

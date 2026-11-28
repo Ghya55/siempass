@@ -2,7 +2,7 @@ import type { FC } from "react";
 import { CircleAlert, RefreshCw } from "lucide-react";
 import styles from "./upload-failed.module.css";
 
-/** Côté des icônes de la ligne d'échec, relevé sur 125:58. */
+/** Côté des deux icônes (332:676, 332:680). */
 const ICON_SIZE = 16 as const;
 
 export type UploadFailedProps = {
@@ -10,19 +10,18 @@ export type UploadFailedProps = {
 };
 
 /**
- * La ligne d'échec d'envoi d'une photo, sous le cadre (HeaderPhotoField `state=uploadFailed`
- * 125:58, EditorBlock `kind=photo, state=uploadFailed` 125:160) : « Upload failed. » et
- * « Try again » (VEN-25, libellés exacts de VEN-18).
+ * Figma `UploadFailed` (332:674) : la ligne d'échec d'envoi d'une photo, sous le cadre —
+ * « Upload failed. » et « Try again » (VEN-25, libellés exacts de VEN-18).
  */
 export const UploadFailed: FC<UploadFailedProps> = ({ onRetry }) => {
   return (
-    <p className={styles.line} role="alert">
+    <p className={styles.uploadFailed} role="alert">
       <span className={styles.message}>
-        <CircleAlert size={ICON_SIZE} />
+        <CircleAlert aria-hidden="true" size={ICON_SIZE} />
         Upload failed.
       </span>
       <button className={styles.retry} type="button" onClick={onRetry}>
-        <RefreshCw size={ICON_SIZE} />
+        <RefreshCw aria-hidden="true" size={ICON_SIZE} />
         <span className={styles.retryLabel}>Try again</span>
       </button>
     </p>

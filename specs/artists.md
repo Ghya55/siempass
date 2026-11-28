@@ -3,7 +3,16 @@ type: objet
 titre: "Artistes : la liste des artistes, au back-office"
 statut: à valider
 porteur: Quentin
-figma: []          # à dessiner par Alex : page, fiche en panneau, vide, erreur
+figma:
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=350-3  # Artists · liste
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=350-456  # Artists · vide
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=350-608  # Artists · erreur de chargement
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=350-725  # fiche de l'artiste (panneau) · création
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=350-1071  # fiche de l'artiste · fiche
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=350-1406  # fiche de l'artiste · champs requis
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=350-1750  # fiche de l'artiste · échec d'enregistrement
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=350-2090  # suppression · confirmation (ligne)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=350-2382  # suppression · confirmation (fiche)
 maj: 2026-11-16
 ---
 *Préfixe des identifiants : `ART-`. Besoin terrain de Ghya du 16/11, à faire vite : tâche directe de Richard, codée sans Figma en reprenant la page Partners. Cette spec décrit ce qui est codé. Le 16/11 au soir, Ghya en fait une page de travail : fiche en panneau de droite, modification et suppression.*

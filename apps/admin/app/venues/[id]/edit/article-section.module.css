@@ -33,12 +33,3 @@
   gap: var(--space-sm);
   width: 100%;
 }
-
-/* `DropIndicator` (125:195) : le déplacement d'un bloc n'est pas redessiné en v3, ancien style. */
-.dropIndicator {
-  width: 100%;
-  height: 4px;
-  flex-shrink: 0;
-  border-radius: var(--radius-pill);
-  background: var(--color-accent-default);
-}

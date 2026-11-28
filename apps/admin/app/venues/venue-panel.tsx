@@ -5,8 +5,9 @@ import { useState, type FC } from "react";
 import { Button } from "../components/button";
 import { Field, type FieldOption } from "../components/field";
 import { FormAlert } from "../components/form-alert";
-import { PanelHeader } from "../components/panel-header";
+import { SidePanel } from "../components/side-panel";
 import { cheminEditeurDuLieu } from "../lib/chemins";
+import { PASTILLE_DE_L_ETAT } from "../lib/etat";
 import {
   erreursDesChamps,
   MESSAGE_PUBLICATION_INCOMPLETE,
@@ -19,7 +20,6 @@ import {
   type ResultatLieu,
   type SaisieLieu,
 } from "./lieu";
-import styles from "./venue-panel.module.css";
 
 type Ecriture = (saisie: SaisieLieu) => Promise<ResultatLieu>;
 
@@ -42,8 +42,10 @@ export type VenuePanelProps = {
   onClose: () => void;
 };
 
-/* Fiche du lieu, en panneau de droite (157:1571 brouillon, 157:1801 en ligne, 157:1851 création,
-   160:1872 création avec partenaire, 157:1901 erreurs de publication).
+/* Fiche du lieu, en panneau de droite (340:5440 brouillon, 340:5773 en ligne, 340:6108 création,
+   340:6451 création avec partenaire, 340:6674 nom et partenaire requis, 340:7019 erreurs de
+   publication). « Save » est la seule action principale, en pied ; « Publish », « Back to draft »
+   et « Edit page » sont secondaires, sous l'en-tête.
    Les champs exigés sont vérifiés par l'action serveur ; le panneau affiche ce qu'elle répond.
    Fermer le panneau avec des modifications non enregistrées ne demande rien (VEN-26). */
 export const VenuePanel: FC<VenuePanelProps> = ({
@@ -80,7 +82,6 @@ export const VenuePanel: FC<VenuePanelProps> = ({
     afficher(await ecriture());
   };
 
-  const enCreation = mode.kind === "creation";
   const champ = (nom: ChampDuLieu) => ({
     name: nom,
     value: saisie[nom],
@@ -89,19 +90,10 @@ export const VenuePanel: FC<VenuePanelProps> = ({
   });
 
   return (
-    <aside className={styles.panneau}>
-      {mode.kind === "creation" ? (
-        <PanelHeader closeLabel="Close" onClose={onClose} state={null} subtitle={null} title="New venue" />
-      ) : (
-        <>
-          <PanelHeader
-            closeLabel="Close"
-            onClose={onClose}
-            state={mode.lieu.etat}
-            subtitle={mode.lieu.adresse}
-            title={mode.lieu.nom}
-          />
-          <div className={styles.actionsHaut}>
+    <SidePanel
+      actions={
+        mode.kind === "creation" ? undefined : (
+          <>
             {mode.lieu.etat === "en ligne" ? (
               <Button
                 disabled={enCours}
@@ -118,7 +110,7 @@ export const VenuePanel: FC<VenuePanelProps> = ({
                 onClick={() => {
                   void ecrire(() => mode.onPublish(saisie));
                 }}
-                tone="primary"
+                tone="secondary"
               />
             )}
             <Button
@@ -129,49 +121,43 @@ export const VenuePanel: FC<VenuePanelProps> = ({
               }}
               tone="secondary"
             />
-          </div>
-        </>
-      )}
-      <form
-        className={styles.formulaire}
-        noValidate
-        onSubmit={(evenement) => {
-          evenement.preventDefault();
-          void ecrire(() => (mode.kind === "creation" ? mode.onCreate(saisie) : mode.onSave(saisie)));
-        }}
-      >
-        <div className={styles.contenu}>
-          {alertePublication && <FormAlert message={MESSAGE_PUBLICATION_INCOMPLETE} />}
-          <Field {...champ("nom")} isOptional={false} kind="text" label="Name" />
-          <Field {...champ("tagline")} isOptional={false} kind="text" label="Tagline" />
-          <Field
-            {...champ("partenaire_id")}
-            isOptional={false}
-            kind="select"
-            label="Partner"
-            options={partnerOptions}
-            placeholder="Choose a partner"
-          />
-          <Field
-            {...champ("categorie")}
-            isOptional={false}
-            kind="select"
-            label="Category"
-            options={OPTIONS_DE_CATEGORIE}
-            placeholder="Choose a category"
-          />
-          <Field {...champ("adresse")} isOptional={false} kind="text" label="Address" />
-          <Field {...champ("lien_maps")} isOptional kind="text" label="Google Maps link" />
-          <Field {...champ("horaires")} isOptional kind="text" label="Opening hours" />
-          <Field {...champ("avantage")} isOptional={false} kind="text" label="Perk for pass holders" />
-        </div>
-        <div className={styles.actionsBas}>
-          {/* Figma : « Save » est l'action principale en création (157:1851), secondaire sur la
-              fiche, où « Publish » tient ce rôle (157:1571). */}
-          <Button disabled={enCours} label="Save" tone={enCreation ? "primary" : "secondary"} type="submit" />
-        </div>
-      </form>
-    </aside>
+          </>
+        )
+      }
+      closeLabel="Close"
+      onClose={onClose}
+      onSubmit={() => {
+        void ecrire(() => (mode.kind === "creation" ? mode.onCreate(saisie) : mode.onSave(saisie)));
+      }}
+      primaryAction={<Button disabled={enCours} label="Save" tone="primary" type="submit" />}
+      status={mode.kind === "creation" ? undefined : PASTILLE_DE_L_ETAT[mode.lieu.etat]}
+      subtitle={mode.kind === "creation" ? undefined : (mode.lieu.adresse ?? undefined)}
+      title={mode.kind === "creation" ? "New venue" : mode.lieu.nom}
+    >
+      {alertePublication && <FormAlert message={MESSAGE_PUBLICATION_INCOMPLETE} />}
+      <Field {...champ("nom")} isOptional={false} kind="text" label="Name" />
+      <Field {...champ("tagline")} isOptional={false} kind="text" label="Tagline" />
+      <Field
+        {...champ("partenaire_id")}
+        isOptional={false}
+        kind="select"
+        label="Partner"
+        options={partnerOptions}
+        placeholder="Choose a partner"
+      />
+      <Field
+        {...champ("categorie")}
+        isOptional={false}
+        kind="select"
+        label="Category"
+        options={OPTIONS_DE_CATEGORIE}
+        placeholder="Choose a category"
+      />
+      <Field {...champ("adresse")} isOptional={false} kind="text" label="Address" />
+      <Field {...champ("lien_maps")} isOptional kind="text" label="Google Maps link" />
+      <Field {...champ("horaires")} isOptional kind="text" label="Opening hours" />
+      <Field {...champ("avantage")} isOptional={false} kind="text" label="Perk for pass holders" />
+    </SidePanel>
   );
 };
 

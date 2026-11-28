@@ -4,7 +4,7 @@ import { useCallback, useState, type DragEvent, type KeyboardEvent } from "react
 import { isNoOpInsertion } from "./article";
 
 export type BlockReorder = {
-  /** Le bloc en déplacement : il laisse son emplacement en creux (`dropSlot`, Figma 128:740). */
+  /** Le bloc en déplacement : il laisse son emplacement en creux (state=dropSlot, Figma 348:4228). */
   readonly draggedId: string | null;
   /** Où l'indicateur de dépôt s'affiche, en position d'insertion ; `null` : nulle part. */
   readonly dropIndex: number | null;
