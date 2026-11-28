@@ -1,7 +1,7 @@
-/* Thème du back-office — collection Figma « Thème · Back-office » (fichier rmCEVKTs8zzTMOuSQFnXno,
-   page « 90 · Essais »), modes « clair » et « sombre ». Nom CSS = nom Figma (« / » -> « - »).
-   Valeurs relevées par `get_variable_defs` sur 263:83, 264:92, 267:103, 267:353, 259:84 et
-   258:278 ; elles se remplacent en bloc à la prochaine livraison d'Alex, jamais à la main.
+/* Thème du back-office — collection Figma « Thème · Back-office » (fichier rmCEVKTs8zzTMOuSQFnXno),
+   modes « clair » et « sombre ». Nom CSS = nom Figma (« / » -> « - »).
+   Les 51 variables de la collection, relues dans Figma mode par mode le 28/11 ; elles se
+   remplacent en bloc à la prochaine livraison d'Alex, jamais à la main.
 
    Pourquoi un fichier à part, et une portée : `radius/control` (999) et `radius/card` existent
    déjà dans tokens.css avec la valeur du site (`--radius-control: 8px`). Une variable n'a qu'une
@@ -14,12 +14,8 @@
    Les variables `shadow/…` sont des couleurs, comme dans Figma : la géométrie de l'ombre est
    dans le composant qui la porte.
 
-   Non posées ici :
-   - `theme/is-light` et `theme/is-dark` (booléens de visibilité des icônes lune/soleil) : leur
-     équivalent dans le code est l'attribut `data-theme` ;
-   - une 46e variable annoncée par la consigne : elle n'est liée à aucun des six cadres lus,
-     `get_variable_defs` ne la renvoie donc pas. FIGMA-MANQUANT: 46e variable de « Thème · Back-office ».
-   `accent/bg` n'est liée qu'aux cadres « BO v2 » (259:84, 258:278), plus aux cadres « BO v3 ». */
+   Non posées ici : `theme/is-light` et `theme/is-dark` (booléens de visibilité des icônes
+   lune/soleil), dont l'équivalent dans le code est l'attribut `data-theme`. */
 [data-theme-scope="back-office"] {
   color-scheme: light;
 
@@ -31,6 +27,7 @@
   --shell-accent-on: #1e1735;
   --shell-accent-top: #cec6ff;
   --shell-accent-bottom: #9f90fb;
+  --shell-item-hover: #272042;
   --shell-item-active: #342a57;
   --shell-item-active-top: #3e3368;
   --shell-highlight: #ffffff1a;
@@ -40,6 +37,7 @@
   --surface-raised: #ffffff;
   --surface-sunken: #f3f1f8;
   --surface-hover: #f7f6fb;
+  --surface-highlight: #ffffff;
 
   --border-subtle: #e7e4ef;
   --border-strong: #cfcadd;
@@ -59,6 +57,10 @@
   --status-neutral-text: #5a5570;
   --status-success-bg: #dcf3e6;
   --status-success-text: #12683f;
+  --status-danger-bg: #fde8ea;
+  --status-danger-text: #a01b2f;
+  --status-warning-bg: #fbf0d9;
+  --status-warning-text: #7a4a0a;
 
   --focus-ring: #7b69f5;
   --focus-halo: #7b69f53d;
@@ -84,6 +86,7 @@
   --shell-text: #e6e2f1;
   --shell-text-muted: #9d96b5;
   --shell-accent-on: #110d19;
+  --shell-item-hover: #1a1524;
   --shell-item-active: #272039;
   --shell-item-active-top: #30284a;
   --shell-highlight: #ffffff14;
@@ -93,6 +96,7 @@
   --surface-raised: #332c46;
   --surface-sunken: #2e283f;
   --surface-hover: #3b334e;
+  --surface-highlight: #ffffff1f;
 
   --border-subtle: #413957;
   --border-strong: #584f73;
@@ -112,6 +116,10 @@
   --status-neutral-text: #b3adc8;
   --status-success-bg: #214839;
   --status-success-text: #84d8ac;
+  --status-danger-bg: #4d2331;
+  --status-danger-text: #ffa3ad;
+  --status-warning-bg: #4a3a1e;
+  --status-warning-text: #f3cb7e;
 
   --focus-ring: #b7abff;
   --focus-halo: #b7abff47;
