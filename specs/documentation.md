@@ -3,7 +3,10 @@ type: ecran
 titre: "Documentation : les documents internes de l'entreprise, au back-office"
 statut: à valider
 porteur: Quentin
-figma: []          # à dessiner par Alex : barre avec séparateur, arbre, document, états vides, échec
+figma:
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=281-4  # Documentation · document · clair
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=281-280  # Documentation · document · sombre
+  # reste à dessiner : états vides, échec d'enregistrement, page Documentation sans document
 maj: 2026-11-28
 ---
 *Préfixe des identifiants : `DOC-`. Besoin de Ghya du 28/11 : remplacer le Notion du POC (« La boîte », [projet.md](../projet.md)) par un espace d'écriture dans le back-office, pour l'associé. Écart nommé : la fiche « Admin » de projet.md (« Pour qui ») ne cite pas les documents internes ; c'est un ajout de Ghya, pas une fonctionnalité d'un persona existant.*
