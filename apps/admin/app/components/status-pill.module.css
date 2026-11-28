@@ -1,0 +1,32 @@
+.statusPill {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 10px 0 var(--space-xs);
+  border-radius: var(--radius-full);
+  font-family: var(--font-family-text);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: currentcolor;
+}
+
+.success {
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+}
+
+.neutral {
+  background: var(--status-neutral-bg);
+  color: var(--status-neutral-text);
+}

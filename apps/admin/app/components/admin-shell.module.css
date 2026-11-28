@@ -1,13 +1,30 @@
-/* Coquille des écrans connectés : la fenêtre ne défile jamais, chaque zone défile à part. */
+/* Coque des écrans connectés (263:83) : la fenêtre ne défile jamais, chaque zone défile à part. */
 .coquille {
+  position: relative;
   display: flex;
   align-items: stretch;
   height: 100dvh;
   overflow: hidden;
-  background: var(--color-bg-app);
+  background: var(--shell-bg);
+}
+
+/* `shellGlow` (263:286) : ellipse iris de 520 × 360, centrée au-dessus de la marque et floutée.
+   FIGMA-MANQUANT: le rayon du flou ne passe pas par le MCP (le calque arrive en image, que le
+   proxy refuse). 70 px est déduit du débord de 140 px du calque exporté. */
+.shellGlow {
+  position: absolute;
+  top: -220px;
+  left: -200px;
+  width: 520px;
+  height: 360px;
+  border-radius: 50%;
+  background: var(--shell-glow);
+  filter: blur(70px);
+  pointer-events: none;
 }
 
 .colonne {
+  position: relative;
   display: flex;
   flex: 1 0 0;
   flex-direction: column;
@@ -15,14 +32,34 @@
   min-height: 0;
 }
 
-/* Emplacement de l'en-tête de coquille (recherche globale, plus tard) : absent tant qu'il est vide. */
-.enteteCoquille {
-  flex-shrink: 0;
-  border-bottom: 1px solid var(--color-border-default);
-  background: var(--color-surface-default);
-}
-
+/* `content` (263:118) : la surface de la page, posée dans le L de la coque. */
 .contenu {
+  position: relative;
+  display: flex;
+  flex: 1 0 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: clip;
+  border-top-left-radius: var(--radius-surface);
+  background: var(--surface-page);
+  box-shadow: 0 0 0 1px var(--shell-highlight);
+}
+
+/* L'ombre de la coque, projetée sur le contenu : ombre interne à deux couches, au-dessus de tout
+   ce que la page affiche (dernier calque du cadre Figma). Elle ne prend aucun clic. */
+.contenu::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow:
+    inset 8px 8px 16px 0 var(--shadow-content),
+    inset 1px 1px 2px 0 var(--shadow-content);
+  content: "";
+  pointer-events: none;
+}
+
+.principal {
   display: flex;
   flex: 1 0 0;
   flex-direction: column;
@@ -30,14 +67,15 @@
   min-height: 0;
 }
 
-/* Page de liste : en-tête fixe, puis la zone qui défile. */
+/* Page de liste : en-tête fixe (`pageHeader`, 263:119), puis la zone qui défile. Marges du cadre
+   `content` : 28 px en haut, 32 px sur les côtés et en bas, 20 px entre l'en-tête et le tableau. */
 .enteteFixe {
   display: flex;
   flex-shrink: 0;
   flex-direction: column;
   gap: var(--space-lg);
   align-items: flex-start;
-  padding: var(--space-xl) var(--space-xl) var(--space-lg);
+  padding: 28px var(--space-xl) 20px;
 }
 
 .defilement {

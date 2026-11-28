@@ -59,7 +59,10 @@ export const AddPartnerDialog: FC<AddPartnerDialogProps> = ({ onCancel, onSave, 
   return (
     <div className={styles.scrim}>
       <div aria-labelledby="titre-ajout" aria-modal="true" className={styles.modale} role="dialog">
-        {/* FIGMA-MANQUANT: la modale (7:42) n'est pas redessinée sans son groupe « The venue »
+        {/* Le cadre « ajout » de « BO v3 » (267:103) dessine une page pleine : ce passage n'est pas
+            décidé. La modale reste une modale ; seuls le style des champs et des boutons, et les
+            deux exemples grisés (Phone, Email), viennent de ce cadre.
+            FIGMA-MANQUANT: la modale (7:42) n'est pas redessinée sans son groupe « The venue »
             (PART-2, VEN-15) : le groupe est retiré, la largeur du Figma gardée. Son sous-titre
             parle encore d'un brouillon, alors que le partenaire n'a plus d'état (VEN-36) :
             texte du Figma gardé, signalé à Alex et Quentin. */}
@@ -109,6 +112,7 @@ export const AddPartnerDialog: FC<AddPartnerDialogProps> = ({ onCancel, onSave, 
                 label="Phone"
                 name="contact_telephone"
                 onChange={changer("contact_telephone")}
+                placeholder="+855 12 345 678"
                 value={saisie.contact_telephone}
               />
               <Field
@@ -118,6 +122,7 @@ export const AddPartnerDialog: FC<AddPartnerDialogProps> = ({ onCancel, onSave, 
                 label="Email"
                 name="contact_email"
                 onChange={changer("contact_email")}
+                placeholder="name@example.com"
                 value={saisie.contact_email}
               />
             </fieldset>

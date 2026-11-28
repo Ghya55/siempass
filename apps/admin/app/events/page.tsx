@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { lireCompteConnecte } from "../lib/compte";
 import { creerClientAdmin } from "../lib/supabase-serveur";
 import { EventsScreen } from "./events-screen";
 import type { EvenementAffiche } from "./evenement";
@@ -13,7 +14,7 @@ export const dynamic = "force-dynamic";
 
 export default async function EventsPage() {
   const supabase = await creerClientAdmin();
-  const { data: session } = await supabase.auth.getUser();
+  const compte = await lireCompteConnecte(supabase);
 
   const [evenements, lieux] = await Promise.all([
     /* Bloc 2 : par date, la plus lointaine en tête. */
@@ -41,7 +42,7 @@ export default async function EventsPage() {
 
   return (
     <EventsScreen
-      adresseConnectee={session.user?.email ?? ""}
+      adresseConnectee={compte.adresse} prenomConnecte={compte.prenom}
       chargementEchoue={erreur !== null}
       evenements={affiches}
       lieux={lieux.data ?? []}

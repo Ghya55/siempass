@@ -46,3 +46,13 @@ export function lienAcces(origineAdmin: string, jeton: string): string {
 export function nomDuContact(partenaire: Partenaire): string {
   return `${partenaire.contact_prenom} ${partenaire.contact_nom}`;
 }
+
+/* Les initiales de la pastille du contact (263:138) : première lettre du premier mot, première
+   lettre du dernier — « Sophea Kimsan Prak » donne « SP », « Chanthavy Norodom-Ly » donne « CN ». */
+export function initialesDuContact(partenaire: Partenaire): string {
+  const mots = nomDuContact(partenaire).trim().split(/\s+/);
+  const premier = mots[0] ?? "";
+  const dernier = mots.length > 1 ? (mots[mots.length - 1] ?? "") : "";
+
+  return `${premier.slice(0, 1)}${dernier.slice(0, 1)}`.toUpperCase();
+}

@@ -30,7 +30,8 @@
   width: 100%;
   margin: 0;
   padding: var(--space-sm) var(--space-md);
-  border-radius: var(--radius-control);
+  /* Une boîte, pas un contrôle : dans la coque, `radius/control` est une pilule (999). */
+  border-radius: var(--radius-field);
   background: var(--color-status-neutral-bg);
   color: var(--color-text-default);
   font-size: var(--font-size-sm);

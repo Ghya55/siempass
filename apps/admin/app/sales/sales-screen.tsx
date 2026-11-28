@@ -10,6 +10,8 @@ export type SalesScreenProps = {
   ventes: VenteAffichee[];
   chargementEchoue: boolean;
   adresseConnectee: string;
+  /** Prénom du compte connecté, pour l'avatar de l'en-tête ; `null` s'il n'a pas de profil. */
+  prenomConnecte: string | null;
 };
 
 /**
@@ -19,9 +21,9 @@ export type SalesScreenProps = {
  *
  * Pas de colonne du porteur : on ne recueille rien à l'achat (PASS-5).
  */
-export const SalesScreen: FC<SalesScreenProps> = ({ ventes, chargementEchoue, adresseConnectee }) => {
+export const SalesScreen: FC<SalesScreenProps> = ({ ventes, chargementEchoue, adresseConnectee, prenomConnecte }) => {
   return (
-    <AdminShell adresse={adresseConnectee}>
+    <AdminShell adresse={adresseConnectee} prenom={prenomConnecte}>
       <AdminListPage
         entete={
           <div className={styles.entete}>

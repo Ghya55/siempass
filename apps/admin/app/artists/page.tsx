@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { lireCompteConnecte } from "../lib/compte";
 import { creerClientAdmin } from "../lib/supabase-serveur";
 import { ArtistsScreen } from "./artists-screen";
 
@@ -12,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 export default async function ArtistsPage() {
   const supabase = await creerClientAdmin();
-  const { data: session } = await supabase.auth.getUser();
+  const compte = await lireCompteConnecte(supabase);
   const { data, error } = await supabase
     .from("artists")
     .select("*")
@@ -24,7 +25,7 @@ export default async function ArtistsPage() {
 
   return (
     <ArtistsScreen
-      adresseConnectee={session.user?.email ?? ""}
+      adresseConnectee={compte.adresse} prenomConnecte={compte.prenom}
       artistes={data ?? []}
       chargementEchoue={error !== null}
     />

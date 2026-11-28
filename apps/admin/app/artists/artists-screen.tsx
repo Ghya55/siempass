@@ -17,6 +17,8 @@ export type ArtistsScreenProps = {
   chargementEchoue: boolean;
   /** Adresse du compte connecté, affichée dans la barre latérale. */
   adresseConnectee: string;
+  /** Prénom du compte connecté, pour l'avatar de l'en-tête ; `null` s'il n'a pas de profil. */
+  prenomConnecte: string | null;
 };
 
 type Panneau =
@@ -28,7 +30,7 @@ const PANNEAU_FERME: Panneau = { etat: "ferme" };
 
 /* FIGMA-MANQUANT: la page « Artists » n'est pas maquettée (specs/artists.md). Elle reprend la
    page Venues : en-tête, tableau, fiche en panneau de droite, mêmes tokens. */
-export const ArtistsScreen: FC<ArtistsScreenProps> = ({ artistes, chargementEchoue, adresseConnectee }) => {
+export const ArtistsScreen: FC<ArtistsScreenProps> = ({ artistes, chargementEchoue, adresseConnectee, prenomConnecte }) => {
   const router = useRouter();
   const [panneau, setPanneau] = useState<Panneau>(PANNEAU_FERME);
   const [enCours, setEnCours] = useState(false);
@@ -80,7 +82,7 @@ export const ArtistsScreen: FC<ArtistsScreenProps> = ({ artistes, chargementEcho
 
   return (
     <AdminShell
-      adresse={adresseConnectee}
+      adresse={adresseConnectee} prenom={prenomConnecte}
       panneau={
         <>
           {panneau.etat === "creation" && (

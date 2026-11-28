@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { SiemPassSupabaseClient } from "@siempass/db";
+import { lireCompteConnecte } from "../../../lib/compte";
 import { creerClientAdmin } from "../../../lib/supabase-serveur";
 import { EDITOR_COLUMNS, initialArticle } from "./article";
 import { VenueEditorScreen } from "./venue-editor-screen";
@@ -34,7 +35,7 @@ export default async function VenueEditorRoute({ params }: VenueEditorRouteProps
   }
 
   const supabase = await creerClientAdmin();
-  const { data: session } = await supabase.auth.getUser();
+  const compte = await lireCompteConnecte(supabase);
   const { data: venue, error } = await supabase.from("venues").select(EDITOR_COLUMNS).eq("id", id).maybeSingle();
 
   if (error !== null) {
@@ -52,7 +53,7 @@ export default async function VenueEditorRoute({ params }: VenueEditorRouteProps
         venue={venue}
         author={author}
         initialArticle={initialArticle(venue)}
-        signedInEmail={session.user?.email ?? ""}
+        signedInEmail={compte.adresse} signedInFirstName={compte.prenom}
       />
     </>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { jourCourant } from "../lib/dates";
+import { lireCompteConnecte } from "../lib/compte";
 import { creerClientAdmin } from "../lib/supabase-serveur";
 import type { Offre } from "./offre";
 import { PassesScreen } from "./passes-screen";
@@ -14,7 +15,7 @@ export const dynamic = "force-dynamic";
 
 export default async function PassesPage() {
   const supabase = await creerClientAdmin();
-  const { data: session } = await supabase.auth.getUser();
+  const compte = await lireCompteConnecte(supabase);
 
   /* Cinq lectures plutôt que des jointures imbriquées : quelques dizaines de passes (bloc 1), et
      le typage d'une relation imbriquée se tient à la main dans `database.types.ts`. */
@@ -49,7 +50,7 @@ export default async function PassesPage() {
 
   return (
     <PassesScreen
-      adresseConnectee={session.user?.email ?? ""}
+      adresseConnectee={compte.adresse} prenomConnecte={compte.prenom}
       aujourdhui={jourCourant(new Date())}
       chargementEchoue={erreur !== null}
       choix={{ lieux: lieux.data ?? [], evenements: evenements.data ?? [] }}

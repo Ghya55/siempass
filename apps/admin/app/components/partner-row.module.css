@@ -1,55 +1,110 @@
-.ligne {
-  display: flex;
-  gap: var(--space-md);
-  align-items: center;
-  width: 100%;
-  padding: var(--space-sm) var(--space-md);
-  border-top: 1px solid var(--color-border-default);
-  background: var(--color-surface-default);
-}
-
-.selectionnee {
-  background: var(--color-accent-subtle);
-}
-
-.colonneContact {
+/* `contact` (263:137) : pastille d'initiales, nom sur 220 px, téléphone. */
+.contact {
   display: flex;
   flex: 1 0 0;
-  flex-direction: column;
-  align-items: flex-start;
+  gap: var(--space-sm);
+  align-items: center;
+  align-self: stretch;
   min-width: 0;
   padding: 0;
   border: none;
   background: none;
   font-family: var(--font-family-text);
+  line-height: normal;
   text-align: left;
   cursor: pointer;
 }
 
-.colonneVenues {
-  display: flex;
-  width: 96px;
+.contact:focus-visible,
+.nombre:focus-visible,
+.nombreNul:focus-visible {
+  border-radius: var(--radius-item);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.initials {
+  display: inline-flex;
   flex-shrink: 0;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--status-neutral-bg);
+  color: var(--status-neutral-text);
+  font-size: 11px;
+  font-weight: 600;
 }
 
-.contact {
-  color: var(--color-text-default);
-  font-size: var(--font-size-sm);
-  line-height: 1.4;
+/* Nom et téléphone sur une ligne, comme dans le Figma. FIGMA-MANQUANT: le tableau rétréci par le
+   panneau ouvert n'est pas dessiné ; faute de place, le téléphone passe sous le nom plutôt que de
+   disparaître. */
+.identite {
+  display: flex;
+  flex: 1 0 0;
+  flex-wrap: wrap;
+  gap: 2px var(--space-sm);
+  align-items: center;
+  min-width: 0;
+  padding: var(--space-2xs) 0;
 }
 
-.secondaire {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-xs);
+/* Un nom plus long que la colonne du Figma se coupe plutôt qu'il ne pousse le téléphone. */
+.name {
+  width: 220px;
+  max-width: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 14px;
   font-weight: 500;
-  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.phone {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.venues {
+  display: flex;
+  width: 120px;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.nombre,
+.nombreNul {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: normal;
+  text-decoration: none;
 }
 
 .nombre {
-  color: var(--color-text-accent);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  line-height: 1.4;
-  text-decoration: none;
+  color: var(--accent-text);
+}
+
+.nombreNul {
+  color: var(--text-muted);
+}
+
+.accessLink {
+  display: flex;
+  width: 180px;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.action {
+  display: flex;
+  width: 96px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
 }

@@ -22,6 +22,8 @@ export type VenueEditorScreenProps = {
   readonly initialArticle: StoredArticle;
   /** Adresse du compte connecté, pour la barre latérale. */
   readonly signedInEmail: string;
+  /** Prénom du compte connecté, pour l'avatar de l'en-tête ; `null` s'il n'a pas de profil. */
+  readonly signedInFirstName: string | null;
 };
 
 /**
@@ -29,7 +31,7 @@ export type VenueEditorScreenProps = {
  * (vide), 128:450 (rempli), 128:740 (bloc en déplacement), 128:1241 (échec d'envoi).
  * À gauche la photo d'en-tête et l'article, à droite la fiche publique en direct.
  */
-export const VenueEditorScreen: FC<VenueEditorScreenProps> = ({ venue, author, initialArticle, signedInEmail }) => {
+export const VenueEditorScreen: FC<VenueEditorScreenProps> = ({ venue, author, initialArticle, signedInEmail, signedInFirstName }) => {
   const router = useRouter();
   const article = useVenueArticle(venue.id, initialArticle);
   const saving = useArticleSave(venue.id, initialArticle, article.stored);
@@ -54,7 +56,7 @@ export const VenueEditorScreen: FC<VenueEditorScreenProps> = ({ venue, author, i
   );
 
   return (
-    <AdminShell adresse={signedInEmail} demanderSortie={saving.hasUnsavedChanges ? askToLeave : undefined}>
+    <AdminShell adresse={signedInEmail} prenom={signedInFirstName} demanderSortie={saving.hasUnsavedChanges ? askToLeave : undefined}>
       <EditorHeader
         name={venue.nom}
         state={venue.etat}

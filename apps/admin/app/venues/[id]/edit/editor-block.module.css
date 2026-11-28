@@ -11,7 +11,8 @@
 .block[data-lifted="true"] {
   padding-block: var(--space-xs);
   border: 2px solid var(--color-accent-default);
-  border-radius: var(--radius-control);
+  /* Une boîte, pas un contrôle : dans la coque, `radius/control` est une pilule (999). */
+  border-radius: var(--radius-field);
   background: var(--color-surface-default);
 }
 
@@ -22,7 +23,8 @@
 /* `dropSlot` (128:931) : l'emplacement laissé par le bloc déplacé, à sa hauteur. */
 .dropSlot {
   border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-control);
+  /* Une boîte, pas un contrôle : dans la coque, `radius/control` est une pilule (999). */
+  border-radius: var(--radius-field);
   background: var(--color-surface-muted);
 }
 
@@ -40,7 +42,8 @@
   height: 36px;
   padding: 0;
   border: none;
-  border-radius: var(--radius-control);
+  /* Une boîte, pas un contrôle : dans la coque, `radius/control` est une pilule (999). */
+  border-radius: var(--radius-field);
   background: none;
   color: var(--color-text-muted);
   outline: none;
@@ -85,7 +88,8 @@
   min-height: calc(var(--font-size-md) * 1.45 + 2 * var(--space-sm) + 2px);
   padding: var(--space-sm);
   border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-control);
+  /* Une boîte, pas un contrôle : dans la coque, `radius/control` est une pilule (999). */
+  border-radius: var(--radius-field);
   background: var(--color-surface-default);
   color: var(--color-text-default);
   font-family: var(--font-family-text);

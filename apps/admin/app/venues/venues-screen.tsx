@@ -31,6 +31,8 @@ export type VenuesScreenProps = {
   erreurChargement: string | null;
   /** Adresse du compte connecté, affichée dans la barre latérale. */
   adresseConnectee: string;
+  /** Prénom du compte connecté, pour l'avatar de l'en-tête ; `null` s'il n'a pas de profil. */
+  prenomConnecte: string | null;
 };
 
 type Panneau = { readonly etat: "ferme" } | { readonly etat: "creation" } | { readonly etat: "fiche"; readonly id: string };
@@ -42,6 +44,7 @@ export const VenuesScreen: FC<VenuesScreenProps> = ({
   partenaireFiltre,
   erreurChargement,
   adresseConnectee,
+  prenomConnecte,
 }) => {
   const router = useRouter();
   const [panneau, setPanneau] = useState<Panneau>({ etat: "ferme" });
@@ -90,7 +93,7 @@ export const VenuesScreen: FC<VenuesScreenProps> = ({
 
   return (
     <AdminShell
-      adresse={adresseConnectee}
+      adresse={adresseConnectee} prenom={prenomConnecte}
       panneau={
         <>
           {panneau.etat === "creation" && (

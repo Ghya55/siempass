@@ -1,0 +1,123 @@
+/* Thème du back-office — collection Figma « Essai · BO v2 » (fichier rmCEVKTs8zzTMOuSQFnXno,
+   page « 90 · Essais »), modes « clair » et « sombre ». Nom CSS = nom Figma (« / » -> « - »).
+   Valeurs relevées par `get_variable_defs` sur 263:83, 264:92, 267:103, 267:353, 259:84 et
+   258:278 ; elles se remplacent en bloc à la prochaine livraison d'Alex, jamais à la main.
+
+   Pourquoi un fichier à part, et une portée : `radius/control` (999) et `radius/card` existent
+   déjà dans tokens.css avec la valeur du site (`--radius-control: 8px`). Une variable n'a qu'une
+   valeur par portée : celles-ci ne valent donc que sous `[data-theme-scope="back-office"]`,
+   l'attribut que pose la coque du back-office. Le site public n'importe pas ce fichier ; /login et
+   /p/… , hors coque, gardent tokens.css.
+
+   Le clair est le défaut. Le sombre se pose par `data-theme="dark"` sur <html>.
+
+   Les variables `shadow/…` sont des couleurs, comme dans Figma : la géométrie de l'ombre est
+   dans le composant qui la porte.
+
+   Non posées ici :
+   - `theme/is-light` et `theme/is-dark` (booléens de visibilité des icônes lune/soleil) : leur
+     équivalent dans le code est l'attribut `data-theme` ;
+   - une 46e variable annoncée par la consigne : elle n'est liée à aucun des six cadres lus,
+     `get_variable_defs` ne la renvoie donc pas. FIGMA-MANQUANT: 46e variable de « Essai · BO v2 ».
+   `accent/bg` n'est liée qu'aux cadres « BO v2 » (259:84, 258:278), plus aux cadres « BO v3 ». */
+[data-theme-scope="back-office"] {
+  color-scheme: light;
+
+  --shell-bg: #1e1735;
+  --shell-glow: #7b69f547;
+  --shell-text: #efecf8;
+  --shell-text-muted: #aba4c6;
+  --shell-accent: #b7abff;
+  --shell-accent-on: #1e1735;
+  --shell-accent-top: #cec6ff;
+  --shell-accent-bottom: #9f90fb;
+  --shell-item-active: #342a57;
+  --shell-item-active-top: #3e3368;
+  --shell-highlight: #ffffff1a;
+  --shell-field: #2c2449;
+
+  --surface-page: #f5f4f9;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f3f1f8;
+  --surface-hover: #f7f6fb;
+
+  --border-subtle: #e7e4ef;
+  --border-strong: #cfcadd;
+
+  --text-primary: #1b1629;
+  --text-muted: #666079;
+
+  --accent-bg: #5843dd;
+  --accent-bg-top: #6753e8;
+  --accent-bg-bottom: #4f3ad3;
+  --accent-on: #ffffff;
+  --accent-text: #4e39d1;
+  --accent-subtle: #ece9fd;
+  --accent-highlight: #ffffff4d;
+
+  --status-neutral-bg: #edebf3;
+  --status-neutral-text: #5a5570;
+  --status-success-bg: #dcf3e6;
+  --status-success-text: #12683f;
+
+  --focus-ring: #7b69f5;
+  --focus-halo: #7b69f53d;
+
+  --shadow-shell: #0a061666;
+  --shadow-content: #1e173524;
+  --shadow-card: #1e173512;
+  --shadow-accent: #5843dd4d;
+
+  --radius-item: 12px;
+  --radius-field: 12px;
+  --radius-card: 16px;
+  --radius-surface: 24px;
+  --radius-control: 999px;
+  --radius-full: 999px;
+}
+
+:root[data-theme="dark"] [data-theme-scope="back-office"] {
+  color-scheme: dark;
+
+  --shell-bg: #110d19;
+  --shell-glow: #7b69f538;
+  --shell-text: #e6e2f1;
+  --shell-text-muted: #9d96b5;
+  --shell-accent-on: #110d19;
+  --shell-item-active: #272039;
+  --shell-item-active-top: #30284a;
+  --shell-highlight: #ffffff14;
+  --shell-field: #1d1729;
+
+  --surface-page: #2a2439;
+  --surface-raised: #332c46;
+  --surface-sunken: #2e283f;
+  --surface-hover: #3b334e;
+
+  --border-subtle: #413957;
+  --border-strong: #584f73;
+
+  --text-primary: #ece9f5;
+  --text-muted: #a39db9;
+
+  --accent-bg: #a698ff;
+  --accent-bg-top: #b5a9ff;
+  --accent-bg-bottom: #9888f6;
+  --accent-on: #17122b;
+  --accent-text: #b7abff;
+  --accent-subtle: #3e3575;
+  --accent-highlight: #ffffff73;
+
+  --status-neutral-bg: #3f3751;
+  --status-neutral-text: #b3adc8;
+  --status-success-bg: #214839;
+  --status-success-text: #84d8ac;
+
+  --focus-ring: #b7abff;
+  --focus-halo: #b7abff47;
+
+  --shadow-shell: #00000099;
+  --shadow-content: #00000073;
+  --shadow-card: #00000052;
+  --shadow-accent: #00000073;
+}

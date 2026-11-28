@@ -5,8 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState, type FC } from "react";
 import { CHEMIN_CONNEXION } from "../lib/chemins";
 import { seDeconnecter } from "../login/actions";
-import { Button } from "./button";
-import { Calendar, MapPin, Mic, Receipt, Store, Ticket, type LucideIcon } from "lucide-react";
+import { Calendar, LogOut, MapPin, Mic, Receipt, Store, Ticket, type LucideIcon } from "lucide-react";
 import styles from "./admin-sidebar.module.css";
 
 type Entree = {
@@ -15,7 +14,7 @@ type Entree = {
   readonly icone: LucideIcon;
 };
 
-/* Les écrans du back-office, dans l'ordre de la barre du Figma (`AdminSidebar`, 6:9 ; CAT-1).
+/* Les écrans du back-office, dans l'ordre de la barre du Figma (`sidebar`, 263:84 ; CAT-1).
    « Passes » est le catalogue, « Sales » la liste des passes vendus (PASS-22). */
 const ENTREES: readonly Entree[] = [
   { chemin: "/partners", libelle: "Partners", icone: Store },
@@ -52,7 +51,7 @@ export const AdminSidebar: FC<AdminSidebarProps> = ({ adresse, demanderSortie })
 
   return (
     <nav className={styles.sidebar}>
-      <div className={styles.logo}>
+      <div className={styles.brand}>
         <span className={styles.marque}>SiemPass</span>
         <span className={styles.sousTitre}>Back-office</span>
       </div>
@@ -76,7 +75,7 @@ export const AdminSidebar: FC<AdminSidebarProps> = ({ adresse, demanderSortie })
                   }
                 }}
               >
-                <entree.icone size={18} />
+                <entree.icone aria-hidden="true" size={18} />
                 {entree.libelle}
               </Link>
             </li>
@@ -85,20 +84,18 @@ export const AdminSidebar: FC<AdminSidebarProps> = ({ adresse, demanderSortie })
       </ul>
       <div className={styles.spacer} />
       <div className={styles.compte}>
-        <div className={styles.user}>
-          {/* FIGMA-MANQUANT: le bloc du Figma montre un avatar et le nom « Admin », sans
-              déconnexion — il a été maquetté quand aucun écran de connexion n'existait
-              (DEMO-20). L'adresse connectée y prend la place du nom, et « Sign out » est
-              ajouté avec le bouton existant : sans lui, on ne peut pas tester deux comptes.
-              Attend Alex. */}
-          <span className={styles.avatar}>{initiale(adresse)}</span>
-          <span className={styles.userNom} title={adresse}>
+        {/* FIGMA-MANQUANT: la coque « BO v3 » (263:84) ne dessine ni l'adresse du compte ni la
+            déconnexion ; l'avatar y est passé dans l'en-tête. Les deux restent ici, en bas de la
+            barre, dans les couleurs de la coque : sans « Sign out », on ne peut pas tester deux
+            comptes. Attend Alex. */}
+        {adresse !== "" && (
+          <span className={styles.adresse} title={adresse}>
             {adresse}
           </span>
-        </div>
-        <Button
+        )}
+        <button
+          className={styles.sortie}
           disabled={enCours}
-          label="Sign out"
           onClick={() => {
             if (demanderSortie === undefined) {
               void deconnecter();
@@ -108,13 +105,12 @@ export const AdminSidebar: FC<AdminSidebarProps> = ({ adresse, demanderSortie })
               void deconnecter();
             });
           }}
-          tone="secondary"
-        />
+          type="button"
+        >
+          <LogOut aria-hidden="true" size={18} />
+          Sign out
+        </button>
       </div>
     </nav>
   );
 };
-
-function initiale(adresse: string): string {
-  return adresse === "" ? "?" : adresse.slice(0, 1).toUpperCase();
-}

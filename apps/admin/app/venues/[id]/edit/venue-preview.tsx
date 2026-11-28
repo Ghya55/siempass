@@ -18,7 +18,8 @@ export type VenuePreviewProps = {
 export const VenuePreview: FC<VenuePreviewProps> = memo(function VenuePreview({ venue }) {
   return (
     <aside className={styles.preview} aria-label="Preview">
-      <div className={styles.phone}>
+      {/* La page du site garde les couleurs du site, quel que soit le thème du back-office. */}
+      <div className={styles.phone} data-theme-scope="site">
         <div className={styles.screen}>
           <VenuePage
             venue={venue}
