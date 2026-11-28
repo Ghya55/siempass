@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import type { FC } from "react";
-import { formatJourCourtInstant } from "../lib/dates";
-import { initialesDuContact, nomDuContact, type Partenaire } from "../partners/partenaire";
+import { formatJourCourtInstant } from "@/app/lib/dates";
+import { initialesDuContact, nomDuContact, type Partenaire } from "@/app/(bo)/partners/partenaire";
 import { Button } from "./button";
 import { StatusPill } from "./status-pill";
 import { TableCardRow } from "./table-card";

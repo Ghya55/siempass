@@ -2,7 +2,7 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useSyncExternalStore, type FC } from "react";
-import { ATTRIBUT_THEME, CLE_THEME, estUnTheme, type Theme } from "../lib/theme";
+import { ATTRIBUT_THEME, CLE_THEME, estUnTheme, type Theme } from "@/app/lib/theme";
 import styles from "./theme-toggle.module.css";
 
 /* Le thème courant est l'attribut `data-theme` de <html>, posé avant le rendu par le script de

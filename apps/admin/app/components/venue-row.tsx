@@ -2,7 +2,7 @@
 
 import type { FC } from "react";
 import type { EtatPartenaire } from "@siempass/db";
-import { PASTILLE_DE_L_ETAT } from "../lib/etat";
+import { PASTILLE_DE_L_ETAT } from "@/app/lib/etat";
 import { StatusPill } from "./status-pill";
 import { TableCardRow, TableCell } from "./table-card";
 import { LARGEUR_COLONNE_VENUES } from "./venue-table-header-row";

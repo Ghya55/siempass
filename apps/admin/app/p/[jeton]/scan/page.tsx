@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,9 +15,6 @@ export const metadata: Metadata = {
   description: "Scan a SiemPass at the counter.",
 };
 
-/** Un scan ne se met jamais en cache : chaque passage interroge la fonction de validation. */
-export const dynamic = "force-dynamic";
-
 type ProprietesPage = {
   readonly params: Promise<{ readonly jeton: string }>;
   readonly searchParams: Promise<{ readonly code?: string }>;
@@ -29,7 +27,7 @@ type ProprietesPage = {
  * fournir, et cette route n'affiche aucun champ de saisie (DEMO-7, DEMO-15). Conséquence
  * utile : les trois résultats sont vérifiables dans un navigateur sans appareil photo.
  */
-export default async function ScanPage({ params, searchParams }: ProprietesPage) {
+async function ScanContenu({ params, searchParams }: ProprietesPage) {
   const { jeton } = await params;
   const { code } = await searchParams;
 
@@ -113,5 +111,15 @@ function PastilleResultat({ resultat }: { readonly resultat: ResultatScan["resul
     <span className={styles.pastille}>
       <Icone size={40} />
     </span>
+  );
+}
+
+/* Lue en base à chaque affichage, derrière `<Suspense>` : rien n'est pré-rendu ni mis en cache.
+   FIGMA-MANQUANT: pas d'état de chargement dessiné pour cet écran ; rien ne s'affiche en attendant. */
+export default function ScanPage(props: ProprietesPage) {
+  return (
+    <Suspense fallback={null}>
+      <ScanContenu {...props} />
+    </Suspense>
   );
 }

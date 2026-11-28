@@ -1,5 +1,5 @@
 ---
-statut: proposée
+statut: décidée par Ghya le 2026-11-29
 auteur: Richard
 date: 2026-11-28
 ---
@@ -29,8 +29,8 @@ effet visible tout de suite, squelette si les données arrivent après. Revue du
   `partialPrefetching`, coque de route + `<Suspense>`) : le moins de code changé, voie officielle.
 
 ## Décision
-Proposée par Richard (technique, dans le cadre) ; l'ordre et le lancement sont à Ghya. Un lot = une
-conversation = une PR = un passage sur staging.
+Proposée par Richard, validée par Ghya le 29/11 (« fais dans l'ordre »). Un lot = une PR = un
+passage sur staging. Lots 0 et 1 livrés le 29/11.
 0. **Filet et réglages.** Région `sin1` (`vercel.json` des deux apps). Tests Playwright `instant()`
    de la navigation du menu, rouges d'abord : la CI garde ensuite le résultat.
 1. **Navigation instantanée du back-office.** Coque dans un layout, montée une fois ; chaque page =

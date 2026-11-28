@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { checkSupabaseConnection } from "@siempass/db";
 import styles from "./page.module.css";
@@ -7,10 +8,7 @@ export const metadata: Metadata = {
   description: "Page de socle : état de la connexion à Supabase.",
 };
 
-// Appel réseau à chaque affichage : rien n'est pré-rendu au build (voir apps/site).
-export const dynamic = "force-dynamic";
-
-export default async function HomePage() {
+async function HomeContenu() {
   const connection = await checkSupabaseConnection();
   const isConnected = connection.status === "connecte";
 
@@ -27,5 +25,15 @@ export default async function HomePage() {
         <p className={styles.detail}>{connection.detail}</p>
       </section>
     </main>
+  );
+}
+
+/* Lue en base à chaque affichage, derrière `<Suspense>` : rien n'est pré-rendu ni mis en cache.
+   FIGMA-MANQUANT: pas d'état de chargement dessiné pour cet écran ; rien ne s'affiche en attendant. */
+export default function HomePage() {
+  return (
+    <Suspense fallback={null}>
+      <HomeContenu />
+    </Suspense>
   );
 }

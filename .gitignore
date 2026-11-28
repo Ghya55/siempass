@@ -18,3 +18,7 @@ supabase/.branches/
 .vscode/
 .idea/
 .claude/settings.local.json
+
+# Playwright
+test-results/
+playwright-report/

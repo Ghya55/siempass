@@ -1,0 +1,73 @@
+/* Squelettes de chargement (plan du 28/11, lot 1).
+   FIGMA-MANQUANT: aucun squelette n'est dessiné dans « BO v3 ». Formes déduites des écrans :
+   en-tête de page réel, puis des lignes de tableau aux mesures de `TableCardRow`. Attend Alex. */
+.barre {
+  display: block;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background: var(--border-subtle);
+  animation: pulsation 1.4s ease-in-out infinite;
+}
+
+.ligne {
+  display: flex;
+  gap: var(--space-xl);
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-lg);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ligne:last-child {
+  border-bottom: 0;
+}
+
+.enTete {
+  min-height: 40px;
+}
+
+.cellule {
+  flex: 1 1 0;
+}
+
+.sousTitre {
+  width: 96px;
+  margin-top: 6px;
+}
+
+/* Page d'édition (article d'un lieu, page de Documentation) : un titre et quelques paragraphes. */
+.page {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-height: 0;
+  padding: 28px var(--space-xl);
+}
+
+.titreDePage {
+  width: 280px;
+  height: 24px;
+}
+
+.paragraphe {
+  height: 14px;
+}
+
+@keyframes pulsation {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barre {
+    animation: none;
+  }
+}

@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "@siempass/db";
 import type { Database, SiemPassSupabaseClient } from "@siempass/db";
 
@@ -15,6 +16,10 @@ import type { Database, SiemPassSupabaseClient } from "@siempass/db";
  * requêtes de deux visiteurs (même raison que dans `packages/db`).
  */
 export async function creerClientAdmin(): Promise<SiemPassSupabaseClient> {
+  /* Tout ce qui lit avec la session se rend à la requête, jamais d'avance : sans cette ligne, Next
+     tente de pré-rendre le contenu de session pour le préchargement et bute sur l'horloge que
+     lit la vérification du jeton. La coque préchargée s'arrête donc aux squelettes, comme voulu. */
+  await connection();
   const cookiesDeLaRequete = await cookies();
 
   return createServerClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {

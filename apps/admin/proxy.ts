@@ -39,10 +39,14 @@ export async function proxy(requete: NextRequest): Promise<NextResponse> {
     },
   });
 
-  /* `getUser()` et non `getSession()` : la session vient d'un cookie, que le navigateur peut
-     écrire ; `getUser()` fait vérifier le jeton par Supabase. */
-  const { data } = await supabase.auth.getUser();
-  const connecte = data.user !== null;
+  /* `getClaims()` et non `getSession()` : la session vient d'un cookie, que le navigateur peut
+     écrire ; `getClaims()` vérifie la signature du jeton, après l'avoir renouvelé s'il a expiré
+     (c'est ce renouvellement qui passe par `setAll`). Et non `getUser()` : le projet signe en
+     ES256, la clé publique est gardée en mémoire, donc aucun aller-retour vers Supabase Auth à
+     chaque requête. Contrepartie : une session révoquée ailleurs reste admise jusqu'à
+     l'expiration du jeton (une heure au plus) ; la base, elle, juge chaque requête. */
+  const { data } = await supabase.auth.getClaims();
+  const connecte = data !== null;
   const surEcranDeConnexion = requete.nextUrl.pathname === CHEMIN_CONNEXION;
 
   if (!connecte && !surEcranDeConnexion) {
