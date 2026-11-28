@@ -184,3 +184,20 @@ on conflict do nothing;
 insert into public.pass_offer_events (offre_id, evenement_id) values
   ('5eed0000-0000-0000-0000-0000000000f2', '5eed0000-0000-0000-0000-0000000000e1')
 on conflict do nothing;
+
+-- Documentation (specs/documentation.md) : quelques dossiers et pages factices, aucun contenu
+-- réel de l'entreprise.
+insert into public.doc_folders (id, nom, parent_id) values
+  ('5eed0000-0000-0000-0000-0000000000d1', 'Demo Partners', null),
+  ('5eed0000-0000-0000-0000-0000000000d2', 'Demo Riverside Bar', '5eed0000-0000-0000-0000-0000000000d1'),
+  ('5eed0000-0000-0000-0000-0000000000d3', 'Demo Empty Folder', null)
+on conflict (id) do nothing;
+
+insert into public.doc_pages (id, titre, blocs, dossier_id) values
+  ('5eed0000-0000-0000-0000-0000000000a1', 'Demo partner strategy',
+   '[{"id":"5eed-b1","type":"heading","props":{"level":1},"content":[{"type":"text","text":"Goals","styles":{}}],"children":[]},
+     {"id":"5eed-b2","type":"paragraph","props":{},"content":[{"type":"text","text":"Fictional notes for local testing.","styles":{"bold":true}}],"children":[]},
+     {"id":"5eed-b3","type":"checkListItem","props":{"checked":true},"content":[{"type":"text","text":"First visit","styles":{}}],"children":[]}]',
+   '5eed0000-0000-0000-0000-0000000000d2'),
+  ('5eed0000-0000-0000-0000-0000000000a2', 'Demo event notes', '[]', null)
+on conflict (id) do nothing;

@@ -222,6 +222,63 @@ export type Database = {
         };
         Relationships: [];
       };
+      /* Documentation (migration 20261128120000, specs/documentation.md). Tout pour
+         `authenticated`, rien pour `anon` (DOC-1). `supprime_le` posé : à la corbeille (DOC-40).
+         `blocs` : le JSON de l'éditeur, assaini par le back-office (DOC-11). */
+      doc_folders: {
+        Row: {
+          id: string;
+          created_at: string;
+          nom: string;
+          parent_id: string | null;
+          supprime_le: string | null;
+        };
+        Insert: {
+          id?: string;
+          created_at?: string;
+          nom?: string;
+          parent_id?: string | null;
+          supprime_le?: string | null;
+        };
+        Update: {
+          id?: string;
+          created_at?: string;
+          nom?: string;
+          parent_id?: string | null;
+          supprime_le?: string | null;
+        };
+        Relationships: [];
+      };
+      doc_pages: {
+        Row: {
+          id: string;
+          created_at: string;
+          modifie_le: string;
+          titre: string;
+          blocs: Json;
+          dossier_id: string | null;
+          supprime_le: string | null;
+        };
+        Insert: {
+          id?: string;
+          created_at?: string;
+          modifie_le?: string;
+          titre?: string;
+          blocs?: Json;
+          dossier_id?: string | null;
+          supprime_le?: string | null;
+        };
+        Update: {
+          id?: string;
+          created_at?: string;
+          modifie_le?: string;
+          titre?: string;
+          blocs?: Json;
+          dossier_id?: string | null;
+          supprime_le?: string | null;
+        };
+        Relationships: [];
+      };
       /* Événements (migration 20261128100000, specs/events.md). Lecture, ajout et modification
          par `authenticated` ; ni suppression, ni lecture par `anon` (EVT-7, EVT-19). */
       events: {
@@ -404,6 +461,21 @@ export type Database = {
           lieux_en_ligne: number;
           evenements: Json;
         }[];
+      };
+      /* Documentation (20261128120000) : copie au même endroit, « (copy) » en plus (DOC-38) ;
+         rend l'identifiant de la copie. Effacement d'un dossier et de ce qui est parti avec lui
+         (DOC-42). */
+      dupliquer_doc_page: {
+        Args: { page_id: string };
+        Returns: string;
+      };
+      dupliquer_doc_folder: {
+        Args: { dossier_id: string };
+        Returns: string;
+      };
+      effacer_doc_folder: {
+        Args: { dossier_id: string };
+        Returns: undefined;
       };
       prenom_auteur_du_lieu: {
         Args: { lieu_slug: string };
