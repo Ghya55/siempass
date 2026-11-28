@@ -14,7 +14,7 @@ body {
 /* ── Pont provisoire : anciens tokens -> thème du back-office ─────────────────────────────────
    Les écrans pas encore revus (Venues, Events, Passes, Sales, Artists, les panneaux, l'éditeur
    d'un lieu) lisent encore `--color-*`. Dans la coque, ces noms prennent la valeur de la variable
-   « Essai · BO v2 » du même rôle : ils suivent le clair et le sombre sans qu'on touche aux écrans.
+   « Thème · Back-office » du même rôle : ils suivent le clair et le sombre sans qu'on touche aux écrans.
    Rien n'est renommé ni supprimé ; une ligne s'efface quand plus aucun écran de la coque ne lit
    le nom. Le site, /login et /p/… ne voient pas ce bloc. */
 [data-theme-scope="back-office"] {
@@ -40,7 +40,7 @@ body {
   color: var(--text-primary);
 }
 
-/* FIGMA-MANQUANT: ni `status/danger-*` ni `status/warning-*` dans « Essai · BO v2 ». En clair, les
+/* FIGMA-MANQUANT: ni `status/danger-*` ni `status/warning-*` dans « Thème · Back-office ». En clair, les
    tokens du site restent tels quels. En sombre, leur texte foncé serait illisible sur une surface
    foncée : la paire est inversée (le fond clair devient le texte), sans inventer de couleur. */
 :root[data-theme="dark"] [data-theme-scope="back-office"] {

@@ -69,7 +69,7 @@
 
 /* FIGMA-MANQUANT: l'état d'erreur n'est pas dessiné dans « BO v3 ». L'existant est gardé
    (state=error, 123:130) : bordure et message dans le token danger du site, que la collection
-   « Essai · BO v2 » n'a pas. */
+   « Thème · Back-office » n'a pas. */
 .saisieFautive {
   border-color: var(--color-status-danger-fg);
 }
