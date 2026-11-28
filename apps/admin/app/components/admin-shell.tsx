@@ -1,40 +1,38 @@
 import type { FC, ReactNode } from "react";
+import { AdminHeader, type AdminHeaderProps } from "./admin-header";
 import { AdminSidebar, type AdminSidebarProps } from "./admin-sidebar";
 import styles from "./admin-shell.module.css";
 
-export type AdminShellProps = AdminSidebarProps & {
-  /**
-   * Emplacement de l'en-tête de coquille, au-dessus du contenu et à droite de la barre latérale.
-   * Vide aujourd'hui : rien n'est rendu tant qu'il n'est pas donné (la recherche globale viendra ici).
-   */
-  enteteCoquille?: ReactNode;
-  /** Panneau de droite (fiche d'un lieu, d'un partenaire), à hauteur de la fenêtre. */
-  panneau?: ReactNode;
-  children: ReactNode;
-};
+export type AdminShellProps = AdminSidebarProps &
+  AdminHeaderProps & {
+    /** Panneau de droite (fiche d'un lieu, d'un partenaire), à hauteur du contenu. */
+    panneau?: ReactNode;
+    children: ReactNode;
+  };
 
 /**
- * Coquille commune des écrans connectés : barre latérale pleine hauteur, colonne de contenu, panneau
- * optionnel. La fenêtre ne défile pas ; chaque écran décide quelle zone défile (`AdminListPage`
- * pour les tableaux, l'éditeur d'article pour ses deux colonnes).
+ * Coque commune des écrans connectés (Figma « BO v3 », 263:83) : barre latérale et en-tête de la
+ * même couleur, en L ; le contenu est posé dedans, coin haut-gauche arrondi, et la coque projette
+ * son ombre SUR lui.
+ *
+ * `data-theme-scope="back-office"` ouvre la portée des variables du thème
+ * (`packages/tokens/back-office.css`) : tout ce qui est rendu dans la coque les lit, rien dehors.
+ *
+ * La fenêtre ne défile pas ; chaque écran décide quelle zone défile (`AdminListPage` pour les
+ * tableaux, l'éditeur d'article pour ses deux colonnes).
  */
-export const AdminShell: FC<AdminShellProps> = ({
-  adresse,
-  demanderSortie,
-  enteteCoquille,
-  panneau,
-  children,
-}) => {
+export const AdminShell: FC<AdminShellProps> = ({ adresse, prenom, demanderSortie, panneau, children }) => {
   return (
-    <div className={styles.coquille}>
+    <div className={styles.coquille} data-theme-scope="back-office">
+      <span aria-hidden="true" className={styles.shellGlow} />
       <AdminSidebar adresse={adresse} demanderSortie={demanderSortie} />
       <div className={styles.colonne}>
-        {enteteCoquille === undefined ? null : (
-          <header className={styles.enteteCoquille}>{enteteCoquille}</header>
-        )}
-        <main className={styles.contenu}>{children}</main>
+        <AdminHeader adresse={adresse} prenom={prenom} />
+        <div className={styles.contenu}>
+          <main className={styles.principal}>{children}</main>
+          {panneau}
+        </div>
       </div>
-      {panneau}
     </div>
   );
 };

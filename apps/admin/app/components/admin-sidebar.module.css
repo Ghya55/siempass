@@ -1,83 +1,96 @@
+/* `sidebar` (263:84) : 240 px, dans la couleur de la coque (le fond est celui de `.coquille`). */
 .sidebar {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-xl);
+  gap: var(--space-xs);
   align-items: flex-start;
   width: 240px;
   flex-shrink: 0;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--space-lg) var(--space-md);
-  border-right: 1px solid var(--color-border-default);
-  background: var(--color-surface-default);
+  padding: 0 var(--space-sm) var(--space-md);
 }
 
-.logo {
+/* `brand` (263:85) : même hauteur que l'en-tête, la lueur iris passe derrière. */
+.brand {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0 var(--space-xs);
+  flex-shrink: 0;
+  gap: var(--space-xs);
+  align-items: center;
+  width: 100%;
+  height: 60px;
+  padding: 0 10px 0 var(--space-sm);
+  line-height: normal;
+  white-space: nowrap;
 }
 
 .marque {
-  color: var(--color-text-accent);
-  font-family: var(--font-family-display);
-  font-size: var(--font-size-xl);
+  color: var(--shell-text);
+  font-size: 16px;
   font-weight: 600;
-  line-height: 1.2;
+  letter-spacing: -0.16px;
 }
 
 .sousTitre {
-  color: var(--color-text-muted);
+  color: var(--shell-text-muted);
   font-size: var(--font-size-xs);
-  font-weight: 500;
-  line-height: 1.35;
 }
 
 .nav {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2xs);
+  gap: 2px;
   width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* L'état inactif n'est pas dans la description Figma de la barre, qui ne montrait qu'un seul
-   élément, actif. Même gabarit que l'actif, sans le fond ni l'accent. */
-.navItem {
-  display: flex;
-  gap: var(--space-xs);
-  align-items: center;
-  width: 100%;
-  padding: var(--space-xs) var(--space-sm);
-  border-radius: var(--radius-control);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-  font-weight: 500;
-  line-height: 1.4;
-  text-decoration: none;
-}
-
-.navItem:hover {
-  background: var(--color-surface-muted);
-  color: var(--color-text-default);
-}
-
+/* `navItem` (263:92). */
+.navItem,
 .navItemActif {
-  text-decoration: none;
   display: flex;
-  gap: var(--space-xs);
+  gap: 10px;
   align-items: center;
   width: 100%;
-  padding: var(--space-xs) var(--space-sm);
-  border-radius: var(--radius-control);
-  background: var(--color-accent-subtle);
-  color: var(--color-text-accent);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  line-height: 1.4;
+  height: 36px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-item);
+  color: var(--shell-text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: normal;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* FIGMA-MANQUANT: le survol d'une entrée inactive n'est pas dessiné. Le texte passe à la couleur
+   de l'entrée active, sans fond. */
+.navItem:hover {
+  color: var(--shell-text);
+}
+
+.navItem:focus-visible,
+.navItemActif:focus-visible,
+.sortie:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* `navItem · active` (263:89) : dégradé vertical, ombre portée de la coque, reflet d'un pixel.
+   FIGMA-MANQUANT: la couleur des icônes ne passe pas par le MCP (elles arrivent en image). Sur le
+   rendu, celle de l'entrée active est dans l'accent de la coque : `shell/accent`. */
+.navItemActif {
+  background: linear-gradient(to bottom, var(--shell-item-active-top), var(--shell-item-active));
+  box-shadow:
+    0 2px 6px 0 var(--shadow-shell),
+    inset 0 1px 0 0 var(--shell-highlight);
+  color: var(--shell-text);
+}
+
+.navItemActif svg {
+  color: var(--shell-accent);
 }
 
 .spacer {
@@ -92,34 +105,41 @@
   width: 100%;
 }
 
-.user {
-  display: flex;
-  gap: var(--space-xs);
-  align-items: center;
-  min-width: 0;
-  padding: 0 var(--space-xs);
-}
-
-.avatar {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-brand-strong);
-  color: var(--color-text-accent);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-}
-
-/* Une adresse est plus longue qu'un prénom : elle se coupe plutôt qu'elle n'élargit la colonne. */
-.userNom {
+/* Une adresse est longue : elle se coupe plutôt qu'elle n'élargit la colonne. */
+.adresse {
   overflow: hidden;
-  color: var(--color-text-default);
-  font-size: var(--font-size-sm);
-  line-height: 1.4;
+  padding: 0 var(--space-sm);
+  color: var(--shell-text-muted);
+  font-size: var(--font-size-xs);
+  line-height: normal;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Même gabarit qu'une entrée de navigation inactive. */
+.sortie {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--space-sm);
+  border: none;
+  border-radius: var(--radius-item);
+  background: none;
+  color: var(--shell-text-muted);
+  font-family: var(--font-family-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: normal;
+  cursor: pointer;
+}
+
+.sortie:hover {
+  color: var(--shell-text);
+}
+
+.sortie:disabled {
+  opacity: 0.5;
+  cursor: default;
 }

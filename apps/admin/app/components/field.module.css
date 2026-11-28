@@ -1,54 +1,75 @@
+/* « Field » dans le style « BO v3 » (267:322) : libellé de 13 px, champ de 40 px en surface
+   creusée, rayon `radius/field`. */
 .champ {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
+  gap: 6px;
   align-items: flex-start;
   width: 100%;
 }
 
 .ligneLabel {
   display: flex;
-  gap: var(--space-xs);
-  align-items: baseline;
+  gap: 6px;
+  align-items: center;
   width: 100%;
+  line-height: normal;
 }
 
 .label {
-  color: var(--color-text-default);
+  color: var(--text-primary);
   font-size: var(--font-size-sm);
-  font-weight: 600;
-  line-height: 1.4;
+  font-weight: 500;
 }
 
 .facultatif {
-  color: var(--color-text-muted);
+  color: var(--text-muted);
   font-size: var(--font-size-xs);
-  font-weight: 500;
-  line-height: 1.35;
 }
 
+/* `input` (267:325). */
 .saisie {
   width: 100%;
-  padding: var(--space-sm);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-control);
-  background: var(--color-surface-default);
-  color: var(--color-text-default);
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-field);
+  background: var(--surface-sunken);
+  color: var(--text-primary);
+  caret-color: var(--accent-text);
   font-family: var(--font-family-text);
-  font-size: var(--font-size-md);
-  line-height: 1.45;
+  font-size: 14px;
+  line-height: normal;
+  transition-property: background-color, border-color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* « Field · Last name · focus » (267:330) : surface relevée, anneau `focus/ring`, halo de 3 px. */
+.saisie:focus {
+  border-color: var(--focus-ring);
+  background: var(--surface-raised);
+  box-shadow: 0 0 0 3px var(--focus-halo);
+  outline: none;
+}
+
+/* FIGMA-MANQUANT: le champ multiligne n'est pas dessiné dans « BO v3 ». Même habillage, hauteur
+   d'avant, marge intérieure verticale pour que le texte ne colle pas au bord. */
 .multiligne {
   height: 88px;
+  padding: 10px 14px;
+  line-height: 1.45;
   resize: vertical;
 }
 
 .saisie::placeholder {
-  color: var(--color-text-muted);
+  color: var(--text-muted);
+  opacity: 1;
 }
 
-/* state=error (123:130) : bordure danger. */
+/* FIGMA-MANQUANT: l'état d'erreur n'est pas dessiné dans « BO v3 ». L'existant est gardé
+   (state=error, 123:130) : bordure et message dans le token danger du site, que la collection
+   « Essai · BO v2 » n'a pas. */
 .saisieFautive {
   border-color: var(--color-status-danger-fg);
 }
@@ -60,22 +81,23 @@
 
 /* kind=select (123:122) : la place du chevron est réservée à droite du texte. */
 .liste {
-  padding-right: calc(var(--space-sm) + 20px + var(--space-xs));
+  padding-right: calc(14px + 20px + var(--space-xs));
   appearance: none;
   cursor: pointer;
 }
 
 /* state=placeholder (160:1613) : l'invite en texte atténué. */
 .listeVide {
-  color: var(--color-text-muted);
+  color: var(--text-muted);
 }
 
 .chevron {
   position: absolute;
   top: 50%;
-  right: var(--space-sm);
+  right: 14px;
   display: inline-flex;
   transform: translateY(-50%);
+  color: var(--text-muted);
   pointer-events: none;
 }
 
@@ -86,11 +108,11 @@
   width: 100%;
   height: 88px;
   padding: var(--space-sm);
-  border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-control);
-  background: var(--color-surface-muted);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-md);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-field);
+  background: var(--surface-sunken);
+  color: var(--text-muted);
+  font-size: 14px;
   line-height: 1.45;
   text-align: center;
 }
@@ -104,4 +126,10 @@
   font-size: var(--font-size-xs);
   font-weight: 500;
   line-height: 1.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saisie {
+    transition: none;
+  }
 }

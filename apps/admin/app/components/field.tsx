@@ -27,6 +27,8 @@ type FieldSaisie = FieldEditable & {
   kind: "text" | "password" | "multiline" | "date";
   /* Indication au gestionnaire de mots de passe du navigateur. Absent : comportement par défaut. */
   autoComplete?: string;
+  /* Exemple grisé d'un champ vide (« Field · Phone · empty », 267:334). Absent : champ vide. */
+  placeholder?: string;
 };
 
 export type FieldOption = {
@@ -48,7 +50,8 @@ type FieldPhoto = FieldCommun & {
 
 export type FieldProps = FieldSaisie | FieldSelect | FieldPhoto;
 
-/* Champ de formulaire avec libellé (Figma « Field », 5:29). isOptional affiche « Optional ».
+/* Champ de formulaire avec libellé (Figma « Field », 5:29 ; style « BO v3 », 267:322).
+   isOptional affiche « Optional ».
    L'état du Figma (default, error, placeholder) se déduit des données : `erreur` non nulle donne
    state=error, une liste sans valeur donne state=placeholder. */
 export const Field: FC<FieldProps> = (props) => {
@@ -71,6 +74,7 @@ export const Field: FC<FieldProps> = (props) => {
           onChange={(evenement) => {
             props.onChange(evenement.target.value);
           }}
+          placeholder={props.placeholder}
           type={props.kind}
           value={props.value}
         />
