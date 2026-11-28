@@ -1,0 +1,48 @@
+/* FIGMA-MANQUANT: menu non dessiné ; surfaces et rayons du thème « BO v3 », dans la barre. */
+.menu {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  max-width: 216px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: var(--space-2xs);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-item);
+  background: var(--surface-raised);
+  box-shadow: 0 8px 24px 0 var(--shadow-card);
+  color: var(--text-primary);
+}
+
+.element {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 var(--space-sm);
+  border: none;
+  border-radius: calc(var(--radius-item) - var(--space-2xs));
+  background: none;
+  color: inherit;
+  font-family: var(--font-family-text);
+  font-size: var(--font-size-sm);
+  text-align: start;
+  cursor: pointer;
+}
+
+.element:hover,
+.element:focus-visible {
+  background: var(--surface-hover);
+  outline: none;
+}
+
+.libelle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

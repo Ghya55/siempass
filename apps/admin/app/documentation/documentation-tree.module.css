@@ -1,0 +1,199 @@
+/* FIGMA-MANQUANT: le bas de la barre n'est pas dessiné (décision du 28/11, référence Notion).
+   Mêmes gabarit et couleurs que les entrées du haut (`navItem`, 263:92), dans la coque. */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+
+/* DOC-24 : le séparateur entre les six entrées du haut et « Documentation ». */
+.separateur {
+  width: 100%;
+  height: 1px;
+  margin: var(--space-xs) 0;
+  border: none;
+  background: var(--shell-highlight);
+}
+
+.arbre {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+
+.liste {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Une ligne : chevron, nom, outils au survol. Les outils restent visibles tant que leur menu est
+   ouvert, ou qu'un de leurs boutons a le focus. */
+.ligne {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 32px;
+  border-radius: var(--radius-item);
+}
+
+.ligne:hover {
+  background: var(--shell-item-active);
+}
+
+.chevron {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: var(--space-2xs);
+  background: none;
+  color: var(--shell-text-muted);
+  cursor: pointer;
+}
+
+span.chevron {
+  cursor: default;
+}
+
+.chevron svg {
+  transition: transform 120ms ease-out;
+}
+
+.chevronOuvert {
+  transform: rotate(90deg);
+}
+
+.element,
+.lien,
+.lienActif {
+  display: flex;
+  flex: 1 1 0;
+  gap: var(--space-xs);
+  align-items: center;
+  min-width: 0;
+  height: 32px;
+  padding: 0 var(--space-2xs);
+  border: none;
+  border-radius: var(--radius-item);
+  background: none;
+  color: var(--shell-text-muted);
+  font-family: var(--font-family-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: normal;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.element:hover,
+.lien:hover {
+  color: var(--shell-text);
+}
+
+/* La page ouverte (DOC-14) : même accent que l'entrée active du haut. */
+.lienActif {
+  color: var(--shell-text);
+}
+
+.lienActif svg {
+  color: var(--shell-accent);
+}
+
+.nom {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.outils,
+.outilsOuverts {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.outils {
+  visibility: hidden;
+}
+
+.ligne:hover .outils,
+.outils:focus-within {
+  visibility: visible;
+}
+
+.outil {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--space-2xs);
+  background: none;
+  color: var(--shell-text-muted);
+  cursor: pointer;
+}
+
+.outil:hover {
+  background: var(--shell-item-active-top);
+  color: var(--shell-text);
+}
+
+.chevron:focus-visible,
+.element:focus-visible,
+.lien:focus-visible,
+.lienActif:focus-visible,
+.outil:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.champ {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 28px;
+  padding: 0 var(--space-xs);
+  border: 1px solid var(--focus-ring);
+  border-radius: var(--space-xs);
+  background: var(--shell-field);
+  color: var(--shell-text);
+  font-family: var(--font-family-text);
+  font-size: 14px;
+  outline: none;
+}
+
+.champ::placeholder {
+  color: var(--shell-text-muted);
+}
+
+.vide,
+.message {
+  margin: 0;
+  padding-block: var(--space-2xs);
+  color: var(--shell-text-muted);
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
+}
+
+.vide {
+  /* Aligné sur les noms du niveau, après le chevron. */
+  margin-inline-start: 26px;
+}
+
+.message {
+  padding-inline: var(--space-sm);
+}

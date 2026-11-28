@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, type FC } from "react";
+import { DocumentationTree } from "../documentation/documentation-tree";
 import { CHEMIN_CONNEXION } from "../lib/chemins";
 import { seDeconnecter } from "../login/actions";
 import { Calendar, LogOut, MapPin, Mic, Receipt, Store, Ticket, type LucideIcon } from "lucide-react";
@@ -82,6 +83,8 @@ export const AdminSidebar: FC<AdminSidebarProps> = ({ adresse, demanderSortie })
           );
         })}
       </ul>
+      {/* DOC-3, DOC-24 : les six entrées ci-dessus ne bougent pas ; Documentation s'ajoute dessous. */}
+      <DocumentationTree demanderSortie={demanderSortie} />
       <div className={styles.spacer} />
       <div className={styles.compte}>
         {/* FIGMA-MANQUANT: la coque « BO v3 » (263:84) ne dessine ni l'adresse du compte ni la
