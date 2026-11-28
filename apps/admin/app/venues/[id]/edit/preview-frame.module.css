@@ -1,0 +1,36 @@
+/* Figma `PreviewFrame` (300:748). */
+.previewFrame {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.label {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: normal;
+}
+
+/* `phone` (300:735) : boîtier à la couleur de la coque, 12 px autour de l'écran. */
+.phone {
+  padding: var(--space-sm);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-surface);
+  background: var(--shell-bg);
+  box-shadow:
+    0 12px 32px 0 var(--shadow-card),
+    0 1px 2px 0 var(--shadow-card);
+}
+
+/* `screen` (300:749) : 390 × 844, le fond de page du site ; c'est lui qui défile. */
+.screen {
+  width: 390px;
+  height: 844px;
+  overflow-y: auto;
+  border-radius: var(--radius-item);
+  background: var(--color-bg-app);
+}

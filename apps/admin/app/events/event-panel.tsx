@@ -4,7 +4,7 @@ import { useState, type FC } from "react";
 import { Button } from "../components/button";
 import { Field } from "../components/field";
 import { FormAlert } from "../components/form-alert";
-import { PanelHeader } from "../components/panel-header";
+import { SidePanel } from "../components/side-panel";
 import {
   champsManquants,
   erreursDesChamps,
@@ -15,7 +15,6 @@ import {
   type LieuChoisissable,
   type SaisieEvenement,
 } from "./evenement";
-import styles from "./event-panel.module.css";
 
 /* La fiche s'ouvre sur un événement existant, ou en création (bloc 3) : même formulaire. */
 export type EventPanelMode =
@@ -26,14 +25,15 @@ export type EventPanelProps = {
   mode: EventPanelMode;
   lieux: readonly LieuChoisissable[];
   enCours: boolean;
-  /* EVT-14 : échec de l'enregistrement, affiché en haut du formulaire (237:765). */
+  /* EVT-14 : échec de l'enregistrement, affiché en haut du formulaire (313:1944). */
   erreur: string | null;
   onSave: (saisie: SaisieEvenement) => void;
   onClose: () => void;
 };
 
-/* Fiche de l'événement, en panneau de droite (237:273 création, 237:438 fiche, 237:599 erreurs).
-   Quatre champs, « Save » en pied ; aucune autre action (pas de « Delete », EVT-7). */
+/* Fiche de l'événement, en panneau de droite (313:1241 création, 313:1472 fiche, 313:1699 erreurs,
+   313:1944 échec d'enregistrement). Quatre champs, « Save » en pied ; aucune autre action (pas de
+   « Delete », EVT-7). */
 export const EventPanel: FC<EventPanelProps> = ({ mode, lieux, enCours, erreur, onSave, onClose }) => {
   const [saisie, setSaisie] = useState<SaisieEvenement>(() =>
     mode.kind === "creation" ? SAISIE_VIDE : saisieDeLEvenement(mode.evenement),
@@ -62,39 +62,24 @@ export const EventPanel: FC<EventPanelProps> = ({ mode, lieux, enCours, erreur, 
   };
 
   return (
-    <aside className={styles.panneau}>
-      <PanelHeader
-        closeLabel="Close"
-        onClose={onClose}
-        state={null}
-        subtitle={null}
-        title={mode.kind === "creation" ? "New event" : mode.evenement.nom}
+    <SidePanel
+      closeLabel="Close"
+      onClose={onClose}
+      onSubmit={envoyer}
+      primaryAction={<Button disabled={enCours} label="Save" tone="primary" type="submit" />}
+      title={mode.kind === "creation" ? "New event" : mode.evenement.nom}
+    >
+      {erreur !== null && <FormAlert message={erreur} />}
+      <Field {...champ("nom")} kind="text" label="Name" />
+      <Field {...champ("jour")} kind="date" label="Date" />
+      <Field
+        {...champ("lieu_id")}
+        kind="select"
+        label="Venue"
+        options={lieux.map((lieu) => ({ value: lieu.id, label: lieu.nom }))}
+        placeholder="Choose a venue"
       />
-      <form
-        className={styles.formulaire}
-        noValidate
-        onSubmit={(evenement) => {
-          evenement.preventDefault();
-          envoyer();
-        }}
-      >
-        <div className={styles.contenu}>
-          {erreur !== null && <FormAlert message={erreur} />}
-          <Field {...champ("nom")} kind="text" label="Name" />
-          <Field {...champ("jour")} kind="date" label="Date" />
-          <Field
-            {...champ("lieu_id")}
-            kind="select"
-            label="Venue"
-            options={lieux.map((lieu) => ({ value: lieu.id, label: lieu.nom }))}
-            placeholder="Choose a venue"
-          />
-          <Field {...champ("avantage")} kind="text" label="Perk for pass holders" />
-        </div>
-        <div className={styles.actionsBas}>
-          <Button disabled={enCours} label="Save" tone="secondary" type="submit" />
-        </div>
-      </form>
-    </aside>
+      <Field {...champ("avantage")} kind="text" label="Perk for pass holders" />
+    </SidePanel>
   );
 };

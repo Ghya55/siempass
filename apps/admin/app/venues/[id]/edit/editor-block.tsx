@@ -7,7 +7,7 @@ import { UploadFailed } from "./upload-failed";
 import { usePhotoPicker } from "./use-photo-picker";
 import styles from "./editor-block.module.css";
 
-/** Côtés des icônes, relevés sur 125:84 et 125:118. */
+/** Côtés des icônes, relevés sur 300:651 et 300:655. */
 const GRIP_SIZE = 20 as const;
 const TRASH_SIZE = 20 as const;
 const FRAME_ICON_SIZE = 24 as const;
@@ -28,7 +28,7 @@ export type EditorBlockProps = {
 };
 
 /**
- * Figma `EditorBlock` (125:194) : poignée, contenu, corbeille (VEN-13). `kind` est la variante
+ * Figma `EditorBlock` (300:673) : poignée, contenu, corbeille (VEN-13). `kind` est la variante
  * Figma ; `state=dragging` est l'image que le navigateur fait suivre au pointeur (le bloc est
  * marqué `data-lifted` le temps de la capture), `state=uploadFailed` se déduit de l'envoi.
  */

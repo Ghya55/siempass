@@ -1,19 +1,4 @@
-.entete {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.titre {
-  margin: 0;
-  color: var(--color-text-default);
-  font-size: var(--font-size-xl);
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-/* 238:2 : cartes de 336 px, 24 px entre elles, trois par ligne sans panneau, deux avec. */
+/* 313:5267 : cartes de 336 px, 24 px entre elles, trois par ligne sans panneau, deux avec. */
 .cartes {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 336px));
@@ -21,16 +6,6 @@
   align-items: start;
   width: 100%;
   margin: 0;
-  /* Les encoches de la perforation débordent de 10 px de chaque carte. */
-  padding: 0 var(--space-2xs);
+  padding: 0;
   list-style: none;
-}
-
-/* 238:276, 238:338 : la carte blanche qui entoure l'état vide ou l'échec de lecture. */
-.boite {
-  width: 100%;
-  overflow: clip;
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-card);
-  background: var(--color-surface-default);
 }

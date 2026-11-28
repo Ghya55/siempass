@@ -3,20 +3,23 @@
 import Link from "next/link";
 import { memo, type FC, type MouseEvent } from "react";
 import type { EtatPartenaire } from "@siempass/db";
-import { Badge } from "../../../components/badge";
-import { Button } from "../../../components/button";
 import { ChevronLeft } from "lucide-react";
+import { Button } from "../../../components/button";
+import { StatusPill } from "../../../components/status-pill";
+import { PASTILLE_DE_L_ETAT } from "../../../lib/etat";
 import styles from "./editor-header.module.css";
 
-const CHEVRON_SIZE = 16 as const;
+const CHEVRON_SIZE = 14 as const;
 
 /** « Back to venues » mène à la page Venues (partie 2 de specs/venues.md). */
 export const VENUES_PATH = "/venues" as const;
 
 export type EditorHeaderProps = {
   readonly name: string;
-  /** Variante Figma `state` (brouillon, enLigne). */
+  /** L'état du lieu, rendu par la `StatusPill` exposée du Figma (Draft, Live). */
   readonly state: EtatPartenaire;
+  /** Propriété Figma `hasUnsavedChanges` : affiche « Unsaved changes ». */
+  readonly hasUnsavedChanges: boolean;
   readonly isSaveDisabled: boolean;
   readonly onSave: () => void;
   /** Reçoit le clic sur « Back to venues » : l'écran l'arrête s'il faut demander (VEN-26). */
@@ -24,30 +27,40 @@ export type EditorHeaderProps = {
 };
 
 /**
- * Figma `EditorHeader` (125:259) : « Back to venues », le nom du lieu (non modifiable ici),
- * l'état, « Save » (bloc 4 de la spec).
+ * Figma `EditorHeader` (300:631) : « Back to venues », le nom du lieu (non modifiable ici), l'état,
+ * « Unsaved changes », « Save » (bloc 4 de la spec). Reste fixe en haut de la page.
  */
 export const EditorHeader: FC<EditorHeaderProps> = memo(function EditorHeader({
   name,
   state,
+  hasUnsavedChanges,
   isSaveDisabled,
   onSave,
   onBack,
 }) {
+  const pill = PASTILLE_DE_L_ETAT[state];
+
   return (
-    <header className={styles.header}>
-      <div className={styles.lead}>
+    <header className={styles.editorHeader}>
+      <div className={styles.title}>
         <Link className={styles.back} href={VENUES_PATH} onClick={onBack}>
-          <ChevronLeft size={CHEVRON_SIZE} />
+          <ChevronLeft aria-hidden="true" size={CHEVRON_SIZE} />
           Back to venues
         </Link>
-        <span className={styles.divider} aria-hidden="true" />
-        <h1 className={styles.name}>{name}</h1>
-        <Badge state={state} />
+        <div className={styles.name}>
+          <h1 className={styles.nameText}>{name}</h1>
+          <StatusPill label={pill.label} tone={pill.tone} />
+        </div>
       </div>
+      {hasUnsavedChanges ? (
+        <p className={styles.saveState}>
+          <span className={styles.dot} aria-hidden="true" />
+          Unsaved changes
+        </p>
+      ) : null}
       {/* FIGMA-MANQUANT: aucun état « enregistrement en cours » ni « enregistré » n'est dessiné.
           Placeholder : « Save » est désactivé pendant l'enregistrement et pendant un envoi de photo. */}
-      <Button label="Save" tone="secondary" onClick={onSave} disabled={isSaveDisabled} />
+      <Button label="Save" tone="primary" onClick={onSave} disabled={isSaveDisabled} />
     </header>
   );
 });

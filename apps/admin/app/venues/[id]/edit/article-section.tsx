@@ -19,7 +19,7 @@ export type ArticleSectionProps = {
 };
 
 /**
- * La zone « Article » (bloc 4 de la spec, cadre `article` 157:1390) : les blocs dans l'ordre,
+ * Figma `ArticleSection` (300:731), la zone « Article » (bloc 4 de la spec) : les blocs dans l'ordre,
  * l'indicateur de dépôt (`DropIndicator`, 125:195) pendant un glisser, et sous le dernier bloc,
  * toujours, `AddBlockBar`.
  */

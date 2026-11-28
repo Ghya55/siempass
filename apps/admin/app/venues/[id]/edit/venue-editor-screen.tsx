@@ -3,10 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, type FC, type MouseEvent } from "react";
 import { AdminShell } from "../../../components/admin-shell";
+import { FormAlert } from "../../../components/form-alert";
 import { toPreviewData, type EditorVenueRow, type StoredArticle } from "./article";
 import { ArticleSection } from "./article-section";
 import { EditorHeader, VENUES_PATH } from "./editor-header";
-import { FormAlert } from "./form-alert";
 import { HeaderPhotoField } from "./header-photo-field";
 import { LeaveDialog } from "./leave-dialog";
 import { useArticleSave } from "./use-article-save";
@@ -27,8 +27,9 @@ export type VenueEditorScreenProps = {
 };
 
 /**
- * L'éditeur pleine page de l'article d'un lieu (bloc 4 de specs/venues.md) — Figma 128:244
- * (vide), 128:450 (rempli), 128:740 (bloc en déplacement), 128:1241 (échec d'envoi).
+ * L'éditeur pleine page de l'article d'un lieu (bloc 4 de specs/venues.md) — Figma 305:2126.
+ * Les états secondaires (vide 128:244, bloc en déplacement 128:740, échec d'envoi 128:1241) ne
+ * sont pas encore redessinés en v3.
  * À gauche la photo d'en-tête et l'article, à droite la fiche publique en direct.
  */
 export const VenueEditorScreen: FC<VenueEditorScreenProps> = ({ venue, author, initialArticle, signedInEmail, signedInFirstName }) => {
@@ -60,6 +61,7 @@ export const VenueEditorScreen: FC<VenueEditorScreenProps> = ({ venue, author, i
       <EditorHeader
         name={venue.nom}
         state={venue.etat}
+        hasUnsavedChanges={saving.hasUnsavedChanges}
         isSaveDisabled={saving.isSaving || article.isUploading}
         onSave={saving.save}
         onBack={back}
