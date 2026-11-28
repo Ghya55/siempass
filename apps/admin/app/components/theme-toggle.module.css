@@ -1,0 +1,48 @@
+/* `themeToggle` (263:113) : pastille de 36 px dans la couleur des champs de la coque. */
+.themeToggle {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control);
+  background: var(--shell-field);
+  color: var(--shell-text);
+  cursor: pointer;
+}
+
+.themeToggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Les deux icônes sont empilées ; celle du thème courant est visible, l'autre s'efface. */
+.moon,
+.sun {
+  grid-area: 1 / 1;
+  transition-property: opacity, transform, filter;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.sun,
+:root[data-theme="dark"] .moon {
+  opacity: 0;
+  transform: scale(0.25);
+  filter: blur(4px);
+}
+
+:root[data-theme="dark"] .sun {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moon,
+  .sun {
+    transition: none;
+  }
+}

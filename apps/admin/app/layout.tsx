@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SCRIPT_THEME_AVANT_RENDU } from "./lib/theme";
 import "./globals.css";
 
 const THEME_COLOR = "#1b1b1a" as const;
@@ -22,7 +23,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    /* `suppressHydrationWarning` : le script ci-dessous pose `data-theme` sur <html> avant
+       l'hydratation ; React ne doit pas s'en étonner. Il ne vaut que pour cet élément. */
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_THEME_AVANT_RENDU }} />
+      </head>
       <body>{children}</body>
     </html>
   );
