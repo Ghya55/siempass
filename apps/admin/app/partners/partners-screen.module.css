@@ -1,36 +1,3 @@
-/* `pageHeader` (263:119). */
-.entete {
-  display: flex;
-  gap: var(--space-sm);
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.title {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  align-items: flex-start;
-  line-height: normal;
-  white-space: nowrap;
-}
-
-.titre {
-  margin: 0;
-  color: var(--text-primary);
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.48px;
-  line-height: normal;
-}
-
-.compte {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: var(--font-size-sm);
-}
-
 /* FIGMA-MANQUANT: ni l'erreur de chargement ni l'erreur d'écriture ne sont dessinées. */
 .erreur {
   width: 100%;

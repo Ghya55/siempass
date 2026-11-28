@@ -1,0 +1,110 @@
+/* Figma `SidePanel` (300:760). */
+.sidePanel {
+  display: flex;
+  width: 440px;
+  min-height: 0;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  border-left: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+  box-shadow:
+    0 12px 32px 0 var(--shadow-card),
+    0 1px 2px 0 var(--shadow-card);
+}
+
+/* `header` (300:761). */
+.header {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  width: 100%;
+  padding: 20px var(--space-lg);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.titleBlock {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--space-xs);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.title {
+  width: 100%;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  line-height: normal;
+  overflow-wrap: anywhere;
+}
+
+/* `close` (300:767) : 36 px, icône de 20 px.
+   FIGMA-MANQUANT: la couleur de la croix ne passe pas par le MCP (elle arrive en image) ; sur le
+   rendu, c'est le texte atténué. Ni survol ni focus dessinés : anneau `focus/ring` au clavier. */
+.close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-field);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  outline: none;
+}
+
+.close:focus-visible {
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+/* `actions` (300:770). */
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.form {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+/* `body` (300:771) : seule zone du panneau qui défile ; 16 px entre deux champs (313:1699). */
+.body {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--space-md);
+  align-items: flex-start;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-lg);
+}
+
+/* `footer` (300:772). */
+.footer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--border-subtle);
+}

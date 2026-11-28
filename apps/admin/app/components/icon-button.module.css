@@ -1,0 +1,46 @@
+/* Figma `IconButton` (284:631) : le bouton secondaire, en rond de 36 px.
+   FIGMA-MANQUANT: un seul état dessiné. Survol, appui et focus reprennent ceux du bouton
+   secondaire (284:424, 284:426, 284:428), dont il a le style. */
+.iconButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  box-shadow: 0 1px 2px 0 var(--shadow-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  outline: none;
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.iconButton:hover {
+  border-color: transparent;
+  background: var(--accent-subtle);
+  box-shadow: none;
+  color: var(--accent-text);
+}
+
+.iconButton:active {
+  border-color: var(--border-strong);
+}
+
+.iconButton:focus-visible {
+  border-color: var(--focus-ring);
+  box-shadow:
+    0 0 0 3px var(--focus-halo),
+    0 1px 2px 0 var(--shadow-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iconButton {
+    transition: none;
+  }
+}

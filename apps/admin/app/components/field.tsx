@@ -50,10 +50,9 @@ type FieldPhoto = FieldCommun & {
 
 export type FieldProps = FieldSaisie | FieldSelect | FieldPhoto;
 
-/* Champ de formulaire avec libellé (Figma « Field », 5:29 ; style « BO v3 », 267:322).
-   isOptional affiche « Optional ».
-   L'état du Figma (default, error, placeholder) se déduit des données : `erreur` non nulle donne
-   state=error, une liste sans valeur donne state=placeholder. */
+/* Figma `Field` (284:593) : champ de formulaire avec libellé. isOptional affiche « Optional ».
+   Les propriétés `state` et `isEmpty` du Figma se déduisent des données : `erreur` non nulle donne
+   state=error, le focus est celui du navigateur, une valeur vide donne isEmpty=true. */
 export const Field: FC<FieldProps> = (props) => {
   const { label, isOptional } = props;
   const idChamp = props.kind === "photo" ? undefined : props.name;
@@ -102,7 +101,7 @@ export const Field: FC<FieldProps> = (props) => {
       )}
       {props.kind !== "photo" && props.erreur !== null && (
         <p className={styles.erreur}>
-          <CircleAlert size={16} />
+          <CircleAlert aria-hidden="true" size={16} />
           {props.erreur}
         </p>
       )}

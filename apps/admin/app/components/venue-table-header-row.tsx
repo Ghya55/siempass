@@ -1,14 +1,22 @@
 import type { FC } from "react";
-import styles from "./venue-table-header-row.module.css";
+import { TableCardHeader, TableCell } from "./table-card";
 
-/* En-tête du tableau Venues (Figma « VenueTableHeaderRow », 124:249). */
+/* Largeurs des colonnes du tableau Venues (288:683, 289:940), partagées par l'en-tête et les
+   lignes. La colonne « Venue » n'en a pas : elle prend la place restante. */
+export const LARGEUR_COLONNE_VENUES = {
+  partner: 280,
+  category: 160,
+  status: 120,
+} as const;
+
+/* Figma `VenueTableHeaderRow` (288:683). */
 export const VenueTableHeaderRow: FC = () => {
   return (
-    <div className={styles.ligne}>
-      <span className={styles.colonne}>Venue</span>
-      <span className={styles.colonne}>Partner</span>
-      <span className={styles.colonneCategorie}>Category</span>
-      <span className={styles.colonneEtat}>Status</span>
-    </div>
+    <TableCardHeader>
+      <TableCell>Venue</TableCell>
+      <TableCell width={LARGEUR_COLONNE_VENUES.partner}>Partner</TableCell>
+      <TableCell width={LARGEUR_COLONNE_VENUES.category}>Category</TableCell>
+      <TableCell width={LARGEUR_COLONNE_VENUES.status}>Status</TableCell>
+    </TableCardHeader>
   );
 };

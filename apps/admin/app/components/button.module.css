@@ -1,3 +1,4 @@
+/* Figma `Button` (284:482). */
 .button {
   display: inline-flex;
   flex-shrink: 0;
@@ -6,51 +7,45 @@
   justify-content: center;
   border: 1px solid transparent;
   border-radius: var(--radius-control);
+  /* Le fond couvre aussi la bordure : le dégradé du bouton principal va d'un bord à l'autre. */
+  background-origin: border-box;
   font-family: var(--font-family-text);
   font-weight: 500;
   line-height: normal;
   white-space: nowrap;
   cursor: pointer;
+  outline: none;
   transition-property: background-color, border-color, color, box-shadow;
   transition-duration: 150ms;
   transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
-.button:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-.button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-/* 263:124, 267:307 */
+/* size=md (284:362) ; avec icône (284:372), la marge de gauche se resserre sur l'icône. */
 .md {
   height: 36px;
   padding: 0 18px;
   font-size: 14px;
 }
 
-/* Avec icône (263:124) : la marge de gauche se resserre sur l'icône. */
 .md.avecIcone {
   padding-left: 14px;
 }
 
-/* 263:149 */
+/* size=sm (284:392, 284:402). */
 .sm {
   height: 30px;
   padding: 0 14px;
   font-size: var(--font-size-sm);
 }
 
-/* « Button · Add partner » (263:124), « Button · Save » (267:145) : dégradé vertical, ombre
-   d'accent à deux couches, reflet d'un pixel en haut.
-   FIGMA-MANQUANT: ni le survol ni l'appui du bouton principal ne sont dessinés : aucun état. */
+.sm.avecIcone {
+  padding-left: 10px;
+}
+
+/* tone=primary, state=default (284:362) : dégradé vertical, ombre d'accent à deux couches, reflet
+   d'un pixel en haut. */
 .primary {
-  border: none;
-  background: linear-gradient(to bottom, var(--accent-bg-top), var(--accent-bg-bottom));
+  background-image: linear-gradient(to bottom, var(--accent-bg-top), var(--accent-bg-bottom));
   box-shadow:
     0 6px 14px 0 var(--shadow-accent),
     0 1px 2px 0 var(--shadow-accent),
@@ -58,20 +53,81 @@
   color: var(--accent-on);
 }
 
-/* « Button · Cancel » (267:307), « Button · Invite » (263:149). */
+/* state=hover (284:364) : le dégradé laisse place à sa couleur haute. */
+.primary:hover:not(:disabled) {
+  background-color: var(--accent-bg-top);
+  background-image: none;
+}
+
+/* state=pressed (284:366) : couleur basse, l'ombre se réduit à sa couche fine, sans reflet. */
+.primary:active:not(:disabled) {
+  background-color: var(--accent-bg-bottom);
+  background-image: none;
+  box-shadow: 0 1px 2px 0 var(--shadow-accent);
+}
+
+/* state=focus (284:368) : anneau `focus/ring` et halo par-dessus les ombres.
+   FIGMA-MANQUANT: l'étendue du halo arrive à 0 par le MCP ; 3 px, comme le halo du champ et du
+   bloc de l'éditeur (300:665). */
+.primary:focus-visible {
+  border-color: var(--focus-ring);
+  box-shadow:
+    0 0 0 3px var(--focus-halo),
+    0 6px 14px 0 var(--shadow-accent),
+    0 1px 2px 0 var(--shadow-accent),
+    inset 0 1px 0 0 var(--accent-highlight);
+}
+
+/* state=disabled (284:370). */
+.primary:disabled {
+  background-color: var(--status-neutral-bg);
+  background-image: none;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+/* tone=secondary, state=default (284:422). */
 .secondary {
   border-color: var(--border-strong);
-  background: var(--surface-raised);
+  background-color: var(--surface-raised);
   box-shadow: 0 1px 2px 0 var(--shadow-card);
   color: var(--text-primary);
 }
 
-/* « Button · Invite · hover » (263:179). */
+/* state=hover (284:424). */
 .secondary:hover:not(:disabled) {
   border-color: transparent;
-  background: var(--accent-subtle);
+  background-color: var(--accent-subtle);
   box-shadow: none;
   color: var(--accent-text);
+}
+
+/* state=pressed (284:426) : la bordure revient. */
+.secondary:active:not(:disabled) {
+  border-color: var(--border-strong);
+  background-color: var(--accent-subtle);
+  box-shadow: none;
+  color: var(--accent-text);
+}
+
+/* state=focus (284:428). Même halo que le bouton principal. */
+.secondary:focus-visible {
+  border-color: var(--focus-ring);
+  box-shadow:
+    0 0 0 3px var(--focus-halo),
+    0 1px 2px 0 var(--shadow-card);
+}
+
+/* state=disabled (284:430). */
+.secondary:disabled {
+  border-color: var(--border-subtle);
+  background-color: var(--surface-sunken);
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+.button:disabled {
+  cursor: default;
 }
 
 @media (prefers-reduced-motion: reduce) {

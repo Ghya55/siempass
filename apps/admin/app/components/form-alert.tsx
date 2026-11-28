@@ -6,11 +6,11 @@ export type FormAlertProps = {
   message: string;
 };
 
-/* Message d'erreur en haut d'un formulaire (Figma « FormAlert », 125:210 ; VEN-23). */
+/* Figma `FormAlert` (284:637) : l'échec d'un enregistrement, en haut d'un formulaire. */
 export const FormAlert: FC<FormAlertProps> = ({ message }) => {
   return (
     <p className={styles.alerte} role="alert">
-      <CircleAlert size={20} />
+      <CircleAlert aria-hidden="true" className={styles.icone} size={18} />
       {message}
     </p>
   );

@@ -47,50 +47,9 @@
   list-style: none;
 }
 
-/* `navItem` (263:92). */
-.navItem,
-.navItemActif {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  width: 100%;
-  height: 36px;
-  padding: 0 var(--space-sm);
-  border-radius: var(--radius-item);
-  color: var(--shell-text-muted);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: normal;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-/* FIGMA-MANQUANT: le survol d'une entrée inactive n'est pas dessiné. Le texte passe à la couleur
-   de l'entrée active, sans fond. */
-.navItem:hover {
-  color: var(--shell-text);
-}
-
-.navItem:focus-visible,
-.navItemActif:focus-visible,
 .sortie:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
-}
-
-/* `navItem · active` (263:89) : dégradé vertical, ombre portée de la coque, reflet d'un pixel.
-   FIGMA-MANQUANT: la couleur des icônes ne passe pas par le MCP (elles arrivent en image). Sur le
-   rendu, celle de l'entrée active est dans l'accent de la coque : `shell/accent`. */
-.navItemActif {
-  background: linear-gradient(to bottom, var(--shell-item-active-top), var(--shell-item-active));
-  box-shadow:
-    0 2px 6px 0 var(--shadow-shell),
-    inset 0 1px 0 0 var(--shell-highlight);
-  color: var(--shell-text);
-}
-
-.navItemActif svg {
-  color: var(--shell-accent);
 }
 
 .spacer {
@@ -116,7 +75,7 @@
   white-space: nowrap;
 }
 
-/* Même gabarit qu'une entrée de navigation inactive. */
+/* Même gabarit, et même survol, qu'un `NavItem` inactif (284:610, 284:616). */
 .sortie {
   display: flex;
   gap: 10px;
@@ -135,7 +94,8 @@
   cursor: pointer;
 }
 
-.sortie:hover {
+.sortie:hover:not(:disabled) {
+  background: var(--shell-item-hover);
   color: var(--shell-text);
 }
 
