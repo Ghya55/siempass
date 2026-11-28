@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { lireCompteConnecte } from "../lib/compte";
 import { creerClientAdmin } from "../lib/supabase-serveur";
 import { PartnersScreen } from "./partners-screen";
 import type { Partenaire } from "./partenaire";
@@ -28,9 +29,7 @@ export default async function PartnersPage() {
      (rôle `anon`) ne voit que les partenaires « en ligne » et n'écrit rien. Hors session on
      n'arrive pas ici — le proxy redirige vers /login. */
   const supabase = await creerClientAdmin();
-  /* `getUser()` et non `getSession()` : la session vient d'un cookie, que le navigateur peut
-     écrire ; `getUser()` fait vérifier le jeton par Supabase. */
-  const { data: session } = await supabase.auth.getUser();
+  const compte = await lireCompteConnecte(supabase);
   const [partners, venues] = await Promise.all([
     supabase.from("partners").select("*").order("created_at", { ascending: false }),
     /* La colonne « Venues » (VEN-15) : le nombre de lieux par partenaire, compté ici plutôt que
@@ -42,7 +41,8 @@ export default async function PartnersPage() {
 
   return (
     <PartnersScreen
-      adresseConnectee={session.user?.email ?? ""}
+      adresseConnectee={compte.adresse}
+      prenomConnecte={compte.prenom}
       erreurChargement={error === null ? null : error.message}
       origineAdmin={await origineDeLaRequete()}
       partenaires={partenaires}

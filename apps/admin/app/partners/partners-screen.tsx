@@ -1,11 +1,13 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, type FC } from "react";
 import { AdminListPage, AdminShell } from "../components/admin-shell";
 import { Button } from "../components/button";
 import { EmptyState } from "../components/empty-state";
 import { PartnerRow } from "../components/partner-row";
+import { TableCard } from "../components/table-card";
 import { TableHeaderRow } from "../components/table-header-row";
 import { AddPartnerDialog } from "./add-partner-dialog";
 import { PartnerPanel } from "./partner-panel";
@@ -22,6 +24,8 @@ export type PartnersScreenProps = {
   erreurChargement: string | null;
   /** Adresse du compte connecté, affichée dans la barre latérale. */
   adresseConnectee: string;
+  /** Prénom du compte connecté, pour l'avatar de l'en-tête ; `null` s'il n'a pas de profil. */
+  prenomConnecte: string | null;
 };
 
 export const PartnersScreen: FC<PartnersScreenProps> = ({
@@ -30,6 +34,7 @@ export const PartnersScreen: FC<PartnersScreenProps> = ({
   origineAdmin,
   erreurChargement,
   adresseConnectee,
+  prenomConnecte,
 }) => {
   const router = useRouter();
   const [ajoutOuvert, setAjoutOuvert] = useState(false);
@@ -65,15 +70,15 @@ export const PartnersScreen: FC<PartnersScreenProps> = ({
     return enregistre;
   };
 
-  const inviter = async (): Promise<void> => {
-    if (selectionne !== null) {
-      await ecrire(() => inviterPartenaire(selectionne.id));
-    }
+  /* Même écriture depuis la ligne du tableau et depuis le panneau. */
+  const inviter = (id: string): void => {
+    void ecrire(() => inviterPartenaire(id));
   };
 
   return (
     <AdminShell
       adresse={adresseConnectee}
+      prenom={prenomConnecte}
       panneau={
         selectionne === null ? null : (
           <PartnerPanel
@@ -83,7 +88,7 @@ export const PartnersScreen: FC<PartnersScreenProps> = ({
               setIdSelectionne(null);
             }}
             onInvite={() => {
-              void inviter();
+              inviter(selectionne.id);
             }}
             partenaire={selectionne}
           />
@@ -93,8 +98,15 @@ export const PartnersScreen: FC<PartnersScreenProps> = ({
       <AdminListPage
         entete={
           <div className={styles.entete}>
-            <h1 className={styles.titre}>Partners</h1>
+            <div className={styles.title}>
+              <h1 className={styles.titre}>Partners</h1>
+              {/* « 10 partners » (263:122). Le singulier n'est pas dessiné : accord anglais. */}
+              <p className={styles.compte}>
+                {partenaires.length === 1 ? "1 partner" : `${partenaires.length} partners`}
+              </p>
+            </div>
             <Button
+              icon={<Plus aria-hidden="true" size={16} />}
               label="Add partner"
               onClick={() => {
                 setAjoutOuvert(true);
@@ -109,14 +121,16 @@ export const PartnersScreen: FC<PartnersScreenProps> = ({
             connexion ne doit pas passer pour une liste vide. */}
         {erreurChargement !== null && <p className={styles.erreur}>{erreurChargement}</p>}
         {erreurEcriture !== null && <p className={styles.erreur}>{erreurEcriture}</p>}
-        <div className={styles.tableau}>
+        <TableCard>
           <TableHeaderRow />
           {partenaires.length === 0 ? (
             <EmptyState title="No partners yet" />
           ) : (
             partenaires.map((partenaire) => (
               <PartnerRow
+                enCours={enCours}
                 key={partenaire.id}
+                onInvite={inviter}
                 onSelect={setIdSelectionne}
                 partenaire={partenaire}
                 selected={partenaire.id === idSelectionne}
@@ -125,7 +139,7 @@ export const PartnersScreen: FC<PartnersScreenProps> = ({
               />
             ))
           )}
-        </div>
+        </TableCard>
       </AdminListPage>
       {ajoutOuvert && (
         <AddPartnerDialog

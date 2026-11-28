@@ -51,3 +51,15 @@ export function formatInstantVente(horodatage: string): string {
     timeZone: FUSEAU_BACK_OFFICE,
   }).format(new Date(horodatage));
 }
+
+/**
+ * « 24 Nov » : le jour d'un horodatage, heure du Cambodge, sans l'année — la pastille « Sent » du
+ * tableau des partenaires (263:147).
+ */
+export function formatJourCourtInstant(horodatage: string): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    month: "short",
+    day: "numeric",
+    timeZone: FUSEAU_BACK_OFFICE,
+  }).format(new Date(horodatage));
+}

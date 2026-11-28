@@ -1,29 +1,20 @@
-.ligne {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  gap: var(--space-md);
-  align-items: center;
-  width: 100%;
-  padding: var(--space-xs) var(--space-md);
-  background: var(--color-surface-muted);
-}
-
-.colonne,
-.colonneVenues {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-xs);
-  font-weight: 500;
-  line-height: 1.35;
-}
-
-.colonne {
+/* Mêmes largeurs que `partner-row.module.css` : 120, 180 et 96 px (263:131, 263:133, 263:135). */
+.colonneContact {
   flex: 1 0 0;
   min-width: 0;
 }
 
 .colonneVenues {
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.colonneAccessLink {
+  width: 180px;
+  flex-shrink: 0;
+}
+
+.colonneAction {
   width: 96px;
   flex-shrink: 0;
 }
