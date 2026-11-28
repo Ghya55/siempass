@@ -1,11 +1,12 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { Plus, Store } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, type FC } from "react";
 import { AdminListPage, AdminShell } from "../components/admin-shell";
 import { Button } from "../components/button";
 import { EmptyState } from "../components/empty-state";
+import { PageHeader } from "../components/page-header";
 import { PartnerRow } from "../components/partner-row";
 import { TableCard } from "../components/table-card";
 import { TableHeaderRow } from "../components/table-header-row";
@@ -97,23 +98,21 @@ export const PartnersScreen: FC<PartnersScreenProps> = ({
     >
       <AdminListPage
         entete={
-          <div className={styles.entete}>
-            <div className={styles.title}>
-              <h1 className={styles.titre}>Partners</h1>
-              {/* « 10 partners » (263:122). Le singulier n'est pas dessiné : accord anglais. */}
-              <p className={styles.compte}>
-                {partenaires.length === 1 ? "1 partner" : `${partenaires.length} partners`}
-              </p>
-            </div>
-            <Button
-              icon={<Plus aria-hidden="true" size={16} />}
-              label="Add partner"
-              onClick={() => {
-                setAjoutOuvert(true);
-              }}
-              tone="primary"
-            />
-          </div>
+          <PageHeader
+            primaryAction={
+              <Button
+                icon={<Plus aria-hidden="true" size={16} />}
+                label="Add partner"
+                onClick={() => {
+                  setAjoutOuvert(true);
+                }}
+                tone="primary"
+              />
+            }
+            /* « 10 partners » (263:122). Le singulier n'est pas dessiné : accord anglais. */
+            subtitle={partenaires.length === 1 ? "1 partner" : `${partenaires.length} partners`}
+            title="Partners"
+          />
         }
       >
         {/* FIGMA-MANQUANT: ni l'erreur de chargement ni l'erreur d'écriture ne sont maquettées.
@@ -124,7 +123,7 @@ export const PartnersScreen: FC<PartnersScreenProps> = ({
         <TableCard>
           <TableHeaderRow />
           {partenaires.length === 0 ? (
-            <EmptyState title="No partners yet" />
+            <EmptyState icon={<Store size={24} />} title="No partners yet" />
           ) : (
             partenaires.map((partenaire) => (
               <PartnerRow

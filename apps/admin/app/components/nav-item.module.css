@@ -1,0 +1,54 @@
+/* Figma `NavItem` (284:624), state=default. */
+.navItem,
+.navItemActive {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-item);
+  color: var(--shell-text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  transition-property: background-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* state=hover (284:616). */
+.navItem:hover {
+  background: var(--shell-item-hover);
+  color: var(--shell-text);
+}
+
+.navItem:focus-visible,
+.navItemActive:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* state=active (284:622) : dégradé vertical, ombre portée de la coque, reflet d'un pixel.
+   FIGMA-MANQUANT: la couleur des icônes ne passe pas par le MCP (elles arrivent en image). Sur le
+   rendu, celle de l'entrée active est dans l'accent de la coque : `shell/accent`. */
+.navItemActive {
+  background: linear-gradient(to bottom, var(--shell-item-active-top), var(--shell-item-active));
+  box-shadow:
+    0 2px 6px 0 var(--shadow-shell),
+    inset 0 1px 0 0 var(--shell-highlight);
+  color: var(--shell-text);
+}
+
+.navItemActive svg {
+  color: var(--shell-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navItem,
+  .navItemActive {
+    transition: none;
+  }
+}

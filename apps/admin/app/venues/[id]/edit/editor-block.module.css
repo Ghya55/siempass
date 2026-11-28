@@ -1,11 +1,15 @@
-/* Figma `EditorBlock` (125:194) : poignée (40), contenu, corbeille (52). */
+/* Figma `EditorBlock` (300:673) : poignée (36), contenu, corbeille (36), à 4 px l'un de l'autre. */
 .block,
 .dropSlot {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) 52px;
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
   align-items: start;
+  gap: var(--space-2xs);
   width: 100%;
 }
+
+/* Les deux états ci-dessous (bloc en déplacement, emplacement laissé) ne sont pas redessinés en
+   v3 : ancien style. */
 
 /* state=dragging (125:101, 125:139) : l'image que le navigateur fait suivre au pointeur. */
 .block[data-lifted="true"] {
@@ -32,20 +36,22 @@
   visibility: hidden;
 }
 
+/* `handle` (300:650) et `remove` (300:654) : 36 px, icône de 20 px.
+   FIGMA-MANQUANT: la couleur des deux icônes ne passe pas par le MCP (elles arrivent en image) ;
+   sur le rendu, c'est le texte atténué. Ni survol ni focus dessinés : texte principal au survol,
+   anneau `focus/ring` au clavier. */
 .handle,
 .remove {
   display: flex;
   align-items: center;
   justify-content: center;
-  justify-self: center;
   width: 36px;
   height: 36px;
   padding: 0;
   border: none;
-  /* Une boîte, pas un contrôle : dans la coque, `radius/control` est une pilule (999). */
   border-radius: var(--radius-field);
   background: none;
-  color: var(--color-text-muted);
+  color: var(--text-muted);
   outline: none;
 }
 
@@ -59,53 +65,60 @@
 
 .remove {
   cursor: pointer;
-  transition: transform 150ms ease-out;
 }
 
 .remove:hover,
 .handle:hover {
-  color: var(--color-text-default);
-}
-
-.remove:active {
-  transform: scale(0.96);
+  color: var(--text-primary);
 }
 
 .handle:focus-visible,
-.remove:focus-visible,
-.paragraph:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-accent-default);
+.remove:focus-visible {
+  box-shadow: 0 0 0 2px var(--focus-ring);
 }
 
 .content {
   min-width: 0;
 }
 
-/* kind=paragraph (125:84) : zone de texte, style `ui/body`, hauteur au contenu. */
+/* kind=paragraph, state=default (300:652) : zone de texte 15/24 en surface creusée, hauteur au
+   contenu. */
 .paragraph {
   display: block;
   width: 100%;
-  min-height: calc(var(--font-size-md) * 1.45 + 2 * var(--space-sm) + 2px);
-  padding: var(--space-sm);
-  border: 1px solid var(--color-border-default);
-  /* Une boîte, pas un contrôle : dans la coque, `radius/control` est une pilule (999). */
+  min-height: calc(24px + 2 * 10px + 2px);
+  padding: 10px 14px;
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-field);
-  background: var(--color-surface-default);
-  color: var(--color-text-default);
+  background: var(--surface-sunken);
+  color: var(--text-primary);
+  caret-color: var(--accent-text);
   font-family: var(--font-family-text);
   font-size: var(--font-size-md);
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 24px;
   resize: none;
   field-sizing: content;
   outline: none;
+  transition-property: background-color, border-color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* state=focus (300:660) : surface relevée, anneau `focus/ring`, halo de 3 px. */
+.paragraph:focus {
+  border-color: var(--focus-ring);
+  background: var(--surface-raised);
+  box-shadow: 0 0 0 3px var(--focus-halo);
 }
 
 .paragraph::placeholder {
-  color: var(--color-text-muted);
+  color: var(--text-muted);
+  opacity: 1;
 }
 
-/* kind=photo (125:118) : cadre de 200 de haut, la photo le remplit. */
+/* kind=photo (300:672) : cadre de 220 de haut, la photo le remplit. Le cadre sans photo et la
+   ligne d'échec ne sont pas redessinés en v3 : ancien style. */
 .photoField {
   display: flex;
   flex-direction: column;
@@ -117,7 +130,7 @@
 .photoEmpty {
   display: block;
   width: 100%;
-  height: 200px;
+  height: 220px;
   border-radius: var(--radius-card);
   background: var(--color-surface-brand-strong);
   transition: opacity 150ms ease-out;
@@ -139,4 +152,10 @@
 .photoEmpty[data-uploading="true"] {
   opacity: 0.6;
   cursor: progress;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraph {
+    transition: none;
+  }
 }

@@ -1,4 +1,5 @@
-/* Figma `HeaderPhotoField` (125:83). */
+/* Figma `HeaderPhotoField` (300:642). Le cadre vide (state=empty, 125:36) n'est pas redessiné en
+   v3 : ancien style. */
 .field {
   display: flex;
   flex-direction: column;
@@ -41,8 +42,7 @@
   border-color: var(--color-accent-default);
 }
 
-.empty:focus-visible,
-.pencil:focus-visible {
+.empty:focus-visible {
   box-shadow: 0 0 0 2px var(--color-accent-default);
 }
 
@@ -54,31 +54,10 @@
   line-height: 1.4;
 }
 
-/* state=filled (125:43) : la photo remplit le cadre. */
+/* État rempli (300:642) : la photo remplit le cadre. */
 .photo {
   object-fit: cover;
-  background: var(--color-surface-brand-strong);
-}
-
-/* Crayon hors du cadre, 36 × 36. */
-.pencil {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-control);
-  background: var(--color-surface-default);
-  color: var(--color-text-muted);
-  cursor: pointer;
-  outline: none;
-  transition: transform 150ms ease-out;
-}
-
-.pencil:active {
-  transform: scale(0.96);
+  background: var(--surface-sunken);
 }
 
 /* FIGMA-MANQUANT: état d'envoi en cours non dessiné (placeholder). */

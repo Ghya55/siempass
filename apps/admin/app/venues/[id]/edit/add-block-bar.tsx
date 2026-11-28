@@ -2,6 +2,7 @@
 
 import { memo, type FC } from "react";
 import { Plus } from "lucide-react";
+import { Button } from "../../../components/button";
 import { usePhotoPicker } from "./use-photo-picker";
 import styles from "./add-block-bar.module.css";
 
@@ -12,21 +13,23 @@ export type AddBlockBarProps = {
   readonly onAddPhoto: (file: File) => void;
 };
 
-/** Figma `AddBlockBar` (125:196) : « Add paragraph » et « Add photo », toujours sous le dernier bloc. */
+/**
+ * Figma `AddBlockBar` (300:690) : « Add paragraph » et « Add photo », toujours sous le dernier
+ * bloc, alignés sur le contenu des blocs.
+ */
 export const AddBlockBar: FC<AddBlockBarProps> = memo(function AddBlockBar({ onAddParagraph, onAddPhoto }) {
   const picker = usePhotoPicker(onAddPhoto);
 
   return (
-    <div className={styles.bar}>
+    <div className={styles.addBlockBar}>
       <input {...picker.inputProps} />
-      <button className={styles.button} type="button" onClick={onAddParagraph}>
-        <Plus size={PLUS_SIZE} />
-        Add paragraph
-      </button>
-      <button className={styles.button} type="button" onClick={picker.open}>
-        <Plus size={PLUS_SIZE} />
-        Add photo
-      </button>
+      <Button
+        icon={<Plus aria-hidden="true" size={PLUS_SIZE} />}
+        label="Add paragraph"
+        tone="secondary"
+        onClick={onAddParagraph}
+      />
+      <Button icon={<Plus aria-hidden="true" size={PLUS_SIZE} />} label="Add photo" tone="secondary" onClick={picker.open} />
     </div>
   );
 });

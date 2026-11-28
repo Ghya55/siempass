@@ -131,6 +131,10 @@
   border-top-style: dotted;
 }
 
+/* Une encoche est un trou : on y voit la page, donc la surface de la coque (`surface/page`, seule
+   variable du back-office lue par le billet), en clair comme en sombre. Le disque de 18 px est
+   centré sur le bord du billet ; `clip-path` n'en garde que la moitié qui mord le billet, bordure
+   du billet comprise (313:5267, 313:5558). */
 .encoche {
   position: absolute;
   top: 0;
@@ -138,15 +142,17 @@
   height: 18px;
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-pill);
-  background: var(--color-bg-app);
+  background: var(--surface-page);
 }
 
 .encocheGauche {
   left: -10px;
+  clip-path: inset(0 0 0 9px);
 }
 
 .encocheDroite {
   right: -10px;
+  clip-path: inset(0 9px 0 0);
 }
 
 .talon {

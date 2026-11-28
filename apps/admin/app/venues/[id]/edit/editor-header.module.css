@@ -1,61 +1,89 @@
-/* Figma `EditorHeader` (125:259) : 1200 × 133, fond blanc, filet bas. */
-.header {
+/* Figma `EditorHeader` (300:631), posé dans le cadre `content` de la coque : 28 px au-dessus,
+   32 px sur les côtés (305:2224). */
+.editorHeader {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-lg);
+  gap: var(--space-sm);
   width: 100%;
-  padding: var(--space-2xl) var(--space-xl);
-  border-bottom: 1px solid var(--color-border-default);
-  background: var(--color-surface-default);
+  padding: 28px var(--space-xl) 0;
 }
 
-.lead {
+/* `title` (300:616) : le retour, puis le nom et sa pastille. */
+.title {
   display: flex;
-  align-items: center;
-  gap: var(--space-md);
+  flex: 1 0 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   min-width: 0;
 }
 
-/* « Back to venues » : `ui/label`, texte secondaire. */
+/* `back` (300:617). */
 .back {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
-  border-radius: var(--radius-control);
-  color: var(--color-text-muted);
-  font-family: var(--font-family-text);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  line-height: 1.4;
+  gap: var(--space-2xs);
+  border-radius: var(--radius-item);
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: normal;
   text-decoration: none;
   white-space: nowrap;
   outline: none;
 }
 
+/* FIGMA-MANQUANT: ni le survol ni le focus du retour ne sont dessinés. Le texte passe au texte
+   principal ; anneau `focus/ring` au clavier. */
 .back:hover {
-  color: var(--color-text-default);
+  color: var(--text-primary);
 }
 
 .back:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-accent-default);
+  box-shadow: 0 0 0 2px var(--focus-ring);
 }
 
-.divider {
-  width: 1px;
-  height: var(--space-lg);
-  background: var(--color-border-default);
-}
-
-/* Nom du lieu : `ui/heading`. */
+/* `name` (300:620). */
 .name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.nameText {
   margin: 0;
   overflow: hidden;
-  color: var(--color-text-default);
-  font-family: var(--font-family-text);
-  font-size: var(--font-size-lg);
+  color: var(--text-primary);
+  font-size: 24px;
   font-weight: 600;
-  line-height: 1.3;
+  letter-spacing: -0.48px;
+  line-height: normal;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* `saveState` (300:626).
+   FIGMA-MANQUANT: la couleur du point ne passe pas par le MCP (il arrive en image) ; sur le rendu,
+   c'est celle du texte. */
+.saveState {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding-right: var(--space-2xs);
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: currentcolor;
 }

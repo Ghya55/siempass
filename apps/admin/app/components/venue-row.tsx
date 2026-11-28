@@ -2,8 +2,10 @@
 
 import type { FC } from "react";
 import type { EtatPartenaire } from "@siempass/db";
-import { Badge } from "./badge";
-import styles from "./venue-row.module.css";
+import { PASTILLE_DE_L_ETAT } from "../lib/etat";
+import { StatusPill } from "./status-pill";
+import { TableCardRow, TableCell } from "./table-card";
+import { LARGEUR_COLONNE_VENUES } from "./venue-table-header-row";
 
 export type VenueRowProps = {
   id: string;
@@ -16,9 +18,8 @@ export type VenueRowProps = {
   onSelect: (id: string) => void;
 };
 
-/* Ligne du tableau Venues (Figma « VenueRow », 124:280). Clic : la fiche du lieu en panneau
-   (VEN-37 ; la description du composant dit encore « l'éditeur », VEN-11 est remplacée).
-   selected=true quand le panneau est ouvert sur cette ligne. */
+/* Figma `VenueRow` (289:940) : nom, partenaire, catégorie, pastille Draft / Live. Le clic ouvre
+   la fiche du lieu en panneau (VEN-37) ; selected=true quand le panneau est ouvert sur la ligne. */
 export const VenueRow: FC<VenueRowProps> = ({
   id,
   venueName,
@@ -28,27 +29,23 @@ export const VenueRow: FC<VenueRowProps> = ({
   selected,
   onSelect,
 }) => {
+  const pastille = PASTILLE_DE_L_ETAT[state];
+
   return (
-    <button
-      aria-pressed={selected}
-      className={`${styles.ligne} ${selected ? styles.selectionnee : ""}`}
+    <TableCardRow
       onClick={() => {
         onSelect(id);
       }}
-      type="button"
+      selected={selected}
     >
-      <span className={styles.colonne}>
-        <span className={styles.nom}>{venueName}</span>
-      </span>
-      <span className={styles.colonne}>
-        <span className={styles.texte}>{partnerName}</span>
-      </span>
-      <span className={styles.colonneCategorie}>
-        <span className={styles.texte}>{category}</span>
-      </span>
-      <span className={styles.colonneEtat}>
-        <Badge state={state} />
-      </span>
-    </button>
+      <TableCell tone="strong">{venueName}</TableCell>
+      <TableCell width={LARGEUR_COLONNE_VENUES.partner}>{partnerName}</TableCell>
+      <TableCell tone="muted" width={LARGEUR_COLONNE_VENUES.category}>
+        {category}
+      </TableCell>
+      <TableCell width={LARGEUR_COLONNE_VENUES.status}>
+        <StatusPill label={pastille.label} tone={pastille.tone} />
+      </TableCell>
+    </TableCardRow>
   );
 };

@@ -1,39 +1,12 @@
-.entete {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.titre {
-  margin: 0;
-  color: var(--color-text-default);
-  font-size: var(--font-size-xl);
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.tableau {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: 100%;
-  /* `clip` et non `hidden` : les coins restent arrondis sans créer de zone de défilement, ce qui
-     laisse l'en-tête de tableau se coller à la zone qui défile. */
-  overflow: clip;
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-card);
-  background: var(--color-surface-default);
-}
-
+/* FIGMA-MANQUANT: ni l'erreur de chargement ni l'erreur d'écriture ne sont dessinées (même rendu
+   que Partners). */
 .erreur {
   width: 100%;
   margin: 0;
   padding: var(--space-sm) var(--space-md);
-  /* Une boîte, pas un contrôle : dans la coque, `radius/control` est une pilule (999). */
-  border-radius: var(--radius-field);
-  background: var(--color-status-neutral-bg);
-  color: var(--color-text-default);
+  border-radius: var(--radius-item);
+  background: var(--status-neutral-bg);
+  color: var(--text-primary);
   font-size: var(--font-size-sm);
   overflow-wrap: anywhere;
 }

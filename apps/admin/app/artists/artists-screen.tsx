@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type FC } from "react";
+import { MapPin } from "lucide-react";
 import { AdminListPage, AdminShell } from "../components/admin-shell";
 import { Button } from "../components/button";
 import { EmptyState } from "../components/empty-state";
@@ -148,7 +149,7 @@ export const ArtistsScreen: FC<ArtistsScreenProps> = ({ artistes, chargementEcho
               <span className={styles.colonneAction} />
             </div>
             {artistes.length === 0 ? (
-              <EmptyState title="No artists yet" />
+              <EmptyState icon={<MapPin size={24} />} title="No artists yet" />
             ) : (
               artistes.map((artiste) => {
                 const selectionne = artiste.id === artisteOuvert?.id;

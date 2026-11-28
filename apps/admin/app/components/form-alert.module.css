@@ -1,3 +1,4 @@
+/* Figma `FormAlert` (284:637). */
 .alerte {
   display: flex;
   gap: var(--space-xs);
@@ -5,11 +6,16 @@
   width: 100%;
   margin: 0;
   padding: var(--space-sm) var(--space-md);
-  /* Une boîte, pas un contrôle : dans la coque, `radius/control` est une pilule (999). */
   border-radius: var(--radius-field);
-  background: var(--color-status-danger-bg);
-  color: var(--color-status-danger-fg);
+  background: var(--status-danger-bg);
+  color: var(--status-danger-text);
   font-size: var(--font-size-sm);
   font-weight: 600;
-  line-height: 1.4;
+  line-height: normal;
+  /* Le message vient parfois de la base : il se coupe plutôt qu'il ne déborde. */
+  overflow-wrap: anywhere;
+}
+
+.icone {
+  flex-shrink: 0;
 }

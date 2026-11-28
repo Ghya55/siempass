@@ -34,7 +34,9 @@ export type PassTicketProps = {
 };
 
 /* Figma `PassTicket` (235:501) : la carte d'un pass du catalogue, en forme de billet. La tête
-   porte nom, prix et validité ; le talon, détaché par une perforation, le contenu et l'état. */
+   porte nom, prix et validité ; le talon, détaché par une perforation, le contenu et l'état.
+   Le billet garde les couleurs du site, identiques en clair et en sombre (décision prise) :
+   `data-theme-scope="site"` en fait un îlot « site » dans la coque (voir globals.css). */
 export const PassTicket: FC<PassTicketProps> = ({
   state,
   isSelected,
@@ -49,6 +51,7 @@ export const PassTicket: FC<PassTicketProps> = ({
     <button
       aria-pressed={isSelected}
       className={`${styles.ticket} ${CLASSE[state] ?? ""} ${isSelected ? styles.selectionne : ""}`}
+      data-theme-scope="site"
       onClick={onClick}
       type="button"
     >

@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, type FC } from "react";
 import { CHEMIN_CONNEXION } from "../lib/chemins";
 import { seDeconnecter } from "../login/actions";
 import { Calendar, LogOut, MapPin, Mic, Receipt, Store, Ticket, type LucideIcon } from "lucide-react";
+import { NavItem } from "./nav-item";
 import styles from "./admin-sidebar.module.css";
 
 type Entree = {
@@ -62,10 +62,11 @@ export const AdminSidebar: FC<AdminSidebarProps> = ({ adresse, demanderSortie })
 
           return (
             <li key={entree.chemin}>
-              <Link
-                aria-current={actif ? "page" : undefined}
-                className={actif ? styles.navItemActif : styles.navItem}
+              <NavItem
+                active={actif}
                 href={entree.chemin}
+                icon={<entree.icone aria-hidden="true" size={18} />}
+                label={entree.libelle}
                 onClick={(evenement) => {
                   if (demanderSortie !== undefined) {
                     evenement.preventDefault();
@@ -74,10 +75,7 @@ export const AdminSidebar: FC<AdminSidebarProps> = ({ adresse, demanderSortie })
                     });
                   }
                 }}
-              >
-                <entree.icone aria-hidden="true" size={18} />
-                {entree.libelle}
-              </Link>
+              />
             </li>
           );
         })}

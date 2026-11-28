@@ -1,5 +1,5 @@
-/* « Field » dans le style « BO v3 » (267:322) : libellé de 13 px, champ de 40 px en surface
-   creusée, rayon `radius/field`. */
+/* Figma `Field` (284:593) : libellé de 13 px, champ de 40 px en surface creusée, rayon
+   `radius/field`. */
 .champ {
   display: flex;
   flex-direction: column;
@@ -27,7 +27,7 @@
   font-size: var(--font-size-xs);
 }
 
-/* `input` (267:325). */
+/* `input`, state=default (284:487). */
 .saisie {
   width: 100%;
   height: 40px;
@@ -45,7 +45,7 @@
   transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* « Field · Last name · focus » (267:330) : surface relevée, anneau `focus/ring`, halo de 3 px. */
+/* state=focus (284:493) : surface relevée, anneau `focus/ring`, halo de 3 px. */
 .saisie:focus {
   border-color: var(--focus-ring);
   background: var(--surface-raised);
@@ -67,11 +67,9 @@
   opacity: 1;
 }
 
-/* FIGMA-MANQUANT: l'état d'erreur n'est pas dessiné dans « BO v3 ». L'existant est gardé
-   (state=error, 123:130) : bordure et message dans le token danger du site, que la collection
-   « Thème · Back-office » n'a pas. */
+/* state=error (284:500) : la bordure prend la couleur du message. */
 .saisieFautive {
-  border-color: var(--color-status-danger-fg);
+  border-color: var(--status-danger-text);
 }
 
 .cadreListe {
@@ -79,14 +77,14 @@
   width: 100%;
 }
 
-/* kind=select (123:122) : la place du chevron est réservée à droite du texte. */
+/* kind=select (284:533) : 10 px à droite du chevron, dont la place est réservée. */
 .liste {
-  padding-right: calc(14px + 20px + var(--space-xs));
+  padding-right: calc(10px + 20px + var(--space-2xs));
   appearance: none;
   cursor: pointer;
 }
 
-/* state=placeholder (160:1613) : l'invite en texte atténué. */
+/* isEmpty=true (284:565) : l'invite en texte atténué. */
 .listeVide {
   color: var(--text-muted);
 }
@@ -94,7 +92,7 @@
 .chevron {
   position: absolute;
   top: 50%;
-  right: 14px;
+  right: 10px;
   display: inline-flex;
   transform: translateY(-50%);
   color: var(--text-muted);
@@ -117,15 +115,15 @@
   text-align: center;
 }
 
+/* `errorRow` (284:502) : icône de 16 px et message de 13 px, en `status/danger-text`. */
 .erreur {
   display: flex;
-  gap: var(--space-2xs);
+  gap: 6px;
   align-items: center;
   margin: 0;
-  color: var(--color-status-danger-fg);
-  font-size: var(--font-size-xs);
-  font-weight: 500;
-  line-height: 1.35;
+  color: var(--status-danger-text);
+  font-size: var(--font-size-sm);
+  line-height: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {

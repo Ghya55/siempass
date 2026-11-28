@@ -2,10 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { useMemo, useState, type FC } from "react";
+import { Plus } from "lucide-react";
 import { AdminListPage, AdminShell } from "../components/admin-shell";
 import { Button } from "../components/button";
 import { EmptyState } from "../components/empty-state";
 import type { FieldOption } from "../components/field";
+import { PageHeader } from "../components/page-header";
+import { TableCard } from "../components/table-card";
 import { VenueFilterBar } from "../components/venue-filter-bar";
 import { VenueRow } from "../components/venue-row";
 import { VenueTableHeaderRow } from "../components/venue-table-header-row";
@@ -37,7 +40,8 @@ export type VenuesScreenProps = {
 
 type Panneau = { readonly etat: "ferme" } | { readonly etat: "creation" } | { readonly etat: "fiche"; readonly id: string };
 
-/* Page « Venues » (126:3 tableau, 126:137 vide, 126:195 filtrée, 126:272 filtrée sans lieu). */
+/* Page « Venues » (305:1630 tableau, 305:2004 vide ; filtrée : 126:195 et 126:272, pas encore
+   redessinées en v3). */
 export const VenuesScreen: FC<VenuesScreenProps> = ({
   lieux,
   partenaires,
@@ -126,16 +130,22 @@ export const VenuesScreen: FC<VenuesScreenProps> = ({
       <AdminListPage
         entete={
           <>
-            <div className={styles.entete}>
-              <h1 className={styles.titre}>Venues</h1>
-              <Button
-                label="Add a venue"
-                onClick={() => {
-                  setPanneau({ etat: "creation" });
-                }}
-                tone="primary"
-              />
-            </div>
+            <PageHeader
+              primaryAction={
+                <Button
+                  icon={<Plus aria-hidden="true" size={16} />}
+                  label="Add a venue"
+                  onClick={() => {
+                    setPanneau({ etat: "creation" });
+                  }}
+                  tone="primary"
+                />
+              }
+              /* « 10 venues » (305:1630) ; pas de compte sans lieu (305:2004). Le singulier n'est
+                 pas dessiné : accord anglais. */
+              subtitle={lieux.length === 0 ? null : lieux.length === 1 ? "1 venue" : `${lieux.length} venues`}
+              title="Venues"
+            />
             {partenaireFiltre !== null && (
               <VenueFilterBar
                 filterLabel={`Partner: ${nomDuPartenaire(partenaireFiltre)}`}
@@ -149,7 +159,7 @@ export const VenuesScreen: FC<VenuesScreenProps> = ({
             (même rendu que Partners). */}
         {erreurChargement !== null && <p className={styles.erreur}>{erreurChargement}</p>}
         {erreurEcriture !== null && <p className={styles.erreur}>{erreurEcriture}</p>}
-        <div className={styles.tableau}>
+        <TableCard>
           <VenueTableHeaderRow />
           {lieux.length === 0 ? (
             /* VEN-22 : le Figma (126:272) ne met pas « Add a venue » dans l'état vide filtré ;
@@ -171,7 +181,7 @@ export const VenuesScreen: FC<VenuesScreenProps> = ({
               />
             ))
           )}
-        </div>
+        </TableCard>
       </AdminListPage>
     </AdminShell>
   );

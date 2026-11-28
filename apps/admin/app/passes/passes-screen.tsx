@@ -2,11 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type FC } from "react";
-import { CircleAlert, Ticket } from "lucide-react";
+import { CircleAlert, Plus, Ticket } from "lucide-react";
 import type { EtatBadge } from "../components/badge";
 import { AdminListPage, AdminShell } from "../components/admin-shell";
 import { Button } from "../components/button";
 import { EmptyState } from "../components/empty-state";
+import { PageHeader } from "../components/page-header";
+import { TableCard } from "../components/table-card";
 import { PassTicket, type PassTicketState } from "../components/pass-ticket";
 import type { ResultatEcriture } from "../lib/ecriture";
 import { enregistrerOffre, retourEnBrouillon } from "./actions";
@@ -47,7 +49,7 @@ const VARIANTE: Record<EtatBadge, PassTicketState> = {
   termine: "termine",
 };
 
-/* Page « Passes » : le catalogue (238:2 cartes, 238:276 vide, 238:338 erreur de lecture). Une carte
+/* Page « Passes » : le catalogue (313:5267 cartes, 313:5573 vide, 313:5675 erreur de lecture). Une carte
    par pass, du plus récent au plus ancien (CAT-2) ; la fiche s'ouvre à droite. */
 export const PassesScreen: FC<PassesScreenProps> = ({
   offres,
@@ -148,27 +150,32 @@ export const PassesScreen: FC<PassesScreenProps> = ({
     >
       <AdminListPage
         entete={
-          <div className={styles.entete}>
-            <h1 className={styles.titre}>Passes</h1>
-            <Button
-              label="Add a pass"
-              onClick={() => {
-                ouvrir({ etat: "creation" });
-              }}
-              tone="primary"
-            />
-          </div>
+          <PageHeader
+            primaryAction={
+              <Button
+                icon={<Plus aria-hidden="true" size={16} />}
+                label="Add a pass"
+                onClick={() => {
+                  ouvrir({ etat: "creation" });
+                }}
+                tone="primary"
+              />
+            }
+            subtitle={null}
+            title="Passes"
+          />
         }
       >
+        {/* 313:5573, 313:5675 : l'état vide et l'échec de lecture dans une carte. */}
         {chargementEchoue && (
-          <div className={styles.boite}>
+          <TableCard>
             <EmptyState icon={<CircleAlert size={24} />} title="Couldn't load passes. Reload the page." />
-          </div>
+          </TableCard>
         )}
         {!chargementEchoue && offres.length === 0 && (
-          <div className={styles.boite}>
+          <TableCard>
             <EmptyState icon={<Ticket size={24} />} title="No passes yet" />
-          </div>
+          </TableCard>
         )}
         {!chargementEchoue && offres.length > 0 && (
           <ul className={styles.cartes}>

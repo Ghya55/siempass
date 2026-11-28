@@ -3,13 +3,14 @@
 import { memo, type FC } from "react";
 import type { HeaderPhoto } from "./article";
 import { Image as ImageIcon, Pencil } from "lucide-react";
+import { IconButton } from "../../../components/icon-button";
 import { UploadFailed } from "./upload-failed";
 import { usePhotoPicker } from "./use-photo-picker";
 import styles from "./header-photo-field.module.css";
 
-/** Côté de l'icône photo du cadre vide (125:36) et du crayon (125:43). */
+/** Côté de l'icône photo du cadre vide (125:36) et du crayon (300:643). */
 const FRAME_ICON_SIZE = 24 as const;
-const PENCIL_SIZE = 18 as const;
+const PENCIL_SIZE = 16 as const;
 
 export type HeaderPhotoFieldProps = {
   readonly headerPhoto: HeaderPhoto;
@@ -18,7 +19,8 @@ export type HeaderPhotoFieldProps = {
 };
 
 /**
- * Figma `HeaderPhotoField` (125:83). La variante `state` (empty, filled, uploadFailed) n'est pas
+ * Figma `HeaderPhotoField` (300:642 ; seul l'état rempli est redessiné en v3, le cadre vide et
+ * l'échec d'envoi gardent l'ancien style de 125:83). La variante `state` (empty, filled, uploadFailed) n'est pas
  * une prop : elle se déduit de la photo et de son envoi, pour qu'aucun état impossible ne
  * s'écrive. Le cadre a le ratio 3:2 de l'en-tête de la fiche publique (VEN-14), en plus petit
  * (288 × 192 contre 390 × 260) ; le crayon est hors du cadre, à droite.
@@ -62,9 +64,7 @@ export const HeaderPhotoField: FC<HeaderPhotoFieldProps> = memo(function HeaderP
               data-uploading={isUploading}
             />
             {/* FIGMA-MANQUANT: le crayon n'a pas de libellé ; nom accessible « Change photo », non affiché. */}
-            <button className={styles.pencil} type="button" onClick={picker.open} aria-label="Change photo">
-              <Pencil size={PENCIL_SIZE} />
-            </button>
+            <IconButton icon={<Pencil aria-hidden="true" size={PENCIL_SIZE} />} label="Change photo" onClick={picker.open} />
           </>
         )}
       </div>

@@ -4,6 +4,10 @@
 /* Le back-office suit les fondations Figma (fond, texte, police), pas les neutres du socle.
    /login et /p/… , hors coque, restent sur ces valeurs. */
 body {
+  /* Inter, auto-hébergée par `next/font` (app/layout.tsx) : `--font-inter` est posée sur <html>.
+     Redéfinie ici, sur <body>, elle vaut pour tout le back-office sans toucher à tokens.css. */
+  --font-family-text: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+
   background: var(--color-bg-app);
   color: var(--color-text-default);
   font-family: var(--font-family-text);
@@ -12,8 +16,8 @@ body {
 }
 
 /* ── Pont provisoire : anciens tokens -> thème du back-office ─────────────────────────────────
-   Les écrans pas encore revus (Venues, Events, Passes, Sales, Artists, les panneaux, l'éditeur
-   d'un lieu) lisent encore `--color-*`. Dans la coque, ces noms prennent la valeur de la variable
+   Les écrans pas encore revus (Artists, les panneaux Partners, Venues et Passes, les états
+   secondaires de l'éditeur d'un lieu) lisent encore `--color-*`. Dans la coque, ces noms prennent la valeur de la variable
    « Thème · Back-office » du même rôle : ils suivent le clair et le sombre sans qu'on touche aux écrans.
    Rien n'est renommé ni supprimé ; une ligne s'efface quand plus aucun écran de la coque ne lit
    le nom. Le site, /login et /p/… ne voient pas ce bloc. */
@@ -33,21 +37,15 @@ body {
   --color-status-neutral-fg: var(--status-neutral-text);
   --color-status-success-bg: var(--status-success-bg);
   --color-status-success-fg: var(--status-success-text);
+  --color-status-danger-bg: var(--status-danger-bg);
+  --color-status-danger-fg: var(--status-danger-text);
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-warning-fg: var(--status-warning-text);
   /* FIGMA-MANQUANT: la collection n'a pas de surface « marque » ; l'accent atténué en tient lieu. */
   --color-surface-brand: var(--accent-subtle);
   --color-surface-brand-strong: var(--status-neutral-bg);
 
   color: var(--text-primary);
-}
-
-/* FIGMA-MANQUANT: ni `status/danger-*` ni `status/warning-*` dans « Thème · Back-office ». En clair, les
-   tokens du site restent tels quels. En sombre, leur texte foncé serait illisible sur une surface
-   foncée : la paire est inversée (le fond clair devient le texte), sans inventer de couleur. */
-:root[data-theme="dark"] [data-theme-scope="back-office"] {
-  --color-status-danger-bg: var(--site-color-status-danger-fg);
-  --color-status-danger-fg: var(--site-color-status-danger-bg);
-  --color-status-warning-bg: var(--site-color-status-warning-fg);
-  --color-status-warning-fg: var(--site-color-status-warning-bg);
 }
 
 /* ── Valeurs du site, gardées sous un autre nom ───────────────────────────────────────────────

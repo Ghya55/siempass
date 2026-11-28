@@ -1,34 +1,35 @@
 /* La coquille (`AdminShell`) fixe la fenêtre : l'en-tête de l'éditeur reste en haut, la colonne de
    gauche défile, la preview ne bouge pas. */
 
-/* Cadre `body` (128:501) : formulaire à gauche, preview à droite, écart --space-2xl. */
+/* Cadre `body` (305:2226) : formulaire à gauche, aperçu à droite. Les marges du cadre `content`
+   (20 px sous l'en-tête, 32 px sur les côtés et en bas) et l'écart de 48 px entre les deux
+   colonnes sont portés par les colonnes : chacune défile à part, et son ombre ou son halo de
+   focus a la place de se dessiner sans être coupé. */
 .body {
   display: flex;
   flex: 1 0 0;
   align-items: stretch;
   justify-content: space-between;
-  gap: var(--space-2xl);
   min-height: 0;
-  padding: var(--space-xl);
 }
 
-/* Cadre `form` (128:502) : 674 de large, écart --space-lg. C'est lui qui défile ; le léger
-   retrait laisse la place à l'anneau de focus, que le défilement couperait sinon. */
+/* Cadre `form` (305:2228) : 674 de large, 20 px entre l'alerte, la photo et l'article. */
 .form {
   display: flex;
-  flex: 0 1 674px;
+  flex: 0 1 calc(674px + var(--space-xl) + var(--space-lg));
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-lg);
+  gap: 20px;
   min-width: 0;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--space-2xs);
+  padding: 20px var(--space-lg) var(--space-xl) var(--space-xl);
 }
 
-/* Cadre `preview` (128:503) : fixe. Ne défile que si la fenêtre est plus basse que le téléphone. */
+/* `PreviewFrame` (305:2319) : fixe. Ne défile que si la fenêtre est plus basse que le téléphone. */
 .previewColumn {
   flex: none;
   min-height: 0;
   overflow-y: auto;
+  padding: 20px var(--space-xl) var(--space-xl) var(--space-lg);
 }

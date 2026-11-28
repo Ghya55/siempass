@@ -1,34 +1,40 @@
-/* Cadre `article` (157:1390) : carte blanche à part, titre « Article » en `ui/heading`. */
+/* Figma `ArticleSection` (300:731) : carte relevée, titre « Article ». */
 .article {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: var(--space-md);
   width: 100%;
-  padding: var(--space-lg);
-  border: 1px solid var(--color-border-default);
+  flex-shrink: 0;
+  padding: var(--space-lg) 20px;
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
-  background: var(--color-surface-default);
+  background: var(--surface-raised);
+  box-shadow:
+    0 12px 32px 0 var(--shadow-card),
+    0 1px 2px 0 var(--shadow-card);
 }
 
+/* `title` (300:700) : 4 px de retrait. */
 .title {
   margin: 0;
-  color: var(--color-text-default);
-  font-family: var(--font-family-text);
-  font-size: var(--font-size-lg);
+  padding-left: var(--space-2xs);
+  color: var(--text-primary);
+  font-size: 16px;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: normal;
 }
 
-/* Cadre `blocks` (128:605) : écart --space-xs entre blocs, puis la barre d'ajout. */
+/* Slot `blocks` (300:732) : 12 px entre deux blocs, puis la barre d'ajout. */
 .blocks {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-xs);
+  gap: var(--space-sm);
   width: 100%;
 }
 
+/* `DropIndicator` (125:195) : le déplacement d'un bloc n'est pas redessiné en v3, ancien style. */
 .dropIndicator {
   width: 100%;
   height: 4px;
