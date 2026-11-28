@@ -1,4 +1,4 @@
-/* Thème du back-office — collection Figma « Essai · BO v2 » (fichier rmCEVKTs8zzTMOuSQFnXno,
+/* Thème du back-office — collection Figma « Thème · Back-office » (fichier rmCEVKTs8zzTMOuSQFnXno,
    page « 90 · Essais »), modes « clair » et « sombre ». Nom CSS = nom Figma (« / » -> « - »).
    Valeurs relevées par `get_variable_defs` sur 263:83, 264:92, 267:103, 267:353, 259:84 et
    258:278 ; elles se remplacent en bloc à la prochaine livraison d'Alex, jamais à la main.
@@ -18,7 +18,7 @@
    - `theme/is-light` et `theme/is-dark` (booléens de visibilité des icônes lune/soleil) : leur
      équivalent dans le code est l'attribut `data-theme` ;
    - une 46e variable annoncée par la consigne : elle n'est liée à aucun des six cadres lus,
-     `get_variable_defs` ne la renvoie donc pas. FIGMA-MANQUANT: 46e variable de « Essai · BO v2 ».
+     `get_variable_defs` ne la renvoie donc pas. FIGMA-MANQUANT: 46e variable de « Thème · Back-office ».
    `accent/bg` n'est liée qu'aux cadres « BO v2 » (259:84, 258:278), plus aux cadres « BO v3 ». */
 [data-theme-scope="back-office"] {
   color-scheme: light;

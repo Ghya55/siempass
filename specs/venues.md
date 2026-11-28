@@ -4,8 +4,8 @@ titre: "Lieux d'un partenaire : page Venues, éditeur, fiche publique"
 statut: validée
 porteur: Quentin
 figma:
-  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=126-3  # Venues · tableau
-  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=126-137  # Venues · vide
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=305-1630  # Venues · tableau
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=305-2004  # Venues · vide
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=126-195  # Venues · filtré sur un partenaire
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=126-272  # Venues · filtré, partenaire sans lieu (VEN-22)
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=157-1571  # fiche du lieu (panneau) · brouillon
@@ -14,13 +14,13 @@ figma:
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=160-1872  # fiche du lieu (panneau) · création, partenaire prérempli (VEN-22)
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=157-1901  # fiche du lieu (panneau) · erreurs de publication (VEN-23)
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=128-244  # éditeur · article vide
-  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=128-450  # éditeur · rempli
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=305-2126  # éditeur · rempli
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=128-740  # éditeur · bloc en déplacement
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=128-1241  # éditeur · échec d'envoi d'une photo (VEN-25)
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=125-273  # fiche d'un lieu · complète
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=125-352  # fiche · sans photo d'en-tête (VEN-19)
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=125-409  # fiche · sans bloc (VEN-20)
-  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=128-2036  # Partners · colonne Venues
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=304-697  # Partners · colonne Venues
 maj: 2026-11-15
 ---
 *Préfixe des identifiants : `VEN-`. Décisions de Ghya du 14/11 (réunion avec Clinton et Seang), révisées le soir : fiche du lieu en panneau ; réponses du 15/11 reportées dans les règles. Touche [Partenaire](partenaire.md), [Parcours du visiteur](parcours-visiteur.md).*

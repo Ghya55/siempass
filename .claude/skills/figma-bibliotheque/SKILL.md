@@ -9,17 +9,22 @@ description: Organisation du fichier Figma de SiemPass (pages, variables, compos
 |---|---|
 | `00 · Fondations` | Variables, styles de texte, grilles, icônes |
 | `01 · Composants · Site` | Composants du site public |
-| `02 · Composants · Back-office` | Composants du back-office (et du scanner) |
+| `02 · Composants · Back-office` | Section `v3 · Thème · Back-office` : les composants officiels du back-office. Section `Ancien style (v1) · …` : composants encore utilisés par le scanner, la fiche /p et les écrans non refaits ; jamais pour un nouvel écran |
 | `10+ · Site · <Feature>` | Écrans du site, une page par grosse feature (`10 · Site · Lieux`) |
-| `50+ · BO · <Feature>` | Écrans du back-office (`50 · BO · Partenaires`) |
+| `50+ · BO · <Feature>` | Écrans du back-office (Partenaires, Venues, Events, Passes, Sales). Les écrans v3 n'ont pas de suffixe ; un cadre suffixé `· ancien style` attend sa déclinaison v3 |
 | `90 · Essais` | Essais visuels, un cadre par essai, jamais de vrai composant |
-| `99 · Archive` | Versions remplacées, marquées, jamais supprimées |
+| `99 · Archive` | Versions remplacées (`· v1`), écrans et composants, marquées, jamais supprimées |
 Des composants partagés par les deux produits (boutons de base, champs) vivent dans `01` et sont réutilisés dans `02`.
+Plusieurs composants portent le même nom dans les deux sections de `02` (AdminSidebar, PartnerRow, FormAlert…) : toujours prendre celui de la section v3.
+Un écran du back-office = un cadre 1440 contenant une instance `AdminShell` ; la page va dans le slot `content`, un panneau latéral dans le slot `panel` (`hasPanel`). L'entrée active du menu se règle sur l'`AdminSidebar` imbriqué.
 
 ## Variables
-- Deux collections : **Primitives** (`gray/50`, `blue/600`, `space/4`) et **Tokens** (`color/text/muted`, `space/inset/md`, `radius/control`). Les composants n'utilisent que des tokens.
-- Le site et le back-office partagent les primitives ; des modes de la collection Tokens portent leurs différences (`site`, `bo`) si besoin.
-- Un token = une variable CSS du même nom dans le code : **renommer un token, c'est casser le code**. Tout renommage figure en gras dans la description de PR.
+- Trois collections : **Primitives** (`gray/50`, `blue/600`, `space/4`), **Tokens** (site public : `color/text/muted`, `space/inset/md`, `radius/control`) et **Thème · Back-office** (modes `clair` et `sombre`). Les composants n'utilisent jamais de primitive.
+- Le back-office n'utilise que `Thème · Back-office` : `shell/…`, `surface/…`, `border/…`, `text/…`, `accent/…`, `status/<ton>-bg` et `-text` (success, neutral, danger, warning), `focus/…`, `shadow/…`, `radius/…`, `theme/is-light`, `theme/is-dark`. Valeurs brutes, sans alias vers Primitives.
+- Les deux collections ont des noms en commun avec des valeurs différentes (`radius/control`, `radius/card`) : elles ne se mélangent jamais. Seule exception : l'écran du site dans `PreviewFrame` garde les Tokens.
+- Clair et sombre : le sombre est un duplicata du cadre dont seul le mode change. Aucune couleur en dur, jamais de mode explicite posé sur un composant. Un écran principal se livre dans les deux modes.
+- Une variable = une variable CSS du même nom (`shell/bg` → `--shell-bg`, dans `packages/tokens/back-office.css` ; les Tokens du site dans `tokens.css`) : **renommer une variable, c'est casser le code**. On ajoute, on ne renomme pas. Tout renommage figure en gras dans la description de PR.
+- Une variable ajoutée doit être liée à au moins un calque d'un écran : sinon `get_variable_defs` ne la renvoie pas et le code ne peut pas la lire.
 
 ## Composants
 - `PascalCase` pour les composants, `camelCase` pour les propriétés : ce sont des props.
@@ -35,6 +40,7 @@ Des composants partagés par les deux produits (boutons de base, champs) vivent 
 ## Serveur MCP Figma : pièges connus
 - Charger `figma-use` avant `use_figma`. Vérifier chaque écriture par `get_screenshot` : les écritures mettent du temps à atteindre un canvas déjà ouvert ; Ghya recharge le fichier avant de juger.
 - `search_design_system` renvoie surtout des bibliothèques tierces : `get_metadata` sur le fichier, avec un id de page (sans nœud, juste après une création, la liste des pages est périmée).
+- Régler une propriété d'échange d'icône sur sa valeur par défaut fait perdre la couleur de l'icône (la relier après). Une propriété texte ne se lie pas à un calque placé dans le slot d'une instance imbriquée. Un script `use_figma` qui échoue est annulé en entier. Les calques masqués d'une instance ne se trouvent qu'avec `figma.skipInvisibleInstanceChildren = false`.
 - `get_variable_defs` ne lit pas toujours les primitives. Une variante clonée perd ses liens de propriétés (à rebrancher). Une instance dont la largeur est liée à une variable reste figée même en « Fill » : délier.
 - Deux enfants FILL côte à côte ne se partagent la largeur que si aucun n'a un contenu plus large que sa part : cadre FILL sans padding autour. Un calque texte n'accepte pas de hauteur minimale : l'envelopper.
 - Le défilement (sticky) n'est pas exposé par l'API : réglage manuel par Ghya, sur consigne précise.

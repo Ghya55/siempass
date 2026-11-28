@@ -14,6 +14,7 @@ description: Traduire un composant ou un écran Figma de SiemPass en code fidèl
 | Text `label` | Prop `label: string` |
 | Instance swap `icon` | Prop `icon: ReactNode` |
 - Jamais de primitive (`gray/50`) dans un composant : seulement les tokens.
+- Back-office : les variables viennent de la collection `Thème · Back-office` (`shell/bg` → `--shell-bg`), posées dans `packages/tokens/back-office.css` sous `[data-theme-scope="back-office"]`, clair par défaut et sombre par `data-theme="dark"` sur `<html>`. Un composant du back-office ne lit que celles-là, sans couleur en dur, et se vérifie dans les deux modes. Composants de référence : section `v3 · Thème · Back-office` de `02 · Composants · Back-office`.
 - Un composant Figma = un composant dans le code. Pas de composant qui n'existe pas dans Figma (hors mise en page).
 - Les tokens sont générés depuis les variables Figma dans un package partagé (`packages/ui` ou équivalent), jamais édités à la main.
 
