@@ -102,6 +102,7 @@
 
 .cellFluid {
   flex: 1 1 160px;
+  max-width: var(--largeur-max-colonne, none);
 }
 
 .cellText {

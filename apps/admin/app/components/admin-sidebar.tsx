@@ -15,7 +15,7 @@ type Entree = {
   readonly icone: LucideIcon;
 };
 
-/* Les écrans du back-office, dans l'ordre de la barre du Figma (`sidebar`, 263:84 ; CAT-1).
+/* Les écrans du back-office, dans l'ordre de la barre du Figma (`AdminSidebar`, 287:721 ; CAT-1).
    « Passes » est le catalogue, « Sales » la liste des passes vendus (PASS-22). */
 const ENTREES: readonly Entree[] = [
   { chemin: "/partners", libelle: "Partners", icone: Store },
@@ -37,7 +37,8 @@ export type AdminSidebarProps = {
   demanderSortie?: ((sortir: () => void) => void) | undefined;
 };
 
-/* Navigation du back-office. */
+/* Figma `AdminSidebar` (287:721) : menu latéral du back-office. La propriété `active` du Figma se
+   déduit de l'adresse de la page. */
 export const AdminSidebar: FC<AdminSidebarProps> = ({ adresse, demanderSortie }) => {
   const router = useRouter();
   const chemin = usePathname();
@@ -84,19 +85,17 @@ export const AdminSidebar: FC<AdminSidebarProps> = ({ adresse, demanderSortie })
       {/* DOC-3, DOC-24 : les six entrées ci-dessus ne bougent pas ; Documentation s'ajoute dessous. */}
       <DocumentationTree demanderSortie={demanderSortie} />
       <div className={styles.spacer} />
-      <div className={styles.compte}>
-        {/* FIGMA-MANQUANT: la coque « BO v3 » (263:84) ne dessine ni l'adresse du compte ni la
-            déconnexion ; l'avatar y est passé dans l'en-tête. Les deux restent ici, en bas de la
-            barre, dans les couleurs de la coque : sans « Sign out », on ne peut pas tester deux
-            comptes. Attend Alex. */}
+      {/* `account` (336:945) : l'adresse du compte connecté, puis « Sign out ». */}
+      <div className={styles.account}>
         {adresse !== "" && (
-          <span className={styles.adresse} title={adresse}>
+          <span className={styles.email} title={adresse}>
             {adresse}
           </span>
         )}
-        <button
-          className={styles.sortie}
+        <NavItem
           disabled={enCours}
+          icon={<LogOut aria-hidden="true" size={18} />}
+          label="Sign out"
           onClick={() => {
             if (demanderSortie === undefined) {
               void deconnecter();
@@ -106,11 +105,7 @@ export const AdminSidebar: FC<AdminSidebarProps> = ({ adresse, demanderSortie })
               void deconnecter();
             });
           }}
-          type="button"
-        >
-          <LogOut aria-hidden="true" size={18} />
-          Sign out
-        </button>
+        />
       </div>
     </nav>
   );

@@ -1,45 +1,46 @@
-/* Ligne d'échec (125:58, 125:160) : icône et message en `ui/body-sm`, « Try again » en
-   `ui/label` souligné, tout à la couleur du danger. `--color-status-danger-fg` est relevée par
-   `get_variable_defs` sur 128:1241 mais n'est pas encore dans packages/tokens : repli en dur,
-   même convention que apps/admin/app/p/[jeton]/scan. */
-.line {
+/* Figma `UploadFailed` (332:674) : le message, puis « Try again », à 12 px l'un de l'autre. */
+.uploadFailed {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-xs);
+  gap: var(--space-sm);
   margin: 0;
-  color: var(--color-status-danger-fg, #b8352a);
+  font-family: var(--font-family-text);
+  font-size: var(--font-size-sm);
+  line-height: normal;
 }
 
+/* `message` (332:675), en `status/danger-text`. */
 .message {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
-  font-family: var(--font-family-text);
-  font-size: var(--font-size-sm);
+  gap: 6px;
+  color: var(--status-danger-text);
   font-weight: 400;
-  line-height: 1.4;
+  white-space: nowrap;
 }
 
+/* `retry` (332:679), en `accent/text`. */
 .retry {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2xs);
+  gap: 6px;
   padding: 0;
   border: none;
+  border-radius: var(--radius-item);
   background: none;
-  color: inherit;
+  color: var(--accent-text);
   font-family: var(--font-family-text);
   font-size: var(--font-size-sm);
-  font-weight: 600;
-  line-height: 1.4;
+  font-weight: 500;
+  line-height: normal;
+  white-space: nowrap;
   cursor: pointer;
-  border-radius: var(--radius-control);
   outline: none;
 }
 
-/* Zone de clic portée à 44 px sans changer le dessin. */
+/* Zone de clic portée à 44 px de haut sans changer le dessin. */
 .retry::after {
   content: "";
   position: absolute;
@@ -49,8 +50,9 @@
   transform: translate(-50%, -50%);
 }
 
+/* FIGMA-MANQUANT: le focus n'est pas dessiné ; anneau `focus/ring` au clavier. */
 .retry:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-accent-default);
+  box-shadow: 0 0 0 2px var(--focus-ring);
 }
 
 .retryLabel {

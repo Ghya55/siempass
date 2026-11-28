@@ -65,9 +65,7 @@
   white-space: nowrap;
 }
 
-/* `saveState` (300:626).
-   FIGMA-MANQUANT: la couleur du point ne passe pas par le MCP (il arrive en image) ; sur le rendu,
-   c'est celle du texte. */
+/* `saveState` (300:626) : le point et le texte en `text/muted`. */
 .saveState {
   display: flex;
   flex-shrink: 0;

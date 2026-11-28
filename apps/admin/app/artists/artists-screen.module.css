@@ -1,109 +1,12 @@
-.entete {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.titre {
-  margin: 0;
-  color: var(--color-text-default);
-  font-size: var(--font-size-xl);
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.tableau {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: 100%;
-  /* `clip` et non `hidden` : coins arrondis sans zone de défilement, l'en-tête de tableau reste
-     collé à la zone qui défile (comme Partners). */
-  overflow: clip;
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-card);
-  background: var(--color-surface-default);
-}
-
+/* FIGMA-MANQUANT: l'échec d'une suppression lancée depuis une ligne n'est pas dessiné (même rendu
+   que l'erreur d'écriture de Partners et de Venues). */
 .erreur {
   width: 100%;
   margin: 0;
   padding: var(--space-sm) var(--space-md);
-  /* Une boîte, pas un contrôle : dans la coque, `radius/control` est une pilule (999). */
-  border-radius: var(--radius-field);
-  background: var(--color-status-neutral-bg);
-  color: var(--color-text-default);
+  border-radius: var(--radius-item);
+  background: var(--status-neutral-bg);
+  color: var(--text-primary);
   font-size: var(--font-size-sm);
   overflow-wrap: anywhere;
-}
-
-.ligneEntete,
-.ligne {
-  display: flex;
-  gap: var(--space-md);
-  align-items: center;
-  width: 100%;
-}
-
-.ligneEntete {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  padding: var(--space-xs) var(--space-md);
-  background: var(--color-surface-muted);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-xs);
-  font-weight: 500;
-  line-height: 1.35;
-}
-
-.ligne {
-  padding: var(--space-sm) var(--space-md);
-  border-top: 1px solid var(--color-border-default);
-  background: var(--color-surface-default);
-}
-
-.selectionnee {
-  background: var(--color-accent-subtle);
-}
-
-/* La ligne a deux cibles : la fiche (toute la largeur) et « Delete ». Un bouton ne peut pas
-   vivre dans un bouton : la ligne est un conteneur, comme PartnerRow. */
-.ouvrir {
-  display: flex;
-  flex: 1 0 0;
-  gap: var(--space-md);
-  align-items: center;
-  min-width: 0;
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--color-text-default);
-  font-family: var(--font-family-text);
-  font-size: var(--font-size-sm);
-  line-height: 1.4;
-  text-align: left;
-  cursor: pointer;
-}
-
-.colonne {
-  flex: 1 0 0;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.nom {
-  font-weight: 600;
-}
-
-.secondaire {
-  color: var(--color-text-muted);
-}
-
-.colonneAction {
-  display: flex;
-  width: 148px;
-  flex-shrink: 0;
-  justify-content: flex-end;
 }

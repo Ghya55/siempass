@@ -1,0 +1,47 @@
+/* Figma `PanelSection` (338:824) : 12 px entre le titre et les éléments. */
+.panelSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* `heading` (338:825). */
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  width: 100%;
+  line-height: normal;
+}
+
+.title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.description {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  line-height: normal;
+}
+
+/* Slot `items` (338:828) : 12 px entre deux `DetailItem` (339:1239), 16 px entre deux `Field`
+   (339:1895), comme dans le corps d'un panneau. */
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  width: 100%;
+}
+
+.items:has(input, select, textarea) {
+  gap: var(--space-md);
+}

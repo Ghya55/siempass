@@ -2,10 +2,14 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type FC } from "react";
-import { MapPin } from "lucide-react";
+import { CircleAlert, Mic, Plus } from "lucide-react";
 import { AdminListPage, AdminShell } from "../components/admin-shell";
+import { ArtistRow } from "../components/artist-row";
+import { ArtistTableHeaderRow } from "../components/artist-table-header-row";
 import { Button } from "../components/button";
 import { EmptyState } from "../components/empty-state";
+import { PageHeader } from "../components/page-header";
+import { TableCard } from "../components/table-card";
 import type { ResultatEcriture } from "../lib/ecriture";
 import { creerArtiste, modifierArtiste, supprimerArtiste } from "./actions";
 import { ArtistPanel } from "./artist-panel";
@@ -29,8 +33,8 @@ type Panneau =
 
 const PANNEAU_FERME: Panneau = { etat: "ferme" };
 
-/* FIGMA-MANQUANT: la page « Artists » n'est pas maquettée (specs/artists.md). Elle reprend la
-   page Venues : en-tête, tableau, fiche en panneau de droite, mêmes tokens. */
+/* Page « Artists » (350:3 tableau, 350:456 vide, 350:608 erreur de lecture, 350:2090 suppression
+   depuis une ligne). Tableau, fiche en panneau de droite. */
 export const ArtistsScreen: FC<ArtistsScreenProps> = ({ artistes, chargementEchoue, adresseConnectee, prenomConnecte }) => {
   const router = useRouter();
   const [panneau, setPanneau] = useState<Panneau>(PANNEAU_FERME);
@@ -125,64 +129,60 @@ export const ArtistsScreen: FC<ArtistsScreenProps> = ({ artistes, chargementEcho
     >
       <AdminListPage
         entete={
-          <div className={styles.entete}>
-            <h1 className={styles.titre}>Artists</h1>
-            <Button
-              label="Add artist"
-              onClick={() => {
-                ouvrir({ etat: "creation" });
-              }}
-              tone="primary"
-            />
-          </div>
+          <PageHeader
+            primaryAction={
+              <Button
+                icon={<Plus aria-hidden="true" size={16} />}
+                label="Add artist"
+                onClick={() => {
+                  ouvrir({ etat: "creation" });
+                }}
+                tone="primary"
+              />
+            }
+            subtitle={null}
+            title="Artists"
+          />
         }
       >
-        {chargementEchoue && <p className={styles.erreur}>Couldn&apos;t load artists. Reload the page.</p>}
-        {/* Panneau ouvert : l'erreur s'affiche dans le panneau (ART-6). */}
+        {/* Panneau ouvert : l'erreur s'affiche dans le panneau (ART-6).
+            FIGMA-MANQUANT: l'échec d'une suppression lancée depuis une ligne, sans panneau ouvert,
+            n'est pas dessiné (même rendu que l'erreur d'écriture de Partners et de Venues). */}
         {erreurEcriture !== null && !panneauVisible && <p className={styles.erreur}>{erreurEcriture}</p>}
-        {!chargementEchoue && (
-          <div className={styles.tableau}>
-            <div className={styles.ligneEntete}>
-              <span className={styles.colonne}>Name</span>
-              <span className={styles.colonne}>Category</span>
-              <span className={styles.colonne}>Social</span>
-              <span className={styles.colonneAction} />
-            </div>
+        {chargementEchoue ? (
+          <TableCard>
+            <EmptyState icon={<CircleAlert size={24} />} title="Couldn't load artists. Reload the page." />
+          </TableCard>
+        ) : (
+          <TableCard>
+            <ArtistTableHeaderRow />
             {artistes.length === 0 ? (
-              <EmptyState icon={<MapPin size={24} />} title="No artists yet" />
+              <EmptyState icon={<Mic size={24} />} title="No artists yet" />
             ) : (
-              artistes.map((artiste) => {
-                const selectionne = artiste.id === artisteOuvert?.id;
-
-                return (
-                  <div className={`${styles.ligne} ${selectionne ? styles.selectionnee : ""}`} key={artiste.id}>
-                    <button
-                      aria-pressed={selectionne}
-                      className={styles.ouvrir}
-                      onClick={() => {
-                        ouvrir({ etat: "fiche", id: artiste.id });
+              artistes.map((artiste) => (
+                <ArtistRow
+                  category={artiste.categorie}
+                  deleteAction={
+                    <DeleteButton
+                      disabled={enCours}
+                      onDelete={() => {
+                        void supprimer(artiste.id);
                       }}
-                      type="button"
-                    >
-                      <span className={`${styles.colonne} ${styles.nom}`}>{artiste.nom}</span>
-                      <span className={styles.colonne}>{artiste.categorie}</span>
-                      <span className={`${styles.colonne} ${styles.secondaire}`}>
-                        {artiste.reseau_social ?? "—"}
-                      </span>
-                    </button>
-                    <span className={styles.colonneAction}>
-                      <DeleteButton
-                        disabled={enCours}
-                        onDelete={() => {
-                          void supprimer(artiste.id);
-                        }}
-                      />
-                    </span>
-                  </div>
-                );
-              })
+                      size="sm"
+                    />
+                  }
+                  id={artiste.id}
+                  key={artiste.id}
+                  name={artiste.nom}
+                  onSelect={(id) => {
+                    ouvrir({ etat: "fiche", id });
+                  }}
+                  selected={artiste.id === artisteOuvert?.id}
+                  social={artiste.reseau_social ?? "—"}
+                />
+              ))
             )}
-          </div>
+          </TableCard>
         )}
       </AdminListPage>
     </AdminShell>

@@ -7,7 +7,7 @@ import { Field } from "./field";
 import { SegmentedControl, type SegmentedOption } from "./segmented-control";
 import styles from "./validity-field.module.css";
 
-const MODES: readonly SegmentedOption<ModeValidite>[] = [
+const MODES: readonly [SegmentedOption<ModeValidite>, SegmentedOption<ModeValidite>] = [
   { value: "date", label: "Until a date" },
   { value: "jours", label: "Days after purchase" },
 ];
@@ -32,7 +32,7 @@ export type ValidityFieldProps = {
   numberOfDaysError: string | null;
 };
 
-/* Figma `ValidityField` (234:470) : « Validity », deux modes, chacun avec son champ. Un raccourci
+/* Figma `ValidityField` (335:727) : « Validity », deux modes, chacun avec son champ. Un raccourci
    remplit le nombre, qui reste modifiable (CAT-4). */
 export const ValidityField: FC<ValidityFieldProps> = ({
   mode,
@@ -45,7 +45,7 @@ export const ValidityField: FC<ValidityFieldProps> = ({
   numberOfDaysError,
 }) => {
   return (
-    <div className={styles.champ}>
+    <div className={styles.validityField}>
       <span className={styles.label}>Validity</span>
       <SegmentedControl label="Validity" onChange={onModeChange} options={MODES} value={mode} />
       {mode === "date" ? (
@@ -69,15 +69,15 @@ export const ValidityField: FC<ValidityFieldProps> = ({
             onChange={onNumberOfDaysChange}
             value={numberOfDays}
           />
-          <div className={styles.raccourcis}>
+          <div className={styles.shortcuts}>
             {RACCOURCIS.map((raccourci) => (
               <Chip
-                isSelected={numberOfDays.trim() === String(raccourci.jours)}
                 key={raccourci.jours}
                 label={raccourci.label}
                 onClick={() => {
                   onNumberOfDaysChange(String(raccourci.jours));
                 }}
+                selected={numberOfDays.trim() === String(raccourci.jours)}
               />
             ))}
           </div>

@@ -1,7 +1,8 @@
 "use client";
 
 import type { FC } from "react";
-import { ChevronDown, CircleAlert } from "lucide-react";
+import { Calendar, ChevronDown, Image as ImageIcon } from "lucide-react";
+import { FieldError } from "./field-error";
 import styles from "./field.module.css";
 
 type FieldCommun = {
@@ -18,16 +19,13 @@ type FieldEditable = FieldCommun & {
 };
 
 type FieldSaisie = FieldEditable & {
-  /* « password » n'est pas dans le Figma des formulaires partenaire : il sert à l'écran de
-     connexion, qui n'est pas maquetté (voir app/login). Même champ, même style, type masqué.
-     « date » : « Date » d'un événement et « Valid until » d'un pass (237:273, 234:470). Le Figma
-     dessine un champ texte « 5 Dec 2026 » ; le sélecteur natif du navigateur garde le clavier et
-     une valeur `AAAA-MM-JJ` sans analyse de texte, son affichage suit la langue du navigateur.
-     FIGMA-MANQUANT: aucun calendrier déroulant n'est maquetté. */
+  /* « date » (333:642) : le Figma dessine « 31 Dec 2026 » et une icône de calendrier. Décision
+     de Richard : le sélecteur natif du navigateur reste, habillé au thème ; il garde le clavier
+     et une valeur `AAAA-MM-JJ` sans analyse de texte, son affichage suit la langue du navigateur. */
   kind: "text" | "password" | "multiline" | "date";
   /* Indication au gestionnaire de mots de passe du navigateur. Absent : comportement par défaut. */
   autoComplete?: string;
-  /* Exemple grisé d'un champ vide (« Field · Phone · empty », 267:334). Absent : champ vide. */
+  /* Exemple grisé d'un champ vide (isEmpty=true, 284:506). Absent : champ vide. */
   placeholder?: string;
 };
 
@@ -38,14 +36,14 @@ export type FieldOption = {
 
 type FieldSelect = FieldEditable & {
   kind: "select";
-  /* state=placeholder du Figma (160:1613) : le texte grisé tant que `value` est vide. */
+  /* isEmpty=true (284:561) : le texte grisé tant que `value` est vide. */
   placeholder: string;
   options: readonly FieldOption[];
 };
 
 type FieldPhoto = FieldCommun & {
   kind: "photo";
-  texte: string;
+  placeholder: string;
 };
 
 export type FieldProps = FieldSaisie | FieldSelect | FieldPhoto;
@@ -63,7 +61,7 @@ export const Field: FC<FieldProps> = (props) => {
         <span className={styles.label}>{label}</span>
         {isOptional && <span className={styles.facultatif}>Optional</span>}
       </label>
-      {(props.kind === "text" || props.kind === "password" || props.kind === "date") && (
+      {(props.kind === "text" || props.kind === "password") && (
         <input
           aria-invalid={props.erreur !== null}
           autoComplete={props.autoComplete}
@@ -78,6 +76,7 @@ export const Field: FC<FieldProps> = (props) => {
           value={props.value}
         />
       )}
+      {props.kind === "date" && <SaisieDeDate {...props} />}
       {props.kind === "multiline" && (
         <textarea
           aria-invalid={props.erreur !== null}
@@ -87,24 +86,45 @@ export const Field: FC<FieldProps> = (props) => {
           onChange={(evenement) => {
             props.onChange(evenement.target.value);
           }}
+          placeholder={props.placeholder}
           value={props.value}
         />
       )}
       {props.kind === "select" && <ListeDeroulante {...props} />}
       {props.kind === "photo" && (
-        /* L'envoi de fichier n'est pas fait : il demande un bucket Supabase Storage, donc une
-           migration, et `supabase/` est hors de cette tâche. La zone du Figma est rendue telle
-           quelle, inerte. `lieu_photo` reste nul, ce que PART-10 autorise. Voir « Attend Ghya ». */
+        /* L'envoi de fichier n'est pas fait ici : la zone du Figma est rendue telle quelle,
+           inerte. Aucun écran ne s'en sert aujourd'hui. */
         <div aria-disabled="true" className={styles.photo}>
-          {props.texte}
+          <ImageIcon aria-hidden="true" size={20} />
+          {props.placeholder}
         </div>
       )}
-      {props.kind !== "photo" && props.erreur !== null && (
-        <p className={styles.erreur}>
-          <CircleAlert aria-hidden="true" size={16} />
-          {props.erreur}
-        </p>
-      )}
+      {props.kind !== "photo" && props.erreur !== null && <FieldError message={props.erreur} />}
+    </div>
+  );
+};
+
+/* kind=date (333:642) : le champ natif, et l'icône de calendrier du Figma posée à droite. Le
+   bouton natif du sélecteur, rendu invisible, recouvre l'icône : c'est lui qui reçoit le clic.
+   Là où le navigateur n'a pas ce bouton (Firefox), il garde sa propre icône et celle-ci est
+   cachée (voir la feuille de style). */
+const SaisieDeDate: FC<FieldSaisie> = ({ name, value, onChange, erreur }) => {
+  return (
+    <div className={styles.cadre}>
+      <input
+        aria-invalid={erreur !== null}
+        className={`${styles.saisie} ${styles.date} ${erreur !== null ? styles.saisieFautive : ""}`}
+        id={name}
+        name={name}
+        onChange={(evenement) => {
+          onChange(evenement.target.value);
+        }}
+        type="date"
+        value={value}
+      />
+      <span aria-hidden="true" className={`${styles.icone} ${styles.iconeDate}`}>
+        <Calendar size={20} />
+      </span>
     </div>
   );
 };
@@ -120,7 +140,7 @@ const ListeDeroulante: FC<FieldSelect> = ({ name, value, onChange, erreur, place
   ].join(" ");
 
   return (
-    <div className={styles.cadreListe}>
+    <div className={styles.cadre}>
       <select
         aria-invalid={erreur !== null}
         className={classes}
@@ -140,7 +160,7 @@ const ListeDeroulante: FC<FieldSelect> = ({ name, value, onChange, erreur, place
           </option>
         ))}
       </select>
-      <span className={styles.chevron}>
+      <span aria-hidden="true" className={styles.icone}>
         <ChevronDown size={20} />
       </span>
     </div>

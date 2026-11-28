@@ -18,7 +18,7 @@
 }
 
 .echec svg {
-  color: var(--color-status-danger-fg);
+  color: var(--status-danger-text);
 }
 
 .reessayer {

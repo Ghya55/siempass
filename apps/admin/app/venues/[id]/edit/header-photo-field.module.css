@@ -1,29 +1,39 @@
-/* Figma `HeaderPhotoField` (300:642). Le cadre vide (state=empty, 125:36) n'est pas redessiné en
-   v3 : ancien style. */
-.field {
+/* Figma `HeaderPhotoField` (336:1161) : le cadre et le crayon ; la ligne d'échec dessous, à 8 px
+   (336:1142). */
+.headerPhotoField {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-xs);
 }
 
+/* `row` (336:1146) : 12 px entre le cadre et le crayon. */
 .row {
   display: flex;
   align-items: flex-start;
   gap: var(--space-sm);
 }
 
-/* Cadre 288 × 192 : ratio 3:2 de l'en-tête public (VEN-14). */
-.empty,
-.photo {
-  display: block;
+/* `photoWrap` (336:1139) : cadre 288 × 192, ratio 3:2 de l'en-tête public (VEN-14) ; l'indicateur
+   d'envoi est centré par-dessus. */
+.photoWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 288px;
   aspect-ratio: 3 / 2;
-  border-radius: var(--radius-card);
-  transition: opacity 150ms ease-out;
 }
 
-/* state=empty (125:36) : pointillés, fond atténué, icône et « Add photo » à l'accent. */
+.empty,
+.photo {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-card);
+  transition: opacity 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* state=empty (336:1127) : pointillés, surface creusée, icône en `text/muted`, « Add photo ». */
 .empty {
   display: flex;
   flex-direction: column;
@@ -31,38 +41,66 @@
   justify-content: center;
   gap: var(--space-xs);
   padding: 0;
-  border: 1px dashed var(--color-border-strong);
-  background: var(--color-surface-muted);
-  color: var(--color-text-accent);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-sunken);
+  color: var(--text-primary);
+  font-family: var(--font-family-text);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  line-height: normal;
   cursor: pointer;
   outline: none;
 }
 
-.empty:hover {
-  border-color: var(--color-accent-default);
+.emptyIcon {
+  color: var(--text-muted);
 }
 
+/* FIGMA-MANQUANT: ni le survol ni le focus du cadre vide ne sont dessinés. Focus : l'anneau et le
+   halo d'un champ (284:493). */
 .empty:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-accent-default);
+  border-style: solid;
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px var(--focus-halo);
 }
 
-/* Style `ui/label`. */
-.emptyLabel {
-  font-family: var(--font-family-text);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-/* État rempli (300:642) : la photo remplit le cadre. */
+/* state=filled (300:642) : la photo remplit le cadre. */
 .photo {
+  display: block;
   object-fit: cover;
   background: var(--surface-sunken);
 }
 
-/* FIGMA-MANQUANT: état d'envoi en cours non dessiné (placeholder). */
+/* state=uploading (336:1132) : la photo à 45 %. */
 .empty[data-uploading="true"],
 .photo[data-uploading="true"] {
-  opacity: 0.6;
+  opacity: 0.45;
+}
+
+.empty[data-uploading="true"] {
   cursor: progress;
+}
+
+/* `icon/loader-circle` (336:1140) : arc de 24 px en `accent/text` ; la rotation est du code. */
+.loader {
+  position: absolute;
+  color: var(--accent-text);
+  animation: rotation 900ms linear infinite;
+}
+
+@keyframes rotation {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .empty,
+  .photo {
+    transition: none;
+  }
+
+  .loader {
+    animation: none;
+  }
 }

@@ -2,7 +2,8 @@
 @import "@siempass/tokens/back-office.css";
 
 /* Le back-office suit les fondations Figma (fond, texte, police), pas les neutres du socle.
-   /login et /p/… , hors coque, restent sur ces valeurs. */
+   /p/… (la page du partenaire et le scanner), hors de la portée du thème, reste sur ces valeurs,
+   à la marque du site. */
 body {
   /* Inter, auto-hébergée par `next/font` (app/layout.tsx) : `--font-inter` est posée sur <html>.
      Redéfinie ici, sur <body>, elle vaut pour tout le back-office sans toucher à tokens.css. */
@@ -15,93 +16,27 @@ body {
   line-height: 1.45;
 }
 
-/* ── Pont provisoire : anciens tokens -> thème du back-office ─────────────────────────────────
-   Les écrans pas encore revus (Artists, les panneaux Partners, Venues et Passes, les états
-   secondaires de l'éditeur d'un lieu) lisent encore `--color-*`. Dans la coque, ces noms prennent la valeur de la variable
-   « Thème · Back-office » du même rôle : ils suivent le clair et le sombre sans qu'on touche aux écrans.
-   Rien n'est renommé ni supprimé ; une ligne s'efface quand plus aucun écran de la coque ne lit
-   le nom. Le site, /login et /p/… ne voient pas ce bloc. */
+/* Dans la portée du thème (la coque, et /login hors coque), le texte prend la couleur du thème.
+   Aucun écran de la portée ne lit plus les `--color-*` de tokens.css : seuls les îlots « site »
+   ci-dessous le font, à leurs valeurs du site. */
 [data-theme-scope="back-office"] {
-  --color-bg-app: var(--surface-page);
-  --color-surface-default: var(--surface-raised);
-  --color-surface-muted: var(--surface-sunken);
-  --color-text-default: var(--text-primary);
-  --color-text-muted: var(--text-muted);
-  --color-text-accent: var(--accent-text);
-  /* Sert de trait (contour de focus, bordure de sélection) dans les écrans pas encore revus. */
-  --color-accent-default: var(--accent-text);
-  --color-accent-subtle: var(--accent-subtle);
-  --color-border-default: var(--border-subtle);
-  --color-border-strong: var(--border-strong);
-  --color-status-neutral-bg: var(--status-neutral-bg);
-  --color-status-neutral-fg: var(--status-neutral-text);
-  --color-status-success-bg: var(--status-success-bg);
-  --color-status-success-fg: var(--status-success-text);
-  --color-status-danger-bg: var(--status-danger-bg);
-  --color-status-danger-fg: var(--status-danger-text);
-  --color-status-warning-bg: var(--status-warning-bg);
-  --color-status-warning-fg: var(--status-warning-text);
-  /* FIGMA-MANQUANT: la collection n'a pas de surface « marque » ; l'accent atténué en tient lieu. */
-  --color-surface-brand: var(--accent-subtle);
-  --color-surface-brand-strong: var(--status-neutral-bg);
-
   color: var(--text-primary);
 }
 
-/* ── Valeurs du site, gardées sous un autre nom ───────────────────────────────────────────────
-   La preview de l'éditeur d'un lieu rend la page du site DANS la coque : elle doit garder les
-   couleurs du site, quel que soit le thème. Une propriété personnalisée s'hérite résolue : lues
-   ici, sur <html>, ces copies valent pour toujours la valeur de tokens.css. */
+/* ── Îlots « site » dans la coque ─────────────────────────────────────────────────────────────
+   La preview de l'éditeur d'un lieu et le billet d'un pass montrent le site DANS la coque : ils
+   gardent les couleurs du site, quel que soit le thème. Les `--color-*` de tokens.css n'étant
+   plus redéfinis dans la portée du thème, ils y arrivent tels quels. Reste `radius/control`, qui
+   vaut 999 px dans la portée du thème et 8 px sur le site : sa valeur du site est gardée sous un
+   autre nom (une propriété personnalisée s'hérite résolue : lue ici, sur <html>, la copie vaut
+   pour toujours la valeur de tokens.css), puis rendue à l'îlot. */
 :root {
-  --site-color-bg-app: var(--color-bg-app);
-  --site-color-bg-brand: var(--color-bg-brand);
-  --site-color-surface-default: var(--color-surface-default);
-  --site-color-surface-muted: var(--color-surface-muted);
-  --site-color-surface-brand: var(--color-surface-brand);
-  --site-color-surface-brand-strong: var(--color-surface-brand-strong);
-  --site-color-text-default: var(--color-text-default);
-  --site-color-text-muted: var(--color-text-muted);
-  --site-color-text-accent: var(--color-text-accent);
-  --site-color-accent-default: var(--color-accent-default);
-  --site-color-accent-subtle: var(--color-accent-subtle);
-  --site-color-border-default: var(--color-border-default);
-  --site-color-border-strong: var(--color-border-strong);
-  --site-color-status-neutral-bg: var(--color-status-neutral-bg);
-  --site-color-status-neutral-fg: var(--color-status-neutral-fg);
-  --site-color-status-success-bg: var(--color-status-success-bg);
-  --site-color-status-success-fg: var(--color-status-success-fg);
-  --site-color-status-danger-bg: var(--color-status-danger-bg);
-  --site-color-status-danger-fg: var(--color-status-danger-fg);
-  --site-color-status-warning-bg: var(--color-status-warning-bg);
-  --site-color-status-warning-fg: var(--color-status-warning-fg);
   --site-radius-control: var(--radius-control);
 }
 
-/* Un îlot « site » dans la coque : tout y reprend la valeur de tokens.css. */
 [data-theme-scope="site"] {
   color-scheme: light;
 
-  --color-bg-app: var(--site-color-bg-app);
-  --color-bg-brand: var(--site-color-bg-brand);
-  --color-surface-default: var(--site-color-surface-default);
-  --color-surface-muted: var(--site-color-surface-muted);
-  --color-surface-brand: var(--site-color-surface-brand);
-  --color-surface-brand-strong: var(--site-color-surface-brand-strong);
-  --color-text-default: var(--site-color-text-default);
-  --color-text-muted: var(--site-color-text-muted);
-  --color-text-accent: var(--site-color-text-accent);
-  --color-accent-default: var(--site-color-accent-default);
-  --color-accent-subtle: var(--site-color-accent-subtle);
-  --color-border-default: var(--site-color-border-default);
-  --color-border-strong: var(--site-color-border-strong);
-  --color-status-neutral-bg: var(--site-color-status-neutral-bg);
-  --color-status-neutral-fg: var(--site-color-status-neutral-fg);
-  --color-status-success-bg: var(--site-color-status-success-bg);
-  --color-status-success-fg: var(--site-color-status-success-fg);
-  --color-status-danger-bg: var(--site-color-status-danger-bg);
-  --color-status-danger-fg: var(--site-color-status-danger-fg);
-  --color-status-warning-bg: var(--site-color-status-warning-bg);
-  --color-status-warning-fg: var(--site-color-status-warning-fg);
   --radius-control: var(--site-radius-control);
 
   color: var(--color-text-default);

@@ -1,5 +1,5 @@
 import type { ModeSelection, ModeValidite, Tables } from "@siempass/db";
-import type { EtatBadge } from "../components/badge";
+import type { EtatAffiche } from "../lib/etat";
 import { formatJour } from "../lib/dates";
 
 /** Un pass du catalogue (`pass_offers`), avec les identifiants de ses deux listes. */
@@ -88,7 +88,7 @@ function compterCouverts(mode: ModeSelection, tailleDeLaListe: number, total: nu
 }
 
 /* CAT-20 : « Ended » se déduit de la date ; en base, le pass reste en ligne. */
-export function etatAffiche(offre: Offre, aujourdhui: string): EtatBadge {
+export function etatAffiche(offre: Offre, aujourdhui: string): EtatAffiche {
   if (offre.etat === "brouillon") {
     return "brouillon";
   }

@@ -28,7 +28,7 @@ export function nomDuPartenaire(partenaire: PartenaireDuLieu): string {
   return `${partenaire.contact_prenom} ${partenaire.contact_nom}`;
 }
 
-/* Les champs de la fiche, dans l'ordre du panneau (157:1571). */
+/* Les champs de la fiche, dans l'ordre du panneau (340:5440). */
 export const CHAMPS_DU_LIEU = [
   "nom",
   "tagline",

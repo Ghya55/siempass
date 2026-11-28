@@ -1,0 +1,29 @@
+/* Figma `DialogOverlay` (335:765) : tout l'écran, la boîte au centre. L'élément lui-même est
+   transparent ; le voile est son `::backdrop`. */
+.dialogOverlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-lg);
+  overflow-y: auto;
+  border: none;
+  background: none;
+  color: var(--text-primary);
+}
+
+/* Seulement ouvert : fermé, le navigateur le cache (`display: none`). `safe` : une boîte plus
+   haute que la fenêtre part du haut et défile, au lieu d'être coupée des deux côtés. */
+.dialogOverlay[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+}
+
+.dialogOverlay::backdrop {
+  background: var(--overlay-scrim);
+}

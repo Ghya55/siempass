@@ -1,8 +1,14 @@
 "use client";
 
-import { useEffect, useRef, type FC, type SyntheticEvent } from "react";
+import type { FC } from "react";
 import { Button } from "../../../components/button";
-import styles from "./leave-dialog.module.css";
+import { Dialog } from "../../../components/dialog";
+import { DialogOverlay } from "../../../components/dialog-overlay";
+
+const TITLE_ID = "leave-title" as const;
+
+/** Largeur de la boîte, relevée sur 348:4962. */
+const WIDTH = 400 as const;
 
 export type LeaveDialogProps = {
   readonly isOpen: boolean;
@@ -12,41 +18,20 @@ export type LeaveDialogProps = {
 
 /**
  * VEN-26 : « Back to venues » avec des modifications non enregistrées demande « Leave without
- * saving? », « Leave » / « Stay ».
- *
- * FIGMA-MANQUANT: la boîte de confirmation n'est pas dessinée. Rendu volontairement sommaire :
- * `<dialog>` natif, la question, « Stay » en secondaire et « Leave » en primaire (choix du
- * placeholder, à trancher par Alex). Échap vaut « Stay ».
+ * saving? », « Leave » / « Stay » — Figma 348:4962 : un `Dialog` sans description, sans croix et
+ * sans corps. Échap vaut « Stay ».
  */
 export const LeaveDialog: FC<LeaveDialogProps> = ({ isOpen, onLeave, onStay }) => {
-  const dialogRef = useRef<HTMLDialogElement | null>(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (dialog === null) {
-      return;
-    }
-    if (isOpen && !dialog.open) {
-      dialog.showModal();
-    } else if (!isOpen && dialog.open) {
-      dialog.close();
-    }
-  }, [isOpen]);
-
-  const cancel = (event: SyntheticEvent<HTMLDialogElement>) => {
-    event.preventDefault();
-    onStay();
-  };
-
   return (
-    <dialog ref={dialogRef} className={styles.dialog} onCancel={cancel} aria-labelledby="leave-title">
-      <p id="leave-title" className={styles.question}>
-        Leave without saving?
-      </p>
-      <div className={styles.actions}>
-        <Button label="Stay" tone="secondary" onClick={onStay} />
-        <Button label="Leave" tone="primary" onClick={onLeave} />
-      </div>
-    </dialog>
+    <DialogOverlay isOpen={isOpen} labelledBy={TITLE_ID} onDismiss={onStay}>
+      <Dialog
+        onSubmit={onLeave}
+        primaryAction={<Button label="Leave" tone="primary" type="submit" />}
+        secondaryAction={<Button label="Stay" tone="secondary" onClick={onStay} />}
+        title="Leave without saving?"
+        titleId={TITLE_ID}
+        width={WIDTH}
+      />
+    </DialogOverlay>
   );
 };

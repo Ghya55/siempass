@@ -39,7 +39,7 @@ export const VenueRow: FC<VenueRowProps> = ({
       selected={selected}
     >
       <TableCell tone="strong">{venueName}</TableCell>
-      <TableCell width={LARGEUR_COLONNE_VENUES.partner}>{partnerName}</TableCell>
+      <TableCell maxWidth={LARGEUR_COLONNE_VENUES.partnerMax}>{partnerName}</TableCell>
       <TableCell tone="muted" width={LARGEUR_COLONNE_VENUES.category}>
         {category}
       </TableCell>

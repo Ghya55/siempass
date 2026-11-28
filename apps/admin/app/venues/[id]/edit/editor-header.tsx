@@ -58,8 +58,9 @@ export const EditorHeader: FC<EditorHeaderProps> = memo(function EditorHeader({
           Unsaved changes
         </p>
       ) : null}
-      {/* FIGMA-MANQUANT: aucun état « enregistrement en cours » ni « enregistré » n'est dessiné.
-          Placeholder : « Save » est désactivé pendant l'enregistrement et pendant un envoi de photo. */}
+      {/* « Save » est désactivé pendant un envoi de photo (348:4726).
+          FIGMA-MANQUANT: aucun état « enregistrement en cours » ni « enregistré » n'est dessiné :
+          « Save » est désactivé de la même façon pendant l'enregistrement. */}
       <Button label="Save" tone="primary" onClick={onSave} disabled={isSaveDisabled} />
     </header>
   );

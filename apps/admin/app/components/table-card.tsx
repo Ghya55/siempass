@@ -53,6 +53,9 @@ export type TableCellProps = {
   /* Largeur de la colonne en px, relevée sur le Figma de l'écran. Absente : la colonne partage
      la place restante avec les autres colonnes sans largeur. */
   width?: number;
+  /* Largeur maximale, en px, d'une colonne sans largeur : elle partage la place restante sans
+     dépasser sa largeur du Figma (« Partner » du tableau Venues, 280 px). */
+  maxWidth?: number;
   tone?: TonCellule;
   /* Seconde ligne atténuée, sous la valeur (le lieu d'une validation, 289:1043). */
   secondLine?: string;
@@ -70,11 +73,24 @@ const CLASSE_TON: Record<TonCellule, string | undefined> = {
 /* Une colonne d'une ligne ou d'un en-tête de tableau (cadres `th · …` et cellules des lignes du
    Figma) : mise en page seulement. Dans un `TableCardHeader`, le texte prend le style de
    l'en-tête, quel que soit `tone`. */
-export const TableCell: FC<TableCellProps> = ({ width, tone = "default", secondLine, title, children }) => {
-  /* La largeur est une donnée de l'écran, pas un token : elle passe par une propriété
+export const TableCell: FC<TableCellProps> = ({
+  width,
+  maxWidth,
+  tone = "default",
+  secondLine,
+  title,
+  children,
+}) => {
+  /* Une largeur est une donnée de l'écran, pas un token : elle passe par une propriété
      personnalisée, que la feuille de style lit. */
-  const largeur: CSSProperties | undefined =
-    width === undefined ? undefined : { ["--largeur-colonne" as string]: `${width}px` };
+  const largeurs: Record<string, string> = {};
+  if (width !== undefined) {
+    largeurs["--largeur-colonne"] = `${width}px`;
+  }
+  if (maxWidth !== undefined) {
+    largeurs["--largeur-max-colonne"] = `${maxWidth}px`;
+  }
+  const largeur: CSSProperties = largeurs;
 
   return (
     <span className={width === undefined ? styles.cellFluid : styles.cellFixed} style={largeur} title={title}>

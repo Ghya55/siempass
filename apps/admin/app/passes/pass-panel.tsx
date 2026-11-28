@@ -2,14 +2,14 @@
 
 import { useState, type FC } from "react";
 import type { ModeSelection } from "@siempass/db";
-import { Badge, type EtatBadge } from "../components/badge";
 import { Button } from "../components/button";
 import { Field } from "../components/field";
 import { FormAlert } from "../components/form-alert";
-import { PanelHeader } from "../components/panel-header";
 import { PickList, type PickItem } from "../components/pick-list";
+import { SidePanel } from "../components/side-panel";
 import { ValidityField } from "../components/validity-field";
 import { formatJourCourt } from "../lib/dates";
+import { PASTILLE_DE_L_ETAT_AFFICHE, type EtatAffiche } from "../lib/etat";
 import type { Choix, Offre } from "./offre";
 import {
   SAISIE_VIDE,
@@ -19,16 +19,16 @@ import {
   type OffreEnvoyee,
   type SaisieOffre,
 } from "./saisie-offre";
-import styles from "./pass-panel.module.css";
 
 /* La fiche s'ouvre sur un pass existant, ou en création (bloc 3) : même formulaire. En création,
-   aucune action en haut ; une fois créé, « Publish » (brouillon) ou « Back to draft » (en ligne). */
+   aucune action sous l'en-tête ; une fois créé, « Publish » (brouillon) ou « Back to draft » (en
+   ligne), en bouton secondaire. « Save » est la seule action principale, en pied. */
 export type PassPanelMode =
   | { readonly kind: "creation" }
   | {
       readonly kind: "fiche";
       readonly offre: Offre;
-      readonly etat: EtatBadge;
+      readonly etat: EtatAffiche;
       readonly onPublish: (offre: OffreEnvoyee) => void;
       readonly onBackToDraft: () => void;
     };
@@ -39,7 +39,7 @@ export type PassPanelProps = {
   /* Le jour courant au Cambodge, `AAAA-MM-JJ`, lu sur le serveur (CAT-21). */
   aujourdhui: string;
   enCours: boolean;
-  /* CAT-25 : échec de l'enregistrement, en haut du formulaire (240:2891). */
+  /* CAT-25 : échec de l'enregistrement, en haut du formulaire (349:12110). */
   erreur: string | null;
   onSave: (offre: OffreEnvoyee) => void;
   onClose: () => void;
@@ -49,8 +49,8 @@ type Refus = { readonly erreurs: ErreursOffre; readonly alerte: string | null };
 
 const SANS_REFUS: Refus = { erreurs: {}, alerte: null };
 
-/* Fiche du pass, en panneau de droite (239:325 création, 239:876 brouillon, 239:1334 recherche,
-   239:1792 en ligne, 240:1839 erreurs de publication, 240:2397 date passée, 240:2891 échec). */
+/* Fiche du pass, en panneau de droite (349:8192 création, 349:8887 brouillon, 349:9578 recherche,
+   349:10160 en ligne, 349:10784 erreurs de publication, 349:11477 date passée, 349:12110 échec). */
 export const PassPanel: FC<PassPanelProps> = ({ mode, choix, aujourdhui, enCours, erreur, onSave, onClose }) => {
   const [saisie, setSaisie] = useState<SaisieOffre>(() =>
     mode.kind === "creation" ? SAISIE_VIDE : saisieDeLOffre(mode.offre),
@@ -89,131 +89,119 @@ export const PassPanel: FC<PassPanelProps> = ({ mode, choix, aujourdhui, enCours
   const contenuManquant = erreurs.contenu !== undefined;
 
   return (
-    <aside className={styles.panneau}>
-      <PanelHeader
-        closeLabel="Close"
-        onClose={onClose}
-        /* FIGMA-MANQUANT: l'en-tête d'un pass terminé n'est pas maquetté ; il porte le badge de sa
-           carte (« Ended », CAT-20) plutôt que « Live ». */
-        state={mode.kind === "creation" ? null : mode.etat}
-        subtitle={null}
-        title={mode.kind === "creation" ? "New pass" : mode.offre.nom}
-      />
-      {mode.kind === "fiche" && (
-        <div className={styles.actionsHaut}>
-          {mode.offre.etat === "en ligne" ? (
-            /* CAT-10 : retire le pass du site sans enregistrer la saisie en cours. */
-            <Button disabled={enCours} label="Back to draft" onClick={mode.onBackToDraft} tone="secondary" />
-          ) : (
-            <Button
-              disabled={enCours}
-              label="Publish"
-              onClick={() => {
-                envoyer(true, mode.onPublish);
-              }}
-              tone="primary"
-            />
-          )}
-        </div>
-      )}
-      <form
-        className={styles.formulaire}
-        noValidate
-        onSubmit={(evenement) => {
-          evenement.preventDefault();
-          envoyer(false, onSave);
+    <SidePanel
+      actions={
+        mode.kind === "creation" ? undefined : mode.offre.etat === "en ligne" ? (
+          /* CAT-10 : retire le pass du site sans enregistrer la saisie en cours. */
+          <Button disabled={enCours} label="Back to draft" onClick={mode.onBackToDraft} tone="secondary" />
+        ) : (
+          <Button
+            disabled={enCours}
+            label="Publish"
+            onClick={() => {
+              envoyer(true, mode.onPublish);
+            }}
+            tone="secondary"
+          />
+        )
+      }
+      closeLabel="Close"
+      onClose={onClose}
+      onSubmit={() => {
+        envoyer(false, onSave);
+      }}
+      primaryAction={<Button disabled={enCours} label="Save" tone="primary" type="submit" />}
+      /* FIGMA-MANQUANT: l'en-tête d'un pass terminé n'est pas maquetté ; il porte la pastille de sa
+         carte (« Ended », CAT-20) plutôt que « Live ». */
+      status={mode.kind === "creation" ? undefined : PASTILLE_DE_L_ETAT_AFFICHE[mode.etat]}
+      title={mode.kind === "creation" ? "New pass" : mode.offre.nom}
+    >
+      {erreur !== null && <FormAlert message={erreur} />}
+      {refus.alerte !== null && <FormAlert message={refus.alerte} />}
+      <Field
+        erreur={erreurs.nom ?? null}
+        isOptional={false}
+        kind="text"
+        label="Name"
+        name="nom"
+        onChange={(nom) => {
+          modifier({ nom });
         }}
-      >
-        <div className={styles.contenu}>
-          {erreur !== null && <FormAlert message={erreur} />}
-          {refus.alerte !== null && <FormAlert message={refus.alerte} />}
-          <Field
-            erreur={erreurs.nom ?? null}
-            isOptional={false}
-            kind="text"
-            label="Name"
-            name="nom"
-            onChange={(nom) => {
-              modifier({ nom });
-            }}
-            value={saisie.nom}
-          />
-          <Field
-            erreur={erreurs.prix ?? null}
-            isOptional={false}
-            kind="text"
-            label="Price (USD)"
-            name="prix"
-            onChange={(prix) => {
-              modifier({ prix });
-            }}
-            value={saisie.prix}
-          />
-          <ValidityField
-            mode={saisie.validiteMode}
-            numberOfDays={saisie.nombreDeJours}
-            numberOfDaysError={erreurs.nombreDeJours ?? null}
-            onModeChange={(validiteMode) => {
-              modifier({ validiteMode });
-            }}
-            onNumberOfDaysChange={(nombreDeJours) => {
-              modifier({ nombreDeJours });
-            }}
-            onValidUntilChange={(valideJusquAu) => {
-              modifier({ valideJusquAu });
-            }}
-            validUntil={saisie.valideJusquAu}
-            validUntilError={erreurs.valideJusquAu ?? null}
-          />
-          <PickList
-            allLabel="All venues"
-            checkedByMode={saisie.lieux}
-            errorMessage={null}
-            hasError={contenuManquant}
-            items={choix.lieux.map(
-              (lieu): PickItem => ({
-                id: lieu.id,
-                name: lieu.nom,
-                meta: lieu.etat === "brouillon" ? <Badge state="brouillon" /> : null,
-              }),
-            )}
-            label="Venues"
-            mode={saisie.lieuxMode}
-            onModeChange={(lieuxMode) => {
-              modifier({ lieuxMode });
-            }}
-            onToggle={(id) => {
-              basculer("lieux", saisie.lieuxMode, id);
-            }}
-            selectedLabel="Selected venues"
-          />
-          <PickList
-            allLabel="All events"
-            checkedByMode={saisie.evenements}
-            errorMessage={erreurs.contenu ?? null}
-            hasError={contenuManquant}
-            items={choix.evenements.map(
-              (evenement): PickItem => ({
-                id: evenement.id,
-                name: evenement.nom,
-                meta: <span className={styles.date}>{formatJourCourt(evenement.jour)}</span>,
-              }),
-            )}
-            label="Events"
-            mode={saisie.evenementsMode}
-            onModeChange={(evenementsMode) => {
-              modifier({ evenementsMode });
-            }}
-            onToggle={(id) => {
-              basculer("evenements", saisie.evenementsMode, id);
-            }}
-            selectedLabel="Selected events"
-          />
-        </div>
-        <div className={styles.actionsBas}>
-          <Button disabled={enCours} label="Save" tone="secondary" type="submit" />
-        </div>
-      </form>
-    </aside>
+        value={saisie.nom}
+      />
+      <Field
+        erreur={erreurs.prix ?? null}
+        isOptional={false}
+        kind="text"
+        label="Price (USD)"
+        name="prix"
+        onChange={(prix) => {
+          modifier({ prix });
+        }}
+        value={saisie.prix}
+      />
+      <ValidityField
+        mode={saisie.validiteMode}
+        numberOfDays={saisie.nombreDeJours}
+        numberOfDaysError={erreurs.nombreDeJours ?? null}
+        onModeChange={(validiteMode) => {
+          modifier({ validiteMode });
+        }}
+        onNumberOfDaysChange={(nombreDeJours) => {
+          modifier({ nombreDeJours });
+        }}
+        onValidUntilChange={(valideJusquAu) => {
+          modifier({ valideJusquAu });
+        }}
+        validUntil={saisie.valideJusquAu}
+        validUntilError={erreurs.valideJusquAu ?? null}
+      />
+      <PickList
+        allLabel="All venues"
+        checkedByMode={saisie.lieux}
+        errorMessage={null}
+        hasError={contenuManquant}
+        items={choix.lieux.map(
+          (lieu): PickItem => ({
+            id: lieu.id,
+            name: lieu.nom,
+            meta: null,
+            isDraft: lieu.etat === "brouillon",
+          }),
+        )}
+        label="Venues"
+        mode={saisie.lieuxMode}
+        onModeChange={(lieuxMode) => {
+          modifier({ lieuxMode });
+        }}
+        onToggle={(id) => {
+          basculer("lieux", saisie.lieuxMode, id);
+        }}
+        selectedLabel="Selected venues"
+      />
+      <PickList
+        allLabel="All events"
+        checkedByMode={saisie.evenements}
+        errorMessage={erreurs.contenu ?? null}
+        hasError={contenuManquant}
+        items={choix.evenements.map(
+          (evenement): PickItem => ({
+            id: evenement.id,
+            name: evenement.nom,
+            meta: formatJourCourt(evenement.jour),
+            isDraft: false,
+          }),
+        )}
+        label="Events"
+        mode={saisie.evenementsMode}
+        onModeChange={(evenementsMode) => {
+          modifier({ evenementsMode });
+        }}
+        onToggle={(id) => {
+          basculer("evenements", saisie.evenementsMode, id);
+        }}
+        selectedLabel="Selected events"
+      />
+    </SidePanel>
   );
 };

@@ -1,16 +1,21 @@
 "use client";
 
-import { useState, type FC, type ReactNode } from "react";
-import { Check, CircleAlert, Search } from "lucide-react";
+import { useState, type FC } from "react";
+import { Search } from "lucide-react";
 import type { ModeSelection } from "@siempass/db";
+import { CountPill } from "./count-pill";
+import { FieldError } from "./field-error";
+import { PickRow } from "./pick-row";
 import { SegmentedControl } from "./segmented-control";
 import styles from "./pick-list.module.css";
 
 export type PickItem = {
   readonly id: string;
   readonly name: string;
-  /* À droite de la ligne : le badge « Draft » d'un lieu, la date d'un événement (234:434). */
-  readonly meta: ReactNode;
+  /* La date d'un événement, à droite de sa ligne ; `null` pour un lieu. */
+  readonly meta: string | null;
+  /* Un lieu en brouillon porte la pastille « Draft » (CAT-7). */
+  readonly isDraft: boolean;
 };
 
 export type PickListProps = {
@@ -27,14 +32,15 @@ export type PickListProps = {
   onToggle: (id: string) => void;
   /* Variant `state=error` du Figma (CAT-21) : bordure danger. */
   hasError: boolean;
-  /* Message sous la liste (« Add at least one venue or event. », 240:1839). */
+  /* `hasErrorMessage` du Figma : le `FieldError` sous la liste (« Add at least one venue or
+     event. »). `null` : pas de message. */
   errorMessage: string | null;
 };
 
 /**
- * Figma `PickList` (234:434) : cocher vite plusieurs éléments parmi quelques dizaines, en retrouver
- * un par son nom, voir combien sont cochés (CAT-7, CAT-8). Choix d'Alex : recherche sans texte
- * indicatif, compte des cochés, lignes cochées en tête.
+ * Figma `PickList` (334:758) : cocher vite plusieurs éléments parmi quelques dizaines, en retrouver
+ * un par son nom, voir combien sont cochés (CAT-7, CAT-8). Recherche sans texte indicatif, compte
+ * des cochés, lignes cochées en tête.
  *
  * Les lignes cochées remontent à l'ouverture et au changement de mode, pas à chaque clic : une
  * ligne qui sauterait sous le pointeur ferait cocher la suivante par erreur.
@@ -66,7 +72,7 @@ export const PickList: FC<PickListProps> = ({
     .sort((a, b) => Number(enTete.has(b.id)) - Number(enTete.has(a.id)));
 
   return (
-    <div className={styles.champ}>
+    <div className={styles.pickList}>
       <span className={styles.label}>{label}</span>
       <SegmentedControl
         label={label}
@@ -78,12 +84,12 @@ export const PickList: FC<PickListProps> = ({
         value={mode}
       />
       {mode === "tous" && <span className={styles.except}>Except</span>}
-      <div className={hasError ? styles.boiteFautive : styles.boite}>
-        <label className={styles.recherche}>
-          <Search aria-hidden="true" className={styles.iconeRecherche} size={16} />
+      <div className={hasError ? styles.boxError : styles.box}>
+        <label className={styles.search}>
+          <Search aria-hidden="true" className={styles.searchIcon} size={16} />
           <input
             aria-label={`Search ${label.toLowerCase()}`}
-            className={styles.saisieRecherche}
+            className={styles.query}
             onChange={(evenement) => {
               setRecherche(evenement.target.value);
             }}
@@ -92,68 +98,22 @@ export const PickList: FC<PickListProps> = ({
           />
           <CountPill count={coches.size} />
         </label>
-        <ul className={styles.lignes}>
+        <ul className={styles.rows}>
           {visibles.map((item) => (
             <PickRow
+              checked={coches.has(item.id)}
               id={item.id}
-              isChecked={coches.has(item.id)}
+              isDraft={item.isDraft}
               key={item.id}
+              label={item.name}
               meta={item.meta}
-              name={item.name}
               onToggle={onToggle}
             />
           ))}
         </ul>
       </div>
-      {errorMessage !== null && (
-        <p className={styles.erreur}>
-          <CircleAlert size={16} />
-          {errorMessage}
-        </p>
-      )}
+      {errorMessage !== null && <FieldError message={errorMessage} />}
     </div>
-  );
-};
-
-type CountPillProps = {
-  count: number;
-};
-
-/* Figma `CountPill` : le nombre de lignes cochées dans le mode courant. */
-const CountPill: FC<CountPillProps> = ({ count }) => {
-  return (
-    <span aria-label={`${count} checked`} className={styles.compte}>
-      <Check aria-hidden="true" size={12} strokeWidth={3} />
-      {count}
-    </span>
-  );
-};
-
-type PickRowProps = {
-  id: string;
-  name: string;
-  meta: ReactNode;
-  isChecked: boolean;
-  onToggle: (id: string) => void;
-};
-
-/* Figma `PickRow` : case, nom, et à droite le badge ou la date. */
-const PickRow: FC<PickRowProps> = ({ id, name, meta, isChecked, onToggle }) => {
-  return (
-    <li>
-      <label className={styles.ligne}>
-        <input
-          checked={isChecked}
-          className={styles.case}
-          onChange={() => {
-            onToggle(id);
-          }}
-          type="checkbox"
-        />
-        <span className={styles.nom}>{name}</span>
-        {meta}
-      </label>
-    </li>
   );
 };
 

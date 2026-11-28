@@ -1,0 +1,18 @@
+/* Figma `CountPill` (332:658). */
+.countPill {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--space-2xs);
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius-full);
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  line-height: normal;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

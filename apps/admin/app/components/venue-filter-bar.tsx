@@ -9,12 +9,13 @@ export type VenueFilterBarProps = {
   showAllHref: string;
 };
 
-/* Filtre de la page Venues sur un partenaire (Figma « VenueFilterBar », 124:285). */
+/* Figma `VenueFilterBar` (332:670) : filtre de la page Venues sur un partenaire (VEN-15). Se
+   place sous `PageHeader`. */
 export const VenueFilterBar: FC<VenueFilterBarProps> = ({ filterLabel, showAllHref }) => {
   return (
-    <div className={styles.barre}>
-      <span className={styles.filtre}>{filterLabel}</span>
-      <Link className={styles.lien} href={showAllHref}>
+    <div className={styles.venueFilterBar}>
+      <span className={styles.filter}>{filterLabel}</span>
+      <Link className={styles.link} href={showAllHref}>
         Show all venues
       </Link>
     </div>

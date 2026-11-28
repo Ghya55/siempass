@@ -1,0 +1,49 @@
+/* Figma `PickRow` (334:671) : 40 px, case, nom, puis la date ou la pastille. */
+.pickRow {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  height: 40px;
+  padding: 0 var(--space-sm);
+  cursor: pointer;
+}
+
+/* La case native reste dans l'ordre de tabulation et se coche à la barre d'espace ; elle n'est
+   pas visible, `Checkbox` en est le dessin. */
+.native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* FIGMA-MANQUANT: le focus au clavier d'une ligne n'est pas dessiné. Anneau `focus/ring` et halo
+   autour de la case, comme un champ (284:493). */
+.native:focus-visible + span {
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px var(--focus-halo);
+}
+
+.label {
+  flex: 1 0 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* `meta` (334:658). */
+.meta {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  line-height: normal;
+  white-space: nowrap;
+}

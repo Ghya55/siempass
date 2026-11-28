@@ -37,7 +37,7 @@ export type ErreursOffre = {
   readonly valideJusquAu?: string;
   readonly nombreDeJours?: string;
   /* CAT-21 : « Add at least one venue or event. », sous la liste des événements ; les deux listes
-     passent en état d'erreur (240:1839). */
+     passent en état d'erreur (349:10784). */
   readonly contenu?: string;
 };
 

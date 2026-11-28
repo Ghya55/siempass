@@ -40,8 +40,8 @@ export type VenuesScreenProps = {
 
 type Panneau = { readonly etat: "ferme" } | { readonly etat: "creation" } | { readonly etat: "fiche"; readonly id: string };
 
-/* Page « Venues » (305:1630 tableau, 305:2004 vide ; filtrée : 126:195 et 126:272, pas encore
-   redessinées en v3). */
+/* Page « Venues » (305:1630 tableau, 305:2004 vide ; filtrée sur un partenaire : 340:5115, et
+   340:5342 sans lieu). */
 export const VenuesScreen: FC<VenuesScreenProps> = ({
   lieux,
   partenaires,
@@ -162,7 +162,7 @@ export const VenuesScreen: FC<VenuesScreenProps> = ({
         <TableCard>
           <VenueTableHeaderRow />
           {lieux.length === 0 ? (
-            /* VEN-22 : le Figma (126:272) ne met pas « Add a venue » dans l'état vide filtré ;
+            /* VEN-22 : le Figma (340:5342) ne met pas « Add a venue » dans l'état vide filtré ;
                c'est le bouton de l'en-tête qui ouvre la création avec ce partenaire choisi. */
             <EmptyState title={partenaireFiltre === null ? "No venues yet" : "No venues for this partner yet"} />
           ) : (

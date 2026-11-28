@@ -37,9 +37,9 @@
   font-weight: 600;
 }
 
-/* Nom et téléphone sur une ligne, comme dans le Figma. FIGMA-MANQUANT: le tableau rétréci par le
-   panneau ouvert n'est pas dessiné ; faute de place, le téléphone passe sous le nom plutôt que de
-   disparaître. */
+/* Nom et téléphone sur une ligne, comme dans le composant (289:762). Quand le panneau rétrécit le
+   tableau, le téléphone passe sous le nom plutôt que de disparaître. Les cadres 339:1239 et
+   suivants ne montrent pas le téléphone dans la ligne : écart signalé, la donnée reste affichée. */
 .identite {
   display: flex;
   flex: 1 0 0;

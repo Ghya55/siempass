@@ -5,17 +5,17 @@ import styles from "./chip.module.css";
 
 export type ChipProps = {
   label: string;
-  /* Le raccourci qui correspond au nombre saisi (« 30 days » pour 30, 234:470). */
-  isSelected: boolean;
+  /* La valeur du champ correspond au raccourci (« 30 days » pour 30, CAT-4). */
+  selected: boolean;
   onClick: () => void;
 };
 
-/* Figma `Chip` (raccourcis de `ValidityField`, CAT-4). */
-export const Chip: FC<ChipProps> = ({ label, isSelected, onClick }) => {
+/* Figma `Chip` (332:646) : raccourci cliquable en pilule. */
+export const Chip: FC<ChipProps> = ({ label, selected, onClick }) => {
   return (
     <button
-      aria-pressed={isSelected}
-      className={isSelected ? styles.chipChoisi : styles.chip}
+      aria-pressed={selected}
+      className={selected ? styles.chipSelected : styles.chip}
       onClick={onClick}
       type="button"
     >

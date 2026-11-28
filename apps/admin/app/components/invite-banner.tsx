@@ -1,35 +1,38 @@
 "use client";
 
 import { useState, type FC } from "react";
-import { Button } from "./button";
 import { Check } from "lucide-react";
+import { Button } from "./button";
 import styles from "./invite-banner.module.css";
 
 export type InviteBannerProps = {
   link: string;
 };
 
-/* Confirmation d'invitation. Démo : le lien est affiché à l'écran (DEMO-25, description Figma). */
+/* Figma `InviteBanner` (335:750) : confirmation d'invitation dans le panneau d'un partenaire. Le
+   lien d'accès est affiché à l'écran (DEMO-25). `copied` du Figma n'est pas une prop : c'est
+   l'état du bouton après son clic. */
 export const InviteBanner: FC<InviteBannerProps> = ({ link }) => {
-  const [copie, setCopie] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const copier = (): void => {
     void navigator.clipboard.writeText(link).then(() => {
-      setCopie(true);
+      setCopied(true);
     });
   };
 
   return (
-    <section className={styles.banniere}>
-      <p className={styles.titre}>
-        <Check size={18} />
+    <section className={styles.inviteBanner}>
+      <p className={styles.title}>
+        <Check aria-hidden="true" size={18} />
         Invite sent
       </p>
-      <p className={styles.texte}>Access link to their page, no account or password needed:</p>
-      <div className={styles.ligneLien}>
-        <span className={styles.lien}>{link}</span>
-        {/* FIGMA-MANQUANT: le Figma ne montre pas d'état « copié » du bouton Copy. */}
-        <Button label={copie ? "Copied" : "Copy"} onClick={copier} tone="secondary" />
+      <p className={styles.text}>Access link to their page, no account or password needed:</p>
+      <div className={styles.linkRow}>
+        <span className={styles.linkBox} title={link}>
+          {link}
+        </span>
+        <Button label={copied ? "Copied" : "Copy"} onClick={copier} size="sm" tone="secondary" />
       </div>
     </section>
   );

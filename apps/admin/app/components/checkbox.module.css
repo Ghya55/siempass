@@ -1,0 +1,30 @@
+/* Figma `Checkbox` (332:641), checked=false (332:637). */
+.checkbox,
+.checkboxChecked {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-check);
+  background: var(--surface-raised);
+  transition-property: background-color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* checked=true (332:638) : fond `accent/bg`, coche de 14 px en `accent/on`. */
+.checkboxChecked {
+  border-color: var(--accent-bg);
+  background: var(--accent-bg);
+  color: var(--accent-on);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkbox,
+  .checkboxChecked {
+    transition: none;
+  }
+}

@@ -9,7 +9,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * Écran de connexion du back-office (decisions/2026-11-10-authentification.md).
+ * Écran de connexion du back-office (decisions/2026-11-10-authentification.md) — Figma 350:2863
+ * (clair), 350:2900 (sombre).
  *
  * Aucune inscription, aucun lien de récupération : les comptes sont créés par le seed, sur des
  * adresses factices en @siempass.com. Un visiteur qui n'a pas de compte n'a rien à faire ici, et
@@ -17,14 +18,15 @@ export const metadata: Metadata = {
  */
 export default function LoginPage() {
   return (
-    /* Hors coque, mais dans la portée du thème : « Field » et « Button » lisent ses variables.
-       FIGMA-MANQUANT: l'écran de connexion n'est dessiné ni dans « BO v3 » ni ailleurs. */
+    /* Hors coque, mais dans la portée du thème : le fond est celui de la coque (`shell/bg`), la
+       carte et ses composants lisent les variables du thème, en clair comme en sombre. */
     <main className={styles.page} data-theme-scope="back-office">
-      <section className={styles.carte}>
-        <header className={styles.entete}>
-          <span className={styles.marque}>SiemPass</span>
-          <h1 className={styles.titre}>Back-office</h1>
-          <p className={styles.sousTitre}>Sign in to manage partners.</p>
+      <span aria-hidden="true" className={styles.shellGlow} />
+      <section className={styles.card}>
+        <header className={styles.header}>
+          <span className={styles.brand}>SiemPass</span>
+          <h1 className={styles.title}>Back-office</h1>
+          <p className={styles.subtitle}>Sign in to manage partners.</p>
         </header>
         <LoginForm />
       </section>

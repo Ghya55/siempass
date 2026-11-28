@@ -27,9 +27,9 @@ export type VenueEditorScreenProps = {
 };
 
 /**
- * L'éditeur pleine page de l'article d'un lieu (bloc 4 de specs/venues.md) — Figma 305:2126.
- * Les états secondaires (vide 128:244, bloc en déplacement 128:740, échec d'envoi 128:1241) ne
- * sont pas encore redessinés en v3.
+ * L'éditeur pleine page de l'article d'un lieu (bloc 4 de specs/venues.md) — Figma 305:2126 ;
+ * vide 348:4009, bloc en déplacement 348:4228, échec d'envoi 348:4475, envoi en cours 348:4726,
+ * « Leave without saving? » 348:4962.
  * À gauche la photo d'en-tête et l'article, à droite la fiche publique en direct.
  */
 export const VenueEditorScreen: FC<VenueEditorScreenProps> = ({ venue, author, initialArticle, signedInEmail, signedInFirstName }) => {

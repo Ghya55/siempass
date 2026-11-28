@@ -1,0 +1,103 @@
+/* Figma `Dialog` (335:751) : surface relevée, rayon `radius/surface`, ombre à deux couches. */
+.dialog {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  width: var(--largeur-dialog);
+  max-width: 100%;
+  overflow: clip;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-surface);
+  background: var(--surface-raised);
+  box-shadow:
+    0 24px 64px 0 var(--shadow-content),
+    0 4px 12px 0 var(--shadow-content);
+}
+
+/* `header` (335:752). */
+.header {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  width: 100%;
+  padding: var(--space-lg) 20px 0 var(--space-lg);
+}
+
+/* `titleBlock` (335:753) : 6 px au-dessus, pour centrer le titre sur la croix. */
+.titleBlock {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  min-width: 0;
+  padding-top: 6px;
+}
+
+.title {
+  width: 100%;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  line-height: normal;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  width: 100%;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* `close` (335:756) : 36 px, croix de 20 px en `text/muted`.
+   FIGMA-MANQUANT: ni survol ni focus dessinés ; anneau `focus/ring` au clavier. */
+.close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-field);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  outline: none;
+}
+
+.close:focus-visible {
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Slot `body` (335:759). */
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 20px var(--space-lg) var(--space-2xs);
+}
+
+/* `footer` (335:760). */
+.footer {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  padding: 20px var(--space-lg) var(--space-lg);
+}
