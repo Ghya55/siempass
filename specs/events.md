@@ -11,9 +11,9 @@ figma:
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=313-1472  # fiche de l'événement · fiche
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=313-1699  # fiche de l'événement · erreurs (EVT-6)
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=313-1944  # fiche de l'événement · échec d'enregistrement (EVT-14)
-maj: 2026-11-28
+maj: 2026-12-11
 ---
-*Préfixe des identifiants : `EVT-`. Cadrage de Ghya du 28/11 : un événement minimal, sans billetterie, pour être affilié à un pass ([Catalogue des passes](catalogue-passes.md)). C'est la « feature à part » annoncée par [VEN-2](venues.md#ven-2). Objet voisin : [Lieux](venues.md).*
+*Préfixe des identifiants : `EVT-`. Cadrage de Ghya du 28/11 : un événement minimal, sans billetterie, pour être affilié à un pass ([Catalogue des passes](catalogue-passes.md)). C'est la « feature à part » annoncée par [VEN-2](venues.md#ven-2). Objet voisin : [Lieux](venues.md). Complétée le 11/12 par [Collaborateurs](collaborateurs.md) : l'événement gagne un état et un auteur, et un rôle `collaborator` le saisit.*
 
 ## Intention
 L'admin saisit un événement (comedy club, concert, spectacle) en quelques secondes pour pouvoir le mettre dans un pass, avec l'avantage qu'y trouve le porteur.
@@ -38,7 +38,7 @@ L'admin saisit un événement (comedy club, concert, spectacle) en quelques seco
 
 **EVT-3 — Pas de type.** Comedy club, concert, spectacle se disent dans le nom ; pas de catégorie au MVP.
 
-**EVT-4 — Pas d'état, pas de page publique.** Un événement n'est ni brouillon ni en ligne : il n'apparaît sur le site qu'à travers un pass en vente qui le contient, par son nom et sa date, tant qu'il n'est pas passé ([CAT-17](catalogue-passes.md#cat-17)).
+**EVT-4 — ~~Pas d'état,~~ pas de page publique.** ~~Un événement n'est ni brouillon ni en ligne :~~ il n'apparaît sur le site qu'à travers un pass en vente qui le contient, par son nom et sa date, tant qu'il n'est pas passé ([CAT-17](catalogue-passes.md#cat-17)). Barré le 11/12 : un événement est « Draft » ou « Live », et seul un événement en ligne sort ([COL-12](collaborateurs.md#col-12), [COL-14](collaborateurs.md#col-14)). Toujours pas de page publique.
 
 **EVT-5 — Les événements se saisissent ici, et seulement ici.** Le panneau d'un pass choisit parmi les événements existants ([CAT-8](catalogue-passes.md#cat-8)) ; il n'en crée pas. Hypothèse produit de Richard : une page de plus, mais copie de celle des artistes, au lieu d'un formulaire dans un formulaire.
 
@@ -46,7 +46,7 @@ L'admin saisit un événement (comedy club, concert, spectacle) en quelques seco
 
 **EVT-7 — Pas de suppression.** Un événement peut être dans un pass vendu ; comme un pass ([CAT-11](catalogue-passes.md#cat-11)), il ne disparaît pas. Hypothèse produit.
 
-**EVT-8 — Admin seulement.** Page et fiche derrière la connexion du back-office ; un partenaire n'y a pas accès, même pour son lieu.
+**EVT-8 — ~~Admin seulement.~~** Page et fiche derrière la connexion du back-office ; un partenaire n'y a pas accès, même pour son lieu. Barré le 11/12 : un collaborateur y lit tout et crée en brouillon ; seul l'admin publie ([COL-2](collaborateurs.md#col-2), [COL-3](collaborateurs.md#col-3)).
 
 **EVT-9 — Interface en anglais.** Les textes entre « » sont les libellés exacts ([VEN-18](venues.md#ven-18)).
 
@@ -62,7 +62,7 @@ L'admin saisit un événement (comedy club, concert, spectacle) en quelques seco
 **EVT-14 — Échec d'enregistrement.** « Couldn't save. Try again. » dans le panneau, qui reste ouvert avec la saisie, jamais le message de la base.
 
 ## Fini quand
-**EVT-15 — Créer.** « Add an event », les quatre champs, « Save » : la ligne apparaît à sa date et l'événement est proposé dans le choix « Selected events » d'un pass.
+**EVT-15 — Créer.** « Add an event », les quatre champs, « Save » : la ligne apparaît à sa date ~~et l'événement est proposé dans le choix « Selected events » d'un pass~~. Barré le 11/12 : il naît « Draft » et n'est proposé dans un pass qu'une fois publié ([COL-26](collaborateurs.md#col-26)).
 
 **EVT-16 — Tout est exigé.** Un événement sans lieu ne s'enregistre pas et le champ le dit.
 
@@ -81,5 +81,5 @@ Tant qu'on y est, non fait : heure, récurrence, photo, page publique d'un évé
 
 ## Détails techniques
 - **Table `events`** (annoncée par [venues.md](venues.md#détails-techniques)), migration additive : nom, date, lieu (clé étrangère non nulle vers `venues`), avantage, tous `not null`. Nommage à Stéphane.
-- **RLS** : `authenticated` lit, crée, modifie ; pas de suppression ; `anon` ne lit rien directement, seulement nom et date des événements d'un pass en vente ([CAT-31](catalogue-passes.md#cat-31)).
+- **RLS** : ~~`authenticated` lit, crée, modifie~~ (remplacé le 11/12 par les politiques par rôle de [collaborateurs.md](collaborateurs.md#détails-techniques)) ; pas de suppression ; `anon` ne lit rien directement, seulement nom et date des événements d'un pass en vente ([CAT-31](catalogue-passes.md#cat-31)).
 - **Écran** : la page et le panneau reprennent ceux des artistes (`apps/admin/app/artists/`), sans « Delete ».
