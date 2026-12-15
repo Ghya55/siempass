@@ -3,7 +3,25 @@ type: ecran
 titre: "Collaborateurs (temps 1) : authentification obligatoire, deux rôles, la page Collaborators, l'invitation par lien"
 statut: à valider
 porteur: Quentin
-figma: []
+figma:
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=456-14252  # Collaborators · tableau (sombre à côté, 456-14473)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=456-14500  # Collaborators · vide
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=456-14719  # Collaborators · erreur de chargement
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=456-15060  # fiche · création
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=456-15291  # fiche · création · e-mail déjà pris (COL-17)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=456-15518  # fiche · échec d'enregistrement (COL-23)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=456-12529  # fiche · Not invited
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=456-13555  # fiche · Invited
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=456-13786  # fiche · Active
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=456-14021  # fiche · Access removed
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=456-15746  # lien d'invitation affiché
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=456-15975  # lien d'invitation · Copied
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=456-16210  # confirmation Remove access (COL-9)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=456-16591  # Join SiemPass (sombre à côté, 456-16620)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=456-16634  # Join SiemPass · mot de passe trop court (COL-19)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=456-16664  # Join SiemPass · lien qui ne marche plus (COL-18)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=456-16686  # Events · vue collaborateur (sombre à côté, 456-16820)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=287-721  # AdminSidebar : active=Collaborators (admin), role=collaborator
 maj: 2026-12-15
 ---
 *Préfixe des identifiants : `COL-`. Besoin de l'associé (Clinton), rapporté par Ghya le 11/12 : des personnes de terrain, internes mais hors du noyau, proposent des événements. Recoupée le 15/12 sur décision de Ghya, en deux temps : **temps 1** (cette spec) le collaborateur, ses droits et la mise à plat de l'authentification du back-office ; **temps 2** les statuts de l'événement et la proposition ([Proposition d'événement](proposition-evenement.md)). Écarts nommés : `projet.md` ne connaît que trois personas (visiteur, partenaire, admin) et les rôles `admin` et `partner` ; le collaborateur est un quatrième, demandé par l'associé, et `partner` n'est pas un rôle de compte ([COL-35](#col-35)). La [décision d'authentification](../decisions/2026-11-10-authentification.md) écartait toute distinction de rôles en base « tant qu'il n'y a qu'un rôle authentifié » : cette spec en crée deux.*
