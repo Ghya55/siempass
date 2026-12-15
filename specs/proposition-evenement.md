@@ -22,7 +22,7 @@ Un collaborateur de terrain propose un événement ; les admins le retiennent ou
 | « Live » | visible sur le site | un admin |
 | « Declined » | proposition non retenue | un admin |
 
-2. **La page « Propose an event » du collaborateur** (ouverte vide au temps 1, [collaborateurs.md](collaborateurs.md), bloc 6). Elle porte la proposition et la liste de ses propres propositions avec leur statut. Contenu à détailler.
+2. **La vue du collaborateur sur la page « Events »** (même page que l'admin, ouverte vide au temps 1, [collaborateurs.md](collaborateurs.md), bloc 6). Elle porte la proposition et la liste de ses propres propositions avec leur statut. Contenu à détailler.
 3. **L'événement-article (back-office, admin).** Comme un lieu : titre, lieu, prix, histoire, photos, page publique. Son éditeur ressemble fortement à celui des lieux ([venues.md](venues.md)). Détaillé dans sa propre tâche.
 
 ## Règles

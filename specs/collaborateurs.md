@@ -24,7 +24,7 @@ L'admin ajoute une personne de terrain et lui transmet un lien ; cette personne 
 3. **Fiche du collaborateur (panneau de droite, même geste que Partners).** En haut, les actions selon l'état : « Invite » (« Not invited », « Invited », « Access removed ») ; « Remove access » (« Invited », « Active »). Dessous, « First name » et « Email », puis « Save » en pied. En création, titre « New collaborator », aucune action en haut ; après « Save », le panneau montre la fiche, état « Not invited ».
 4. **Le lien d'invitation.** « Invite » affiche dans le panneau le lien, « Copy link » (qui devient « Copied ») et « Send this link yourself. It works once and expires in 7 days. ».
 5. **L'écran d'arrivée (ouvert par le lien, sans session).** Titre « Join SiemPass », « Hi <first name>, choose a password to access the back-office. », champ « Password » (aide « At least 8 characters »), bouton « Join ». Réussi : la personne est connectée et arrive sur ~~« Events »~~ sa page (bloc 6). Corrigé le 15/12.
-6. **Le back-office du collaborateur : une seule page.** Le menu ne porte qu'une entrée, « Propose an event », plus le compte et « Sign out » communs au back-office ; ni séparateur, ni « Documentation », ni « Collaborators ». La page a pour titre « Propose an event ». Au temps 1, son contenu n'existe pas encore : elle affiche seulement « Coming soon. This is where you'll propose events for SiemPass. ». Hypothèse produit de Richard. Son contenu arrive au temps 2 ([PROP-5](proposition-evenement.md#prop-5)).
+6. **Le back-office du collaborateur : une seule page, « Events ».** C'est la même page « Events » que celle de l'admin, à la même adresse, avec un autre visage selon le rôle (tranché par Ghya le 15/12 : pas de page à part). Le menu du collaborateur ne porte que « Events », plus le compte et « Sign out » communs au back-office ; ni séparateur, ni « Documentation », ni « Collaborators ». Au temps 1, sa vue ne montre aucun événement : seulement « Coming soon. This is where you'll propose events for SiemPass. » (hypothèse produit de Richard). La proposition et la liste de ses propres propositions arrivent au temps 2 ([PROP-5](proposition-evenement.md#prop-5)).
 7. ~~**Les événements, avec un état** (complète [events.md](events.md)). Le tableau gagne « Status » (« Draft » ou « Live ») et, pour l'admin seulement, « Created by » (le prénom). La fiche de l'admin porte en haut « Publish » (brouillon) ou « Back to draft » (en ligne).~~ Barré le 15/12 : le collaborateur ne voit pas « Events » ; les statuts de l'événement sont du temps 2 ([Proposition d'événement](proposition-evenement.md)).
 
 ## Règles
@@ -34,7 +34,7 @@ L'admin ajoute une personne de terrain et lui transmet un lien ; cette personne 
 
 **COL-3 — ~~Le collaborateur ne publie jamais.~~** ~~Il n'a ni « Publish » ni « Back to draft ». Un événement en ligne, même le sien, s'affiche en lecture seule pour lui, sans « Save ».~~ Barré le 15/12 : plus d'état Draft / Live ; qui pose quel statut est réglé par [PROP-3](proposition-evenement.md#prop-3).
 
-**COL-4 — Toute autre adresse ramène à sa page.** Un collaborateur connecté qui ouvre une autre adresse du back-office arrive sur ~~« Events »~~ « Propose an event », sans message. Corrigé le 15/12.
+**COL-4 — Toute autre adresse ramène à sa page.** Un collaborateur connecté qui ouvre une autre adresse du back-office arrive sur « Events », dans sa vue, sans message.
 
 **COL-5 — L'admin fait tout.** Il ~~crée, modifie et publie tout événement, quel qu'en soit l'auteur, et~~ garde tous les droits actuels du back-office et gère les collaborateurs. Les comptes existants (Ghya, l'associé) sont admins sans aucun geste. Corrigé le 15/12.
 
@@ -60,7 +60,7 @@ L'admin ajoute une personne de terrain et lui transmet un lien ; cette personne 
 
 **COL-16 — Interface en anglais.** Les textes entre « » sont les libellés exacts ([VEN-18](venues.md#ven-18)).
 
-**COL-31 — Une seule page.** Le collaborateur n'accède, dans le back-office, qu'à la page « Propose an event ». Il ne lit ni ne modifie rien d'autre : partenaires, lieux, événements, passes, ventes, artistes, documentation, collaborateurs. Les accès s'ouvriront étape par étape, chacun par une décision. Tranché par Ghya le 15/12.
+**COL-31 — Une seule page, la même que l'admin.** Le collaborateur n'accède, dans le back-office, qu'à la page « Events », dans la vue de son rôle : il n'y voit pas les événements des admins ni ceux des autres collaborateurs. Il ne lit ni ne modifie rien d'autre : partenaires, lieux, passes, ventes, artistes, documentation, collaborateurs. Les accès s'ouvriront étape par étape, chacun par une décision. Tranché par Ghya le 15/12.
 
 **COL-32 — Pas d'anonyme au back-office.** Toute page du back-office exige une session d'un compte admin ou collaborateur actif ; sans session, elle mène à la connexion. Seuls l'écran de connexion et l'écran d'arrivée (bloc 5) s'ouvrent sans session. Tranché par Ghya le 15/12.
 
@@ -84,7 +84,7 @@ L'admin ajoute une personne de terrain et lui transmet un lien ; cette personne 
 ## Fini quand
 **COL-24 — Ajouter et inviter.** « Add a collaborator », un prénom, un e-mail, « Save » : la ligne apparaît, « Not invited » ; « Invite » affiche un lien que « Copy link » copie.
 
-**COL-25 — Rejoindre.** Le lien ouvert dans un autre navigateur, un mot de passe, « Join » : la personne arrive sur ~~« Events »~~ « Propose an event », la ligne passe « Active » ; le même lien rouvert affiche [COL-18](#col-18).
+**COL-25 — Rejoindre.** Le lien ouvert dans un autre navigateur, un mot de passe, « Join » : la personne arrive sur « Events », dans sa vue, la ligne passe « Active » ; le même lien rouvert affiche [COL-18](#col-18).
 
 **COL-26 — ~~Créer en brouillon.~~** Barré le 15/12 : la proposition est du temps 2 ; remplacé par [COL-34](#col-34).
 
@@ -96,15 +96,14 @@ L'admin ajoute une personne de terrain et lui transmet un lien ; cette personne 
 
 **COL-30 — Conforme au Figma.** Les écrans suivent la maquette d'Alex validée par Ghya et l'associé.
 
-**COL-34 — Une seule page.** Connecté en collaborateur : le menu ne montre que « Propose an event », la page affiche le texte d'attente du bloc 6, et chaque autre adresse du back-office y ramène.
+**COL-34 — Une seule page.** Connecté en collaborateur : le menu ne montre que « Events », la page affiche le texte d'attente du bloc 6 et aucun événement, et chaque autre adresse du back-office y ramène. Connecté en admin, la même adresse montre la page « Events » complète, inchangée.
 
-**COL-35 — Aucune page anonyme.** Sans session, chaque adresse du back-office (hors connexion et arrivée) mène à la connexion. Le lien d'accès d'un partenaire ([PART-7](partenaire.md#part-7)) n'est pas un compte du back-office : il continue de marcher, inchangé (hypothèse, question 3).
+**COL-35 — Aucune page anonyme.** Sans session, chaque adresse du back-office (hors connexion et arrivée) mène à la connexion. Le lien d'accès d'un partenaire ([PART-7](partenaire.md#part-7)) n'est pas un compte du back-office : il continue de marcher, inchangé. Tranché par Ghya le 15/12 : on ne touche pas au partenaire pour l'instant ; il aura sa propre connexion plus tard.
 
 ## Ouvert pour Ghya
 1. **Place dans le menu** (bloc 2) : « Collaborators » sous le séparateur, au-dessus de « Documentation ». D'accord ?
 2. **Durée du lien** ([COL-8](#col-8)) : 7 jours, usage unique. D'accord ?
-3. **« Pas d'anonyme » et le lien partenaire** ([COL-35](#col-35)) : la fiche du partenaire et son scan s'ouvrent par un lien à jeton, sans compte ([PART-7](partenaire.md#part-7), décision du 10/11). Je le laisse hors de la règle. D'accord, ou le partenaire doit-il aussi avoir un compte ?
-4. **Le texte d'attente** (bloc 6) : « Coming soon. This is where you'll propose events for SiemPass. » D'accord ?
+3. **Le texte d'attente** (bloc 6) : « Coming soon. This is where you'll propose events for SiemPass. » D'accord ?
 
 Tant qu'on y est, non fait : envoi d'e-mail, mot de passe oublié, tout accès du collaborateur au-delà de sa page.
 
@@ -114,6 +113,6 @@ Tant qu'on y est, non fait : envoi d'e-mail, mot de passe oublié, tout accès d
 - **Rôle** : table `profiles` existante (migration `20261115140000`) ou table de rôles liée à `auth.users`. Migration additive qui marque admin chaque compte existant (Ghya, l'associé) : le code de `main` continue de marcher. Un compte sans ligne n'a aucun droit (COL-6).
 - **Collaborateurs** : table propre (prénom, e-mail unique insensible à la casse, état, compte lié nullable, empreinte du jeton, expiration), car la personne existe avant son compte. Le jeton n'est stocké qu'en empreinte.
 - **Acceptation du lien** : Edge Function (contexte `service_role`) qui vérifie l'empreinte et l'expiration, crée ou réactive le compte avec le mot de passe, lie le rôle, invalide le jeton. « Remove access » : état retiré, que la fonction de rôle lit à chaque requête (effet immédiat), plus blocage du compte auth par la même voie. Aucun secret dans le dépôt.
-- **Routage** : le garde de session (`apps/admin/proxy.ts`) lit le rôle côté serveur et redirige le collaborateur avant tout rendu (COL-33). Pages à vérifier pour COL-32 : `/socle` (page de socle hors du groupe `(bo)`) et `/p/[jeton]` (lien partenaire, laissé ouvert, COL-35). Adresse de la page du collaborateur : au choix de Stéphane (par exemple `/propose`).
+- **Routage** : le garde de session (`apps/admin/proxy.ts`) lit le rôle côté serveur et redirige le collaborateur avant tout rendu (COL-33). Pages à vérifier pour COL-32 : `/socle` (page de socle hors du groupe `(bo)`) et `/p/[jeton]` (lien partenaire, laissé ouvert, COL-35). La page du collaborateur est `/events`, la même adresse que l'admin : la vue se choisit côté serveur selon le rôle, sans charger les données de la vue admin.
 - **`events`** : aucune colonne nouvelle au temps 1 ; les statuts arrivent avec [proposition-evenement.md](proposition-evenement.md#détails-techniques).
 - **Tests de droits** (pgTAP) : un fichier par table touchée, avec un compte admin, un collaborateur actif, un collaborateur retiré et un compte sans rôle.
