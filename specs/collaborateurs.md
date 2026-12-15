@@ -20,7 +20,7 @@ L'admin ajoute une personne de terrain et lui transmet un lien ; cette personne 
 | E-mail | « Email » | e-mail, unique | oui | « max@exemple.com » |
 | État | « Status » | « Not invited », « Invited », « Active », « Access removed » | auto | « Invited » |
 
-2. **Page « Collaborators » (back-office, desktop, admin seulement).** Entrée du menu sous le séparateur, au-dessus de « Documentation » ([documentation.md](documentation.md)). Titre « Collaborators », bouton « Add a collaborator ». Tableau, une ligne par collaborateur, du plus récent au plus ancien ; colonnes « Name », « Email », « Status ». Vide : « No collaborators yet ». Échec de lecture : « Couldn't load collaborators. Reload the page. » à la place du tableau.
+2. **Page « Collaborators » (back-office, desktop, admin seulement).** Entrée du menu général de l'admin, avec « Partners », « Venues », « Events » et les autres, en dernière position du groupe ; jamais sous le séparateur de la zone interne (tranché par Ghya le 15/12). Titre « Collaborators », bouton « Add a collaborator ». Tableau, une ligne par collaborateur, du plus récent au plus ancien ; colonnes « Name », « Email », « Status ». Vide : « No collaborators yet ». Échec de lecture : « Couldn't load collaborators. Reload the page. » à la place du tableau.
 3. **Fiche du collaborateur (panneau de droite, même geste que Partners).** En haut, les actions selon l'état : « Invite » (« Not invited », « Invited », « Access removed ») ; « Remove access » (« Invited », « Active »). Dessous, « First name » et « Email », puis « Save » en pied. En création, titre « New collaborator », aucune action en haut ; après « Save », le panneau montre la fiche, état « Not invited ».
 4. **Le lien d'invitation.** « Invite » affiche dans le panneau le lien, « Copy link » (qui devient « Copied ») et « Send this link yourself. It works once and expires in 7 days. ».
 5. **L'écran d'arrivée (ouvert par le lien, sans session).** Titre « Join SiemPass », « Hi <first name>, choose a password to access the back-office. », champ « Password » (aide « At least 8 characters »), bouton « Join ». Réussi : la personne est connectée et arrive sur ~~« Events »~~ sa page (bloc 6). Corrigé le 15/12.
@@ -101,9 +101,8 @@ L'admin ajoute une personne de terrain et lui transmet un lien ; cette personne 
 **COL-35 — Aucune page anonyme.** Sans session, chaque adresse du back-office (hors connexion et arrivée) mène à la connexion. Le lien d'accès d'un partenaire ([PART-7](partenaire.md#part-7)) n'est pas un compte du back-office : il continue de marcher, inchangé. Tranché par Ghya le 15/12 : on ne touche pas au partenaire pour l'instant ; il aura sa propre connexion plus tard.
 
 ## Ouvert pour Ghya
-1. **Place dans le menu** (bloc 2) : « Collaborators » sous le séparateur, au-dessus de « Documentation ». D'accord ?
-2. **Durée du lien** ([COL-8](#col-8)) : 7 jours, usage unique. D'accord ?
-3. **Le texte d'attente** (bloc 6) : « Coming soon. This is where you'll propose events for SiemPass. » D'accord ?
+1. **Durée du lien** ([COL-8](#col-8)) : 7 jours, usage unique. D'accord ?
+2. **Le texte d'attente** (bloc 6) : « Coming soon. This is where you'll propose events for SiemPass. » D'accord ?
 
 Tant qu'on y est, non fait : envoi d'e-mail, mot de passe oublié, tout accès du collaborateur au-delà de sa page.
 
