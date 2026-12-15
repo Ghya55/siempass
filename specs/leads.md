@@ -21,12 +21,17 @@ figma:
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=467-1177  # mobile · fiche · sans lien ni photo
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=467-1216  # mobile · photo agrandie
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=467-1235  # mobile · Delete this lead? (LEAD-8)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=503-3361  # mobile · modification « Edit lead »
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=467-1586  # desktop · tableau (sombre à côté, 467-2124)
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=467-2151  # desktop · vide
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=467-2383  # desktop · erreur de chargement
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=467-5363  # desktop · panneau · lead partagé (+ conversion Not in v1)
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=467-5889  # desktop · panneau · création
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=464-801  # AdminSidebar : active=Leads (admin)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=503-3073  # LeadListItem : visibility=private|shared (LEAD-29)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=463-714  # MobileHeader : kind=list|inner (LEAD-30)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=461-622  # LeadTypePicker : selected=venue|person|other (LEAD-2)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=503-3324  # LeadTitle : nom en tête de la fiche
 maj: 2026-12-15
 ---
 *Préfixe des identifiants : `LEAD-`. Cadre décidé par Ghya le 15/12 d'après le besoin de l'associé (Clinton), qui prend aujourd'hui ses notes de prospection dans Notion. Écarts nommés avec `projet.md` : l'admin y « gère les lieux, les offres, les ventes, les validations », pas la prospection ; et `apps/admin` n'y a qu'un écran mobile à part entière, le scanner. Leads en est un deuxième. Les deux écarts sont demandés par un admin et vont dans le sens de « sans Notion ». Touche [Venues](venues.md), [Partenaire](partenaire.md), [Collaborateurs](collaborateurs.md).*
@@ -40,7 +45,7 @@ Sur le terrain, l'admin note en moins de 30 secondes un lieu repéré, une perso
 | Donnée | Libellé | Type | Obligatoire | Exemple |
 |---|---|---|---|---|
 | Nom | « Name » | texte court | oui | « Mango Bar » |
-| Type | « Type » | « Venue », « Person » ou « Other », un seul | non | « Venue » |
+| Type | « Type » | « Venue », « Person » ou « Other », un seul | oui, « Venue » par défaut | « Venue » |
 | Lien Google Maps | « Google Maps link » | lien, collé tel quel | non | un lien maps.app.goo.gl |
 | Notes | « Notes » | texte libre de plusieurs lignes | non | « Owner Dara, back room for 40 people » |
 | Photos | « Photos » | 0 à 5 images | non | la carte du bar |
@@ -48,22 +53,22 @@ Sur le terrain, l'admin note en moins de 30 secondes un lieu repéré, une perso
 | Auteur | « Added by » | le compte connecté qui crée le lead | auto | « Clinton » |
 | Date de création | « Added » | date | auto | « 15 Dec » |
 
-2. **Liste « Leads » (téléphone).** C'est un écran mobile à part entière, comme le scanner, sans la barre latérale du bureau. En-tête « Leads ». Un bouton « New lead » reste toujours à portée du pouce. Dessous, une ligne par lead visible, du plus récent au plus ancien : la première photo en vignette (sinon rien), le nom, le type, puis « Private » ou « Shared · <prénom de l'auteur> ». Vide : « No leads yet ». Échec de lecture : « Couldn't load leads. Reload the page. ».
-3. **Création (téléphone, plein écran).** Titre « New lead », lien « Cancel ». Les champs viennent dans l'ordre du bloc 1. Le curseur est déjà dans « Name » et le clavier est ouvert. « Type » se choisit d'un geste parmi trois choix visibles d'emblée, aucun n'est présélectionné. « Google Maps link » porte l'invite « Paste a link ». Sous « Photos », « Add photo » ouvre le choix natif du téléphone (appareil photo ou galerie) ; chaque photo posée a sa vignette avec une croix pour la retirer, et la mention « Up to 5 photos » reste visible. « Save » reste visible même clavier ouvert. Après « Save », retour à la liste, le nouveau lead en tête.
-4. **Fiche d'un lead (téléphone, plein écran).** Retour « Leads ». Le nom, le type, « Open in Google Maps » (si un lien existe), les notes, les photos en vignettes (un toucher l'agrandit en plein écran), puis « Added by <prénom> · <date> » et la visibilité. Les actions selon le cas ([LEAD-6](#lead-6)) : « Edit », « Share with team » ou « Make private », « Delete ». « Edit » ouvre le formulaire du bloc 3, titré « Edit lead ».
+2. **Liste « Leads » (téléphone).** C'est un écran mobile à part entière, comme le scanner, sans la barre latérale du bureau. En-tête « Leads ». Un bouton « New lead » reste toujours à portée du pouce. Dessous, une ligne par lead visible, du plus récent au plus ancien ([LEAD-29](#lead-29)) : à gauche un rond, cadenas si le lead est privé, initiale de l'auteur s'il est partagé ; à côté le nom sur toute la ligne, et dessous le type. Vide : « No leads yet ». Échec de lecture : « Couldn't load leads. Reload the page. ».
+3. **Création (téléphone, plein écran).** En-tête compact ([LEAD-30](#lead-30)) titré « New lead ». Les champs viennent dans l'ordre du bloc 1. Le curseur est déjà dans « Name » et le clavier est ouvert. « Type » se choisit d'un geste parmi trois choix visibles d'emblée, « Venue » présélectionné. « Google Maps link » porte l'invite « Paste a link ». Sous « Photos », « Add photo » ouvre le choix natif du téléphone (appareil photo ou galerie) ; chaque photo posée a sa vignette avec une croix pour la retirer, et la mention « Up to 5 photos » reste visible. « Save » reste visible même clavier ouvert. Après « Save », retour à la liste, le nouveau lead en tête.
+4. **Fiche d'un lead (téléphone, plein écran).** En-tête compact titré « Lead ». Dans le corps, dans l'ordre du formulaire : le nom, le type, « Open in Google Maps » (si un lien existe), les notes, les photos en vignettes (un toucher l'agrandit en plein écran), puis « Added by <prénom> · <date> » et la visibilité. Les actions selon le cas ([LEAD-6](#lead-6)) : « Edit », « Share with team » ou « Make private », « Delete ». « Edit » ouvre le formulaire du bloc 3, identique, titré « Edit lead ».
 5. **Page « Leads » (back-office, desktop).** Entrée du menu de l'admin, placée juste avant « Collaborators » (hypothèse technique : Alex place). Titre « Leads », bouton « New lead ». Un tableau du plus récent au plus ancien, colonnes « Name », « Type », « Visibility », « Added by », « Added ». Vide et échec : mêmes textes qu'au bloc 2. Le clic sur une ligne ouvre la fiche dans un panneau de droite, même geste que [Venues](venues.md) ; les actions sont en haut, les champs du bloc 1 sont modifiables directement, « Save » est en pied. « New lead » ouvre le même panneau en création, titré « New lead », sans action en haut. Sur ordinateur, « Add photo » ouvre le choix de fichier.
 6. **Emplacement de la conversion (maquette seulement).** Sur la fiche d'un lead partagé, mobile et desktop, la maquette montre où viendront « Convert to venue » et « Convert to partner ». Elle les annote « Not in v1 ». **Ces deux actions ne sont pas codées en v1 : aucun bouton inerte, caché ou grisé n'apparaît dans le produit.**
 
-États à dessiner : liste (pleine, vide, erreur) ; création (vide, nom seul, avec photos, photo en envoi, envoi échoué, 5 photos, échec d'enregistrement) ; fiche (privée de l'auteur, partagée vue par l'auteur, partagée vue par un autre, sans lien ni photo, photo agrandie, confirmation de suppression) ; le desktop (tableau, vide, panneau en lecture d'un lead partagé avec l'emplacement de la conversion, panneau en création).
+États à dessiner : liste (pleine, vide, erreur) ; création (vide, nom seul, avec photos, photo en envoi, envoi échoué, 5 photos, échec d'enregistrement) ; modification (« Edit lead ») ; fiche (privée de l'auteur, partagée vue par l'auteur, partagée vue par un autre, sans lien ni photo, photo agrandie, confirmation de suppression) ; le desktop (tableau, vide, panneau en lecture d'un lead partagé avec l'emplacement de la conversion, panneau en création).
 
 ## Règles
 **LEAD-1 — Le nom suffit.** « Save » enregistre dès que « Name » est rempli. Tout le reste se complète plus tard, par l'auteur ou, pour un lead partagé, par l'équipe.
 
-**LEAD-2 — Un seul champ de type.** « Venue », « Person », « Other » ou rien ; aucun n'est présélectionné, et toucher le type déjà choisi l'efface (validé par Ghya le 15/12). Aucun champ n'apparaît ni ne disparaît selon le type : les détails d'une personne (téléphone, rôle) vont dans « Notes ».
+**LEAD-2 — Un seul champ de type, toujours rempli.** « Venue », « Person » ou « Other ». « Venue » est présélectionné à la création (neuf fois sur dix, c'est un lieu) ; on change d'un geste, on ne peut pas n'en avoir aucun. Décision de Ghya et de Clinton du 15/12, qui remplace « aucun type possible ». Aucun champ n'apparaît ni ne disparaît selon le type : les détails d'une personne (téléphone, rôle) vont dans « Notes ».
 
 **LEAD-3 — Le lien Maps est gardé tel quel.** On n'en tire ni adresse, ni coordonnées, ni carte. Il ne sert qu'à « Open in Google Maps », qui l'ouvre tel qu'il a été collé (l'app Maps du téléphone s'il y en a une). Tout lien web est accepté, le domaine n'est pas vérifié.
 
-**LEAD-4 — Des photos de terrain.** Cinq au plus, prises à l'appareil ou choisies dans la galerie, réduites sur le téléphone avant l'envoi. Leur but : garder ce que Google Maps ne montre pas (un menu, un coin du lieu, un espace pour un événement). Pas de légende, pas de photo principale : l'ordre est celui de l'ajout, la première sert de vignette.
+**LEAD-4 — Des photos de terrain.** Cinq au plus, prises à l'appareil ou choisies dans la galerie, réduites sur le téléphone avant l'envoi. Leur but : garder ce que Google Maps ne montre pas (un menu, un coin du lieu, un espace pour un événement). Pas de légende, pas de photo principale : l'ordre est celui de l'ajout. Les photos ne se voient que sur la fiche, pas dans la liste ([LEAD-29](#lead-29)).
 
 **LEAD-5 — Privé à la création.** Un lead naît « Private » : seul son auteur le voit et le modifie, admin ou pas, Ghya compris. C'est sa prise de notes.
 
@@ -81,6 +86,10 @@ Sur le terrain, l'admin note en moins de 30 secondes un lieu repéré, une perso
 
 **LEAD-12 — Rien ne sort du back-office.** Aucun lead, aucune photo de lead n'est lisible depuis le site ou sans session.
 
+**LEAD-29 — Une ligne de liste, toujours la même forme.** Retour de Ghya et de Clinton du 15/12. Le rond de gauche a une taille fixe et dit à lui seul la visibilité et l'auteur : cadenas = privé (donc à moi), initiale du prénom de l'auteur = partagé, le mien compris. Le nom commence au même endroit sur toutes les lignes, avec points de suspension s'il est trop long. Ni vignette photo, ni texte « Private » ou « Shared », ni tag à droite. Les comptes n'ont pas de photo de profil : l'initiale suffit. Le tableau desktop garde ses colonnes « Visibility » et « Added by ».
+
+**LEAD-30 — En-tête compact des écrans internes (téléphone).** Création, modification et fiche ont un en-tête de la même hauteur que celui de la liste : à gauche un bouton rond avec la flèche de retour, au centre le titre de l'écran (« New lead », « Edit lead », « Lead »), avec points de suspension au besoin. Le nom du lead n'est jamais dans l'en-tête : il est en tête du corps. Le retour avec une saisie non enregistrée suit [LEAD-19](#lead-19).
+
 **LEAD-13 — Interface en anglais.** Les textes entre « » sont les libellés exacts ([VEN-18](venues.md#ven-18)).
 
 ## Cas limites
@@ -94,16 +103,16 @@ Sur le terrain, l'admin note en moins de 30 secondes un lieu repéré, une perso
 
 **LEAD-18 — Pas de réseau.** Pas de mode hors ligne (validé par Ghya le 15/12). « Save » raté affiche « Couldn't save. Try again. », sans jamais montrer le message de la base, et la saisie reste à l'écran tant qu'il n'est pas fermé.
 
-**LEAD-19 — Quitter une création ou une modification.** « Cancel » ou retour avec une saisie non enregistrée : « Discard changes? », « Discard » / « Keep editing ». Le panneau desktop se ferme sans question, comme [VEN-26](venues.md#ven-26).
+**LEAD-19 — Quitter une création ou une modification.** Le bouton de retour avec une saisie non enregistrée : « Discard changes? », « Discard » / « Keep editing ». Le panneau desktop se ferme sans question, comme [VEN-26](venues.md#ven-26).
 
 **LEAD-20 — Lead rendu privé pendant qu'un autre le lit.** À sa prochaine action, l'autre ne le voit plus : la fiche se ferme sur la liste, sans message. S'il était en train de le modifier, son « Save » échoue avec « This lead is no longer shared. ».
 
 **LEAD-21 — Lead supprimé pendant qu'un autre le lit.** Même effet : « This lead no longer exists. » au « Save », puis retour à la liste.
 
 ## Fini quand
-**LEAD-22 — Noter vite.** Sur un téléphone, depuis la liste : « New lead », un nom, « Save », et le lead est en tête de liste, « Private ». Avec une photo prise à l'appareil, deux gestes de plus. Aucun autre écran n'est imposé.
+**LEAD-22 — Noter vite.** Sur un téléphone, depuis la liste : « New lead », un nom, « Save », et le lead est en tête de liste, privé (cadenas), de type « Venue ». Avec une photo prise à l'appareil, deux gestes de plus. Aucun autre écran n'est imposé.
 
-**LEAD-23 — Compléter après.** Le même lead, rouvert, reçoit un type, un lien, des notes et des photos jusqu'à cinq ; « Open in Google Maps » ouvre le lien collé.
+**LEAD-23 — Compléter après.** Le même lead, rouvert, change de type, reçoit un lien, des notes et des photos jusqu'à cinq ; « Open in Google Maps » ouvre le lien collé.
 
 **LEAD-24 — Privé, puis partagé.** Un lead privé de Clinton est invisible pour Ghya, au téléphone, au desktop et par l'API. Après « Share with team », Ghya le voit, le modifie, et lit « Added by Clinton ». Seul Clinton peut le rendre privé ou le supprimer.
 
@@ -122,7 +131,7 @@ Hors périmètre (cadre du 15/12) : import du Notion existant, branchement du Cl
 
 ## Détails techniques
 *Le choix final appartient à Stéphane.*
-- **Table `leads`**, séparée de `venues` et de `partners` : nom (non vide), type nullable à trois valeurs, lien Maps (texte), notes, `partage` booléen (faux par défaut), auteur = `auth.uid()` par défaut côté base et non modifiable, dates de création et de modification. Photos : tableau ordonné sur la ligne ou table fille, au choix ; cinq au plus, contrôlé en base. Migration additive (une seule base).
+- **Table `leads`**, séparée de `venues` et de `partners` : nom (non vide), type à trois valeurs, obligatoire, `venue` par défaut, lien Maps (texte), notes, `partage` booléen (faux par défaut), auteur = `auth.uid()` par défaut côté base et non modifiable, dates de création et de modification. Photos : tableau ordonné sur la ligne ou table fille, au choix ; cinq au plus, contrôlé en base. Migration additive (une seule base).
 - **RLS** (skill `backend-supabase`), toutes conditionnées à `est_admin()` ([collaborateurs.md](collaborateurs.md#détails-techniques)) : lecture si auteur ou `partage` ; modification si auteur ou `partage`, avec l'auteur inchangé ; `partage` repassé à faux et suppression par l'auteur seul (politique ou trigger). Pas d'accès `anon`. Tests pgTAP : auteur, autre admin, collaborateur, compte sans rôle, anonyme.
 - **Photos** : bucket Storage **privé** (pas celui des lieux), chemin préfixé par le lead, accès par URL signée et politiques alignées sur la table. La suppression d'un lead supprime ses fichiers. Réduction côté client avant l'envoi (par exemple 1600 px de grand côté, JPEG ou WebP), HEIC de l'iPhone compris.
 - **Une adresse, deux mises en page** : `/leads` dans `apps/admin`, liste et écrans plein écran sous le point de rupture mobile, tableau et panneau au-dessus. La connexion doit être utilisable sur un téléphone. L'entrée de galerie et d'appareil photo passe par le champ fichier natif.
