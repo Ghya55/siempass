@@ -1,7 +1,7 @@
 ---
 type: ecran
 titre: "Leads : la prise de notes de prospection, sur le téléphone et au back-office"
-statut: à valider
+statut: validé
 porteur: Quentin
 figma:
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=465-766  # mobile · liste (sombre à côté, 465-899)
