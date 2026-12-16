@@ -9,6 +9,8 @@ export type {
   Json,
   ModeSelection,
   ModeValidite,
+  RaisonLeadInaccessible,
   SiemPassSupabaseClient,
   Tables,
+  TypeLead,
 } from "./database.types";

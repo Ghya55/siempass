@@ -16,6 +16,12 @@ export type EtatPartenaire = "brouillon" | "en ligne";
 /** Les valeurs de `venues.categorie` (VEN-5). Les libellés sont dans packages/feature-venue-page. */
 export type CategorieLieu = "bar" | "restaurant" | "cafe" | "shop" | "other";
 
+/** Les trois valeurs de `leads.type` (LEAD-2). Les libellés (« Venue »…) sont dans le back-office. */
+export type TypeLead = "venue" | "person" | "other";
+
+/** Pourquoi un lead n'est plus atteignable (LEAD-20, LEAD-21) : rendu par `lead_inaccessible`. */
+export type RaisonLeadInaccessible = "supprime" | "prive";
+
 /** Les deux modes de validité d'un pass du catalogue (CAT-4) : une date fixe ou N jours. */
 export type ModeValidite = "date" | "jours";
 
@@ -401,6 +407,43 @@ export type Database = {
           },
         ];
       };
+      /* Leads (migration 20261216100000, specs/leads.md). Lisibles par l'auteur, et par tous
+         quand `partage` est vrai ; modifiables de même ; supprimables par l'auteur seul ; rien
+         pour `anon`. Insert et Update ne portent que les colonnes que le client a le droit
+         d'écrire : `auteur_id` (LEAD-9), `created_at` et `modifie_le` viennent de la base, un lead
+         naît privé (LEAD-5). `photos` : chemins `<id>/<fichier>` du bucket privé `leads`, cinq au
+         plus (LEAD-4). `id` se fournit à la création : les photos s'envoient avant « Save ». */
+      leads: {
+        Row: {
+          id: string;
+          created_at: string;
+          modifie_le: string;
+          auteur_id: string;
+          nom: string;
+          type: TypeLead;
+          lien_maps: string | null;
+          notes: string | null;
+          photos: string[];
+          partage: boolean;
+        };
+        Insert: {
+          id?: string;
+          nom: string;
+          type?: TypeLead;
+          lien_maps?: string | null;
+          notes?: string | null;
+          photos?: string[];
+        };
+        Update: {
+          nom?: string;
+          type?: TypeLead;
+          lien_maps?: string | null;
+          notes?: string | null;
+          photos?: string[];
+          partage?: boolean;
+        };
+        Relationships: [];
+      };
       /* Prénom d'un compte, pour « Written by » (migration 20261115140000, VEN-9). Lisible par
          `authenticated` seulement ; aucune écriture par l'API. */
       profiles: {
@@ -476,6 +519,12 @@ export type Database = {
       effacer_doc_folder: {
         Args: { dossier_id: string };
         Returns: undefined;
+      };
+      /* Après une mise à jour sans effet : « supprime » (LEAD-21) ou « prive » (LEAD-20) ; nul si
+         le lead est encore accessible (migration 20261216100000). `authenticated` seulement. */
+      lead_inaccessible: {
+        Args: { lead_id: string };
+        Returns: RaisonLeadInaccessible | null;
       };
       prenom_auteur_du_lieu: {
         Args: { lieu_slug: string };
