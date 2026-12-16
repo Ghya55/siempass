@@ -1,0 +1,102 @@
+/* Figma `MobileHeader` (463:714). Les 44 px de barre d'état de l'iPhone, dessinés en haut du
+   cadre Figma, ne font pas partie de la page : seule la marge de sécurité de l'écran
+   (`safe-area-inset-top`) s'y ajoute, quand l'app est ouverte depuis l'écran d'accueil. */
+.list,
+.inner {
+  flex-shrink: 0;
+  width: 100%;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+}
+
+/* kind=list (463:696) : 14 px au-dessus et au-dessous du titre, 16 px sur les côtés. */
+.list {
+  padding: calc(14px + env(safe-area-inset-top)) var(--space-md) 14px;
+}
+
+.listTitle {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+  line-height: normal;
+}
+
+/* kind=inner (463:698) : 8 px sur les côtés, 4 px entre le retour, le titre et l'espace de droite. */
+.inner {
+  display: flex;
+  gap: var(--space-2xs);
+  align-items: center;
+  padding: calc(10px + env(safe-area-inset-top)) var(--space-xs) 9px;
+}
+
+.back,
+.trailingSpacer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.back {
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  outline: none;
+}
+
+/* L'`IconButton` (284:631) dessiné dans la cible. Mêmes états que le composant du code. */
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+  box-shadow: 0 1px 2px 0 var(--shadow-card);
+  transition-property: background-color, border-color, color, box-shadow, scale;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.back:hover .backButton {
+  border-color: transparent;
+  background: var(--accent-subtle);
+  box-shadow: none;
+  color: var(--accent-text);
+}
+
+.back:active .backButton {
+  border-color: var(--border-strong);
+  scale: 0.96;
+}
+
+.back:focus-visible .backButton {
+  border-color: var(--focus-ring);
+  box-shadow:
+    0 0 0 3px var(--focus-halo),
+    0 1px 2px 0 var(--shadow-card);
+}
+
+.innerTitle {
+  flex: 1 0 0;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: normal;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backButton {
+    transition: none;
+  }
+}

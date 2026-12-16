@@ -1,0 +1,13 @@
+/* Figma `MobileActionBar` (463:727) : 12 px au-dessus, 16 px sur les côtés ; en bas, la marge de
+   sécurité de l'écran (barre d'accueil de l'iPhone, 34 px dans le Figma), 12 px au moins. Le
+   bouton prend toute la largeur. */
+.mobileActionBar {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  padding: var(--space-sm) var(--space-md) max(var(--space-sm), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+}

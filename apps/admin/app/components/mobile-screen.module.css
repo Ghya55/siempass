@@ -1,0 +1,35 @@
+/* Cadre des écrans mobiles du back-office (465:766) : fond `surface/page`, en-tête, corps qui
+   défile, barre d'action. */
+.ecran {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 0;
+  width: 100%;
+  max-width: 480px;
+  min-height: 0;
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--surface-page);
+}
+
+.corps {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Point de rupture mobile du back-office (767 px). L'écran recouvre la zone visible du
+   téléphone : clavier ouvert, il rétrécit avec elle et la barre d'action reste au-dessus du
+   clavier (`useZoneVisible`). */
+@media (max-width: 767px) {
+  .ecran {
+    position: fixed;
+    top: var(--decalage-visible, 0);
+    left: 0;
+    max-width: none;
+    height: var(--hauteur-visible, 100dvh);
+  }
+}

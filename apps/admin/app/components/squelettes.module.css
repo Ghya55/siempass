@@ -71,3 +71,25 @@
     animation: none;
   }
 }
+
+/* Écran mobile (Leads) : des lignes aux mesures de `LeadListItem` (503:3073), rond compris.
+   FIGMA-MANQUANT: aucun squelette mobile dessiné. */
+.ligneMobile {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-sm);
+  align-items: center;
+  height: 64px;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+}
+
+.rond {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--border-subtle);
+  animation: pulsation 1.4s ease-in-out infinite;
+}

@@ -13,11 +13,24 @@
   font-weight: 500;
   line-height: normal;
   white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
   outline: none;
   transition-property: background-color, border-color, color, box-shadow;
   transition-duration: 150ms;
   transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* size=lg : 48 px, relevé sur `MobileActionBar` (463:716). FIGMA-MANQUANT: pas de variante
+   size=lg dans `Button` (284:482) ; marges et texte sont ceux du md, seule la hauteur change. */
+.lg {
+  height: 48px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+.lg.avecIcone {
+  padding-left: 14px;
 }
 
 /* size=md (284:362) ; avec icône (284:372), la marge de gauche se resserre sur l'icône. */
