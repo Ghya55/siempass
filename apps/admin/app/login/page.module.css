@@ -83,3 +83,19 @@
   align-items: stretch;
   width: 100%;
 }
+
+/* Au téléphone (point de rupture mobile du back-office, 767 px). FIGMA-MANQUANT: l'écran de
+   connexion n'est dessiné qu'à 1440 px (350:2863). Sous le point de rupture, la carte garde son
+   dessin et prend la largeur de l'écran : 16 px autour d'elle et 24 px dedans au lieu de 24 et
+   36, pour que les champs gardent leur place sur un écran de 360 px ; elle se pose en haut, pour
+   rester visible quand le clavier s'ouvre. Les champs passent à 16 px (`field.module.css`). */
+@media (max-width: 767px) {
+  .page {
+    justify-content: flex-start;
+    padding: calc(var(--space-2xl) + env(safe-area-inset-top)) var(--space-md) var(--space-md);
+  }
+
+  .card {
+    padding: var(--space-lg);
+  }
+}
