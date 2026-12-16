@@ -1,0 +1,140 @@
+/* Figma `LeadPhotoThumb` (461:645) : carré de 104 px, rayon `radius/item`. */
+.leadPhotoThumb {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 104px;
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius-item);
+  text-align: center;
+}
+
+/* state=filled (461:623). */
+.filled {
+  overflow: hidden;
+  padding: 0;
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+}
+
+/* state=uploading (461:630). */
+.uploading {
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-sunken);
+  color: var(--accent-text);
+}
+
+/* state=uploadFailed (461:637). */
+.uploadFailed {
+  border: 1px solid var(--status-danger-text);
+  background: var(--status-danger-bg);
+  color: var(--status-danger-text);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  cursor: zoom-in;
+  outline: none;
+}
+
+.open:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--focus-ring);
+}
+
+.message {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: normal;
+}
+
+.uploading .message {
+  color: var(--text-muted);
+}
+
+.spinner {
+  animation: rotation 0.9s linear infinite;
+}
+
+/* « Try again » (461:641) : lien souligné, accent. */
+.retry {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  line-height: normal;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* `remove` (461:627) : rond de 26 px à 4 px du coin haut-droit, croix de 14 px. La cible
+   s'étend à 44 px sans changer le dessin. */
+.remove {
+  position: absolute;
+  top: var(--space-2xs);
+  right: var(--space-2xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+  box-shadow: 0 1px 2px 0 var(--shadow-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  outline: none;
+}
+
+.remove::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  content: "";
+  translate: -50% -50%;
+}
+
+.remove:focus-visible {
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px var(--focus-halo);
+}
+
+@keyframes rotation {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}

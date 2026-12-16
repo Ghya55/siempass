@@ -149,6 +149,16 @@
   text-align: center;
 }
 
+/* Point de rupture mobile du back-office (767 px, posé avec Leads, specs/leads.md) : Safari sur
+   iPhone agrandit la page dès qu'un champ de moins de 16 px prend le focus, et ne la rétrécit pas
+   ensuite. Au téléphone, la saisie passe donc à 16 px. FIGMA-MANQUANT: le Field du Figma est à
+   14 px, aucune variante mobile ; écart signalé à Alex. */
+@media (max-width: 767px) {
+  .saisie {
+    font-size: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .saisie {
     transition: none;

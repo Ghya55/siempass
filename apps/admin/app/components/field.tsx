@@ -27,6 +27,11 @@ type FieldSaisie = FieldEditable & {
   autoComplete?: string;
   /* Exemple grisé d'un champ vide (isEmpty=true, 284:506). Absent : champ vide. */
   placeholder?: string;
+  /* Le curseur est dans le champ à l'ouverture de l'écran (« Name » d'un nouveau lead, bloc 3). */
+  autoFocus?: boolean;
+  /* Clavier du téléphone adapté à la saisie : « email » (connexion), « url » (lien Maps). Ces deux
+     saisies ne prennent ni majuscule automatique ni correction. Absent : clavier de texte. */
+  inputMode?: "email" | "url";
 };
 
 export type FieldOption = {
@@ -64,8 +69,13 @@ export const Field: FC<FieldProps> = (props) => {
       {(props.kind === "text" || props.kind === "password") && (
         <input
           aria-invalid={props.erreur !== null}
+          autoCapitalize={props.inputMode === undefined ? undefined : "none"}
           autoComplete={props.autoComplete}
+          autoCorrect={props.inputMode === undefined ? undefined : "off"}
+          autoFocus={props.autoFocus}
           className={`${styles.saisie} ${props.erreur !== null ? styles.saisieFautive : ""}`}
+          inputMode={props.inputMode}
+          spellCheck={props.inputMode === undefined ? undefined : false}
           id={props.name}
           name={props.name}
           onChange={(evenement) => {

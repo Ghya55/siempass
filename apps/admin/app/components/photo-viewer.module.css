@@ -1,0 +1,101 @@
+/* Figma `PhotoViewer` (463:795) : tout l'écran sur `shell/bg`. Les 50 px du haut et 34 px du bas
+   du Figma sont la barre d'état et la barre d'accueil de l'iPhone : ici, les marges de sécurité
+   de l'écran. */
+.photoViewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  border: none;
+  background: var(--shell-bg);
+  color: var(--shell-text);
+}
+
+.photoViewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.photoViewer::backdrop {
+  background: var(--shell-bg);
+}
+
+/* `top` (463:796) : le compteur à 16 px du bord, la croix dans une cible de 44 px à 8 px. */
+.top {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
+}
+
+.counter {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  line-height: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+.close:focus-visible {
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+/* `stage` (463:802) : une photo par largeur d'écran, aimantée au défilement. */
+.stage {
+  display: flex;
+  flex: 1 0 0;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.slide {
+  display: flex;
+  flex: 0 0 100%;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.photo {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* `photo` du Figma (463:803) : sans adresse, la surface de la maquette et l'icône. */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 500px;
+  max-height: 100%;
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+}

@@ -1,0 +1,34 @@
+/* Figma `LeadPhotosField` (462:772) : 8 px entre le libellé, les vignettes, « Add photo », la
+   mention et l'erreur. */
+.leadPhotosField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  align-items: flex-start;
+  width: 100%;
+}
+
+.label {
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  line-height: normal;
+}
+
+.photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  width: 100%;
+}
+
+.photos:empty {
+  display: none;
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  line-height: normal;
+}

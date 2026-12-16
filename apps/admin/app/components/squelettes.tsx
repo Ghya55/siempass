@@ -1,5 +1,8 @@
 import type { CSSProperties, FC } from "react";
 import { AdminListPage, AdminScreen } from "./admin-screen";
+import { CHEMIN_LEADS, cheminDuLead } from "../lib/chemins";
+import { MobileHeader } from "./mobile-header";
+import { MobileScreen } from "./mobile-screen";
 import { PageHeader } from "./page-header";
 import { TableCard } from "./table-card";
 import styles from "./squelettes.module.css";
@@ -69,6 +72,52 @@ export const EditorPageSkeleton: FC = () => {
   );
 };
 
+export type MobileScreenSkeletonProps =
+  | { kind: "list"; title: string }
+  | { kind: "inner"; title: string; backHref: string };
+
+/** Un écran mobile en chargement (Leads) : le vrai en-tête, puis des lignes grises. */
+export const MobileScreenSkeleton: FC<MobileScreenSkeletonProps> = (props) => {
+  const header =
+    props.kind === "list" ? (
+      <MobileHeader kind="list" title={props.title} />
+    ) : (
+      <MobileHeader back={{ href: props.backHref, label: "Back" }} kind="inner" title={props.title} />
+    );
+
+  return (
+    <AdminScreen>
+      <MobileScreen header={header} isBusy>
+        {Array.from({ length: 6 }, (_, ligne) => (
+          <div aria-hidden="true" className={styles.ligneMobile} key={ligne}>
+            <span className={styles.rond} />
+            <span className={styles.barre} style={largeur(ligne, 2)} />
+          </div>
+        ))}
+      </MobileScreen>
+    </AdminScreen>
+  );
+};
+
+/* L'écran Leads qui se trouve à ce chemin, `null` hors de Leads. Mêmes titres que les écrans
+   (LEAD-30). */
+function squeletteDeLeads(chemin: string): MobileScreenSkeletonProps | null {
+  const [, racine, segment, sousPage] = chemin.split("/");
+  if (racine !== "leads") {
+    return null;
+  }
+  if (segment === undefined || segment === "") {
+    return { kind: "list", title: "Leads" };
+  }
+  if (segment === "new") {
+    return { kind: "inner", title: "New lead", backHref: CHEMIN_LEADS };
+  }
+
+  return sousPage === "edit"
+    ? { kind: "inner", title: "Edit lead", backHref: cheminDuLead(segment) }
+    : { kind: "inner", title: "Lead", backHref: CHEMIN_LEADS };
+}
+
 /* Les titres des pages de liste, par chemin : la coque s'en sert pour le squelette d'une page qui
    n'est pas encore arrivée. L'ordre et les libellés sont ceux de la barre latérale. */
 const TITRES_DES_LISTES: Readonly<Record<string, string>> = {
@@ -84,6 +133,10 @@ const TITRES_DES_LISTES: Readonly<Record<string, string>> = {
 
 /** Le squelette de l'écran qui se trouve à ce chemin. */
 export const RouteSkeleton: FC<{ chemin: string }> = ({ chemin }) => {
+  const leads = squeletteDeLeads(chemin);
+  if (leads !== null) {
+    return <MobileScreenSkeleton {...leads} />;
+  }
   const titre = TITRES_DES_LISTES[chemin];
 
   return titre === undefined ? <EditorPageSkeleton /> : <ListPageSkeleton title={titre} />;

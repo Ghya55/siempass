@@ -1,0 +1,15 @@
+/* Figma `LeadTitle` (503:3324) : 24 px, demi-gras, interligne de 30 px. */
+.leadTitle {
+  display: -webkit-box;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 30px;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}

@@ -1,0 +1,29 @@
+/* Corps des écrans Leads mobiles. */
+
+/* `body` du formulaire (466:484) : 16 px de marge, 18 px entre les champs. */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: stretch;
+  width: 100%;
+  padding: var(--space-md);
+}
+
+/* `body` de la fiche (467:1043) : 16 px, 24 px en bas, 18 px entre les éléments. Les boutons
+   d'action prennent toute la largeur. */
+.fiche {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: stretch;
+  width: 100%;
+  padding: var(--space-md) var(--space-md) var(--space-lg);
+}
+
+/* `photos` (467:1055) : vignettes de 104 px, 8 px entre elles, à la ligne. */
+.photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}

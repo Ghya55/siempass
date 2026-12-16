@@ -90,3 +90,28 @@
   /* L'en-tête de tableau est collé en haut : un élément qui prend le focus ne s'y cache pas. */
   scroll-padding-top: var(--space-2xl);
 }
+
+/* Écran mobile à part entière (Leads, specs/leads.md bloc 2), comme le scanner : sous le point de
+   rupture mobile du back-office (767 px), un écran qui porte `data-ecran-mobile` (`MobileScreen`)
+   occupe tout le téléphone. La barre latérale, l'en-tête et la lueur de la coque s'effacent, le
+   contenu perd son coin arrondi et l'ombre de la coque. Les autres écrans ne portent pas
+   l'attribut : ils restent ceux du bureau, à toutes les largeurs. */
+@media (max-width: 767px) {
+  .coquille:has([data-ecran-mobile]) {
+    background: var(--surface-page);
+  }
+
+  .coquille:has([data-ecran-mobile]) > :not(.colonne),
+  .coquille:has([data-ecran-mobile]) .colonne > :not(.contenu) {
+    display: none;
+  }
+
+  .coquille:has([data-ecran-mobile]) .contenu {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .coquille:has([data-ecran-mobile]) .contenu::after {
+    content: none;
+  }
+}

@@ -1,0 +1,18 @@
+/* Figma `LeadByline` (462:773) : 6 px × 8 px entre le texte et la pastille, qui passe à la ligne
+   si la place manque. */
+.leadByline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px var(--space-xs);
+  align-items: center;
+  width: 100%;
+  min-height: 24px;
+}
+
+.text {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  line-height: normal;
+  overflow-wrap: anywhere;
+}

@@ -78,11 +78,41 @@ const lieu = (n) => ({
   etat: "brouillon",
   premiere_publication: null,
 });
+/* Leads (specs/leads.md) : deux leads du compte de test, privé et partagé, et un lead partagé d'un
+   autre compte, sans profil (l'auteur s'affiche alors en repli). Du plus récent au plus ancien :
+   le faux Supabase ne trie pas. */
+const AUTRE_COMPTE = "00000000-0000-4000-8000-000000000002";
+const lead = (n, champs) => ({
+  id: `30000000-0000-4000-8000-00000000000${n}`,
+  created_at: `2026-12-1${n}T08:00:00Z`,
+  modifie_le: `2026-12-1${n}T08:00:00Z`,
+  auteur_id: COMPTE.id,
+  nom: `Lead de test ${n}`,
+  type: "venue",
+  lien_maps: null,
+  notes: null,
+  photos: [],
+  partage: false,
+  ...champs,
+});
+const LEADS = [
+  lead(3, {
+    nom: "Mango Bar",
+    lien_maps: "https://maps.app.goo.gl/test",
+    notes: "Owner Dara, back room for 40 people.",
+    /* Storage n'est pas simulé : les adresses signées ne viennent pas, les vignettes se replient. */
+    photos: ["30000000-0000-4000-8000-000000000003/menu.jpg", "30000000-0000-4000-8000-000000000003/salle.jpg"],
+  }),
+  lead(2, { nom: "Kandal Rooftop", partage: true, type: "person" }),
+  lead(1, { nom: "Riverside Jazz Café", partage: true, type: "other", auteur_id: AUTRE_COMPTE }),
+];
+
 /* Une table absente d'ici se lit vide : l'écran affiche son état vide, ce qui suffit aux tests. */
 const TABLES = {
   profiles: [{ id: COMPTE.id, prenom: "Test" }],
   partners: [partenaire(1), partenaire(2)],
   venues: [lieu(1), lieu(2)],
+  leads: LEADS,
 };
 
 let delai = 0;

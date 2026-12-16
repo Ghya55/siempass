@@ -1,0 +1,97 @@
+/* Figma `LeadListItem` (503:3073) : 64 px de haut, 12 px × 16 px de marge, 12 px entre le rond
+   et le texte. */
+.leadListItem {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-sm);
+  align-items: center;
+  width: 100%;
+  height: 64px;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+  transition-property: background-color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* FIGMA-MANQUANT: ni survol, ni appui, ni focus dessinés sur la ligne. Ceux des lignes de
+   tableau du back-office : `surface/hover`, et l'anneau `focus/ring` au clavier. */
+.leadListItem:hover,
+.leadListItem:active {
+  background: var(--surface-hover);
+}
+
+.leadListItem:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--focus-ring);
+}
+
+/* `avatar` (503:3062, 503:3066) : rond de 40 px. */
+.avatarPrivate,
+.avatarShared {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+}
+
+.avatarPrivate {
+  background: var(--status-neutral-bg);
+  color: var(--text-muted);
+}
+
+.avatarShared {
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.horsEcran {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.body {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-width: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.name,
+.type {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.name {
+  color: var(--text-primary);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+}
+
+.type {
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leadListItem {
+    transition: none;
+  }
+}

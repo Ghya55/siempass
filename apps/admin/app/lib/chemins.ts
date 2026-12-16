@@ -17,3 +17,15 @@ export function cheminVenuesDuPartenaire(partenaireId: string): string {
 export function cheminEditeurDuLieu(lieuId: string): string {
   return `${CHEMIN_VENUES}/${encodeURIComponent(lieuId)}/edit`;
 }
+
+/** Leads (specs/leads.md) : la liste, la création, la fiche d'un lead et sa modification. */
+export const CHEMIN_LEADS = "/leads" as const;
+export const CHEMIN_NOUVEAU_LEAD = "/leads/new" as const;
+
+export function cheminDuLead(leadId: string): string {
+  return `${CHEMIN_LEADS}/${encodeURIComponent(leadId)}`;
+}
+
+export function cheminModificationDuLead(leadId: string): string {
+  return `${cheminDuLead(leadId)}/edit`;
+}

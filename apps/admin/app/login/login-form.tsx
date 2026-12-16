@@ -49,6 +49,7 @@ export const LoginForm: FC = () => {
       <Field
         autoComplete="username"
         erreur={null}
+        inputMode="email"
         isOptional={false}
         kind="text"
         label="Email"

@@ -1,0 +1,25 @@
+/* Figma `VisibilityBadge` (461:569) : pastille de 24 px, icône de 14 px, texte de 12 px. */
+.private,
+.shared {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 6px;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px 0 var(--space-xs);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.private {
+  background: var(--status-neutral-bg);
+  color: var(--status-neutral-text);
+}
+
+.shared {
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+}

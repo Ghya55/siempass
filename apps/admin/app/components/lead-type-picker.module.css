@@ -1,0 +1,103 @@
+/* Figma `LeadTypePicker` (461:622) : libellé de 13 px, trois choix de 44 px à parts égales,
+   8 px entre eux. */
+.leadTypePicker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.label {
+  padding: 0;
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  line-height: normal;
+}
+
+/* `legend` n'est pas un enfant flex : l'écart sous le libellé est porté par les choix. */
+.options {
+  display: flex;
+  gap: var(--space-xs);
+  width: 100%;
+  margin-top: 6px;
+}
+
+.option,
+.optionSelected {
+  position: relative;
+  display: flex;
+  flex: 1 0 0;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 44px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  line-height: normal;
+  white-space: nowrap;
+  cursor: pointer;
+  transition-property: background-color, border-color, color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Non choisi (461:588) : surface relevée, bordure forte. */
+.option {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.option .icon {
+  color: var(--text-muted);
+}
+
+/* Choisi (461:584) : fond accent pâle, bordure de 1,5 px `accent/bg`, texte et icône accent. */
+.optionSelected {
+  border: 1.5px solid var(--accent-bg);
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.option:active {
+  scale: 0.96;
+}
+
+/* FIGMA-MANQUANT: ni survol ni focus dessinés ; ceux du bouton secondaire (`accent/subtle`,
+   anneau `focus/ring` et halo). */
+.option:hover {
+  background: var(--accent-subtle);
+}
+
+.option:has(:focus-visible),
+.optionSelected:has(:focus-visible) {
+  box-shadow: 0 0 0 3px var(--focus-halo);
+  border-color: var(--focus-ring);
+}
+
+.radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option,
+  .optionSelected {
+    transition: none;
+  }
+}
