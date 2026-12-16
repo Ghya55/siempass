@@ -19,6 +19,8 @@ export type LigneDeLead = {
   readonly lead: Lead;
   /** Prénom de l'auteur, à défaut son e-mail, à défaut `null` (LEAD-9). */
   readonly auteur: string | null;
+  /** Le compte connecté a créé ce lead : actions du panneau au bureau (LEAD-6). */
+  readonly estAuteur: boolean;
 };
 
 export type ListeDesLeads = { readonly statut: "ok"; readonly lignes: LigneDeLead[] } | { readonly statut: "erreur" };
@@ -78,7 +80,11 @@ export async function lireLesLeads(): Promise<ListeDesLeads> {
 
   return {
     statut: "ok",
-    lignes: leads.data.map((lead) => ({ lead, auteur: auteurDu(lead, prenoms, connecte) })),
+    lignes: leads.data.map((lead) => ({
+      lead,
+      auteur: auteurDu(lead, prenoms, connecte),
+      estAuteur: connecte !== null && connecte.id === lead.auteur_id,
+    })),
   };
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FC } from "react";
+import { useCallback, useId, useState, type FC } from "react";
 import { useRouter } from "next/navigation";
 import { ExternalLink, Lock, Pencil, Trash, Users } from "lucide-react";
 import { AdminScreen } from "@/app/components/admin-screen";
@@ -18,9 +18,11 @@ import { MobileScreen } from "@/app/components/mobile-screen";
 import { PhotoViewer } from "@/app/components/photo-viewer";
 import { CHEMIN_LEADS, cheminModificationDuLead } from "@/app/lib/chemins";
 import { formatJourCourtInstant } from "@/app/lib/dates";
-import { changerLaVisibilite, supprimerLeLead, type ResultatDuLead } from "./enregistrer-le-lead";
+import { changerLaVisibilite, supprimerLeLead } from "./enregistrer-le-lead";
 import { AUTEUR_INCONNU, LIBELLE_DU_TYPE } from "./lead";
 import type { FicheDuLead } from "./leads-serveur";
+import { useActionDuLead } from "./use-action-du-lead";
+import { usePanneauAuBureau } from "./use-panneau-au-bureau";
 import styles from "./leads.module.css";
 
 export type LeadDetailScreenProps = {
@@ -40,28 +42,13 @@ export const LeadDetailScreen: FC<LeadDetailScreenProps> = ({ fiche }) => {
   const naviguer = useNaviguer();
   const { annoncer } = useCoque();
   const idDuTitre = useId();
-  const [enCours, setEnCours] = useState(false);
-  const [alerte, setAlerte] = useState<string | null>(null);
   const [suppressionDemandee, setSuppressionDemandee] = useState(false);
   const [photoOuverte, setPhotoOuverte] = useState<number | null>(null);
-
-  /* Toute action suit le même chemin. LEAD-20, LEAD-21 : un lead devenu invisible ferme la fiche
-     sur la liste, sans message. */
-  const agir = async (action: () => Promise<ResultatDuLead>, apres: () => void): Promise<void> => {
-    setEnCours(true);
-    setAlerte(null);
-    const resultat = await action();
-    if (resultat.statut === "inaccessible") {
-      naviguer(CHEMIN_LEADS);
-      return;
-    }
-    setEnCours(false);
-    if (resultat.statut === "echec") {
-      setAlerte(resultat.message);
-      return;
-    }
-    apres();
-  };
+  const retourALaListe = useCallback(() => {
+    naviguer(CHEMIN_LEADS);
+  }, [naviguer]);
+  const { enCours, alerte, agir } = useActionDuLead(retourALaListe);
+  usePanneauAuBureau(lead.id);
 
   const changerVisibilite = (partage: boolean): void => {
     void agir(

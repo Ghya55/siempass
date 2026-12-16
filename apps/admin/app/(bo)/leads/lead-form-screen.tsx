@@ -7,20 +7,17 @@ import { Button } from "@/app/components/button";
 import { useCoque, type DemanderSortie } from "@/app/components/coque-contexte";
 import { Dialog } from "@/app/components/dialog";
 import { DialogOverlay } from "@/app/components/dialog-overlay";
-import { Field } from "@/app/components/field";
 import { FormAlert } from "@/app/components/form-alert";
-import { LeadPhotoThumb } from "@/app/components/lead-photo-thumb";
-import { LeadPhotosField } from "@/app/components/lead-photos-field";
-import { LeadTypePicker } from "@/app/components/lead-type-picker";
 import { MobileActionBar } from "@/app/components/mobile-action-bar";
 import { MobileHeader } from "@/app/components/mobile-header";
 import { MobileScreen } from "@/app/components/mobile-screen";
-import { CHEMIN_LEADS, cheminDuLead } from "@/app/lib/chemins";
+import { CHEMIN_LEADS, cheminDuLead, PANNEAU_NOUVEAU_LEAD } from "@/app/lib/chemins";
 import { useLeaveGuard } from "../venues/[id]/edit/use-leave-guard";
-import { PHOTOS_PAR_LEAD, TEXTES } from "./lead";
+import { ChampsDuLead } from "./champs-du-lead";
 import type { FicheDuLead } from "./leads-serveur";
 import { useFormulaireDuLead, VALEURS_D_UN_NOUVEAU_LEAD, valeursDuLead } from "./use-formulaire-du-lead";
-import { usePhotosDuLead, type PhotoDuFormulaire } from "./use-photos-du-lead";
+import { usePanneauAuBureau } from "./use-panneau-au-bureau";
+import { usePhotosDuLead } from "./use-photos-du-lead";
 import styles from "./leads.module.css";
 
 export type LeadFormScreenProps =
@@ -50,6 +47,9 @@ export const LeadFormScreen: FC<LeadFormScreenProps> = (props) => {
   const formulaire = useFormulaireDuLead({ leadId, mode: props.mode, initiales, photos });
   const sortie = useLeaveGuard(formulaire.estModifie && !formulaire.enCours);
   const [supprime, setSupprime] = useState(false);
+  /* Au bureau, la création s'ouvre dans le panneau, avec son propre identifiant : celui tiré ici
+     pour le téléphone n'a servi à rien. */
+  usePanneauAuBureau(props.mode === "creation" ? PANNEAU_NOUVEAU_LEAD : leadId);
 
   /* Une sortie par la barre latérale (au-dessus du point de rupture) demande aussi. Fonction
      stable : `AdminScreen` la confie à la coque, dont cet écran lit le contexte ; une nouvelle
@@ -146,69 +146,12 @@ export const LeadFormScreen: FC<LeadFormScreenProps> = (props) => {
           }}
         >
           {formulaire.alerte !== null && <FormAlert message={formulaire.alerte} />}
-          <Field
-            autoFocus={props.mode === "creation"}
-            erreur={formulaire.erreurs.nom}
-            isOptional={false}
-            kind="text"
-            label="Name"
-            name={`${idDuChamp}-name`}
-            onChange={(nom) => {
-              formulaire.changer("nom", nom);
-            }}
-            value={formulaire.valeurs.nom}
+          <ChampsDuLead
+            formulaire={formulaire}
+            idDuChamp={idDuChamp}
+            nomAuFocus={props.mode === "creation"}
+            photos={photos}
           />
-          <LeadTypePicker
-            name={`${idDuChamp}-type`}
-            onChange={(type) => {
-              formulaire.changer("type", type);
-            }}
-            selected={formulaire.valeurs.type}
-          />
-          <Field
-            erreur={formulaire.erreurs.lienMaps}
-            inputMode="url"
-            isOptional={false}
-            kind="text"
-            label="Google Maps link"
-            name={`${idDuChamp}-maps`}
-            onChange={(lien) => {
-              formulaire.changer("lienMaps", lien);
-            }}
-            placeholder="Paste a link"
-            value={formulaire.valeurs.lienMaps}
-          />
-          <Field
-            erreur={null}
-            isOptional={false}
-            kind="multiline"
-            label="Notes"
-            name={`${idDuChamp}-notes`}
-            onChange={(notes) => {
-              formulaire.changer("notes", notes);
-            }}
-            value={formulaire.valeurs.notes}
-          />
-          <LeadPhotosField
-            canAdd={photos.photos.length < PHOTOS_PAR_LEAD}
-            error={photos.tropDePhotos ? TEXTES.tropDePhotos : null}
-            hint="Up to 5 photos"
-            onAdd={photos.ajouter}
-          >
-            {photos.photos.map((photo, rang) => (
-              <VignetteDuFormulaire
-                key={photo.cle}
-                onRemove={() => {
-                  photos.retirer(photo.cle);
-                }}
-                onRetry={() => {
-                  photos.reessayer(photo.cle);
-                }}
-                photo={photo}
-                rang={rang}
-              />
-            ))}
-          </LeadPhotosField>
         </form>
       </MobileScreen>
       <DialogOverlay isOpen={sortie.isAsking} labelledBy={`${idDuChamp}-discard`} onDismiss={sortie.cancelLeave}>
@@ -224,29 +167,3 @@ export const LeadFormScreen: FC<LeadFormScreenProps> = (props) => {
     </AdminScreen>
   );
 };
-
-type VignetteDuFormulaireProps = {
-  photo: PhotoDuFormulaire;
-  rang: number;
-  onRemove: () => void;
-  onRetry: () => void;
-};
-
-const VignetteDuFormulaire: FC<VignetteDuFormulaireProps> = ({ photo, rang, onRemove, onRetry }) => {
-  const remove = { label: `Remove photo ${rang + 1}`, onRemove };
-
-  switch (photo.etat) {
-    case "prete":
-      return <LeadPhotoThumb alt={`Photo ${rang + 1}`} remove={remove} src={photo.apercu} state="filled" />;
-    case "envoi":
-      return <LeadPhotoThumb remove={remove} state="uploading" />;
-    case "echec":
-      return <LeadPhotoThumb onRetry={onRetry} remove={remove} state="uploadFailed" />;
-    default:
-      return assertNever(photo);
-  }
-};
-
-function assertNever(valeur: never): never {
-  throw new Error(`Cas non traité : ${JSON.stringify(valeur)}`);
-}

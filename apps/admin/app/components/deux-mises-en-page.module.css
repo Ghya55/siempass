@@ -1,0 +1,21 @@
+/* Les deux conteneurs s'effacent de la mise en page (`display: contents`) : leurs enfants se
+   placent comme s'ils étaient directement dans la coque. Point de rupture mobile du back-office :
+   767 px, comme `admin-shell.module.css` et `mobile-screen.module.css`. */
+.bureau,
+.telephone {
+  display: contents;
+}
+
+.telephone {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .bureau {
+    display: none;
+  }
+
+  .telephone {
+    display: contents;
+  }
+}

@@ -29,3 +29,15 @@ export function cheminDuLead(leadId: string): string {
 export function cheminModificationDuLead(leadId: string): string {
   return `${cheminDuLead(leadId)}/edit`;
 }
+
+/**
+ * Leads au bureau (bloc 5) : la page `/leads` ouverte sur le panneau d'un lead, ou sur la
+ * création. Sert aux adresses du téléphone (`/leads/new`, `/leads/<id>`, `/leads/<id>/edit`)
+ * ouvertes sur un grand écran, qui y renvoient.
+ */
+export const PARAMETRE_LEAD = "lead" as const;
+export const PANNEAU_NOUVEAU_LEAD = "new" as const;
+
+export function cheminDuPanneauDuLead(leadId: string): string {
+  return `${CHEMIN_LEADS}?${new URLSearchParams({ [PARAMETRE_LEAD]: leadId }).toString()}`;
+}

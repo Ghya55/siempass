@@ -3,9 +3,9 @@
 import { usePathname, useRouter } from "next/navigation";
 import { Suspense, useState, type FC, type MouseEvent, type ReactNode } from "react";
 import { DocumentationTree } from "@/app/(bo)/documentation/documentation-tree";
-import { CHEMIN_CONNEXION } from "@/app/lib/chemins";
+import { CHEMIN_CONNEXION, CHEMIN_LEADS } from "@/app/lib/chemins";
 import { seDeconnecter } from "@/app/login/actions";
-import { Calendar, LogOut, MapPin, Mic, Receipt, Store, Ticket, type LucideIcon } from "lucide-react";
+import { Calendar, Lightbulb, LogOut, MapPin, Mic, Receipt, Store, Ticket, type LucideIcon } from "lucide-react";
 import { useCoque, useNaviguer } from "./coque-contexte";
 import { NavItem } from "./nav-item";
 import styles from "./admin-sidebar.module.css";
@@ -17,7 +17,9 @@ type Entree = {
 };
 
 /* Les écrans du back-office, dans l'ordre de la barre du Figma (`AdminSidebar`, 287:721 ; CAT-1).
-   « Passes » est le catalogue, « Sales » la liste des passes vendus (PASS-22). */
+   « Passes » est le catalogue, « Sales » la liste des passes vendus (PASS-22). « Leads »
+   (active=Leads, 464:801) vient juste avant « Collaborators », qui n'est pas encore codé : il est
+   donc le dernier. */
 const ENTREES: readonly Entree[] = [
   { chemin: "/partners", libelle: "Partners", icone: Store },
   { chemin: "/venues", libelle: "Venues", icone: MapPin },
@@ -25,6 +27,7 @@ const ENTREES: readonly Entree[] = [
   { chemin: "/passes", libelle: "Passes", icone: Ticket },
   { chemin: "/sales", libelle: "Sales", icone: Receipt },
   { chemin: "/artists", libelle: "Artists", icone: Mic },
+  { chemin: CHEMIN_LEADS, libelle: "Leads", icone: Lightbulb },
 ];
 
 export type AdminSidebarProps = {
@@ -63,7 +66,7 @@ export const AdminSidebar: FC<AdminSidebarProps> = ({ compte }) => {
       <Suspense fallback={<Entrees chemin={null} />}>
         <EntreesDeLAdresse />
       </Suspense>
-      {/* DOC-3, DOC-24 : les six entrées ci-dessus ne bougent pas ; Documentation s'ajoute dessous. */}
+      {/* DOC-3, DOC-24 : les entrées ci-dessus ne bougent pas ; Documentation s'ajoute dessous. */}
       {/* L'arbre lit l'adresse et se charge dans le navigateur : hors de la coque préchargée. */}
       <Suspense fallback={null}>
         <DocumentationTree demanderSortie={demanderSortie} />
@@ -100,7 +103,7 @@ const EntreesDeLAdresse: FC = () => {
   return <Entrees chemin={cheminVise ?? cheminAffiche} />;
 };
 
-/* Les six écrans. `chemin` nul : aucune entrée active (coque préchargée d'une route à paramètre). */
+/* Les écrans. `chemin` nul : aucune entrée active (coque préchargée d'une route à paramètre). */
 const Entrees: FC<{ chemin: string | null }> = ({ chemin }) => {
   const { demanderSortie, annoncer } = useCoque();
   const naviguer = useNaviguer();
