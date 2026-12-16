@@ -171,7 +171,8 @@ export const LeadDetailScreen: FC<LeadDetailScreenProps> = ({ fiche }) => {
           )}
           {estAuteur && (
             /* FIGMA-MANQUANT: pas de ton « danger » dans `Button` (284:482) ; « Delete » est
-               dessiné en secondaire (467:1091), et en principal dans la boîte (467:1235). */
+               dessiné en secondaire (467:1091), gardé tel quel ici ; dans la boîte de confirmation
+               (467:1235, dessiné en principal) il prend le ton « danger » codé hors Figma. */
             <Button
               disabled={enCours}
               icon={<Trash aria-hidden="true" size={16} />}
@@ -194,7 +195,7 @@ export const LeadDetailScreen: FC<LeadDetailScreenProps> = ({ fiche }) => {
         <Dialog
           description="Its notes and photos will be deleted. This can't be undone."
           onSubmit={supprimer}
-          primaryAction={<Button label="Delete" tone="primary" type="submit" />}
+          primaryAction={<Button label="Delete" tone="danger" type="submit" />}
           secondaryAction={
             <Button
               label="Cancel"

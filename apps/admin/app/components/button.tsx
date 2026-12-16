@@ -3,7 +3,10 @@
 import type { FC, MouseEventHandler, ReactNode } from "react";
 import styles from "./button.module.css";
 
-export type ToneBouton = "primary" | "secondary";
+/* « danger » : la confirmation d'une action définitive (« Delete »).
+   FIGMA-MANQUANT: `Button` (284:482) n'a pas de variante tone=danger ; ton posé à la demande de
+   Ghya (16/12) avec les variables `status/danger` existantes, à dessiner dans le composant. */
+export type ToneBouton = "primary" | "secondary" | "danger";
 
 /* « md » : 36 px, les actions d'une page. « sm » : 30 px, l'action d'une ligne de tableau.
    « lg » : 48 px, l'action d'une barre mobile (`MobileActionBar`, 463:727).
@@ -31,6 +34,7 @@ export type ButtonProps = {
 const CLASSE_TON: Record<ToneBouton, string | undefined> = {
   primary: styles.primary,
   secondary: styles.secondary,
+  danger: styles.danger,
 };
 
 const CLASSE_TAILLE: Record<TailleBouton, string | undefined> = {
