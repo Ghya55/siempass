@@ -1,9 +1,12 @@
 import type { CSSProperties, FC } from "react";
 import { AdminListPage, AdminScreen } from "./admin-screen";
+import { Button } from "./button";
+import { DeuxMisesEnPage } from "./deux-mises-en-page";
 import { CHEMIN_LEADS, cheminDuLead } from "../lib/chemins";
 import { MobileHeader } from "./mobile-header";
 import { MobileScreen } from "./mobile-screen";
 import { PageHeader } from "./page-header";
+import { SidePanel } from "./side-panel";
 import { TableCard } from "./table-card";
 import styles from "./squelettes.module.css";
 
@@ -27,34 +30,41 @@ export type ListPageSkeletonProps = {
 export const ListPageSkeleton: FC<ListPageSkeletonProps> = ({ title }) => {
   return (
     <AdminScreen>
-      <AdminListPage
-        entete={
-          <div aria-busy="true">
-            <PageHeader subtitle={null} title={title} />
-            <span aria-hidden="true" className={`${styles.barre} ${styles.sousTitre}`} />
-          </div>
-        }
-      >
-        <TableCard>
-          <div aria-hidden="true" className={`${styles.ligne} ${styles.enTete}`}>
+      <ListPageSkeletonContent title={title} />
+    </AdminScreen>
+  );
+};
+
+/* Le contenu d'une page de liste en chargement, sans l'écran qui la pose dans la coque. */
+const ListPageSkeletonContent: FC<ListPageSkeletonProps> = ({ title }) => {
+  return (
+    <AdminListPage
+      entete={
+        <div aria-busy="true">
+          <PageHeader subtitle={null} title={title} />
+          <span aria-hidden="true" className={`${styles.barre} ${styles.sousTitre}`} />
+        </div>
+      }
+    >
+      <TableCard>
+        <div aria-hidden="true" className={`${styles.ligne} ${styles.enTete}`}>
+          {Array.from({ length: COLONNES }, (_, colonne) => (
+            <span className={styles.cellule} key={colonne}>
+              <span className={styles.barre} style={{ width: "40%" }} />
+            </span>
+          ))}
+        </div>
+        {Array.from({ length: 8 }, (_, ligne) => (
+          <div aria-hidden="true" className={styles.ligne} key={ligne}>
             {Array.from({ length: COLONNES }, (_, colonne) => (
               <span className={styles.cellule} key={colonne}>
-                <span className={styles.barre} style={{ width: "40%" }} />
+                <span className={styles.barre} style={largeur(ligne, colonne)} />
               </span>
             ))}
           </div>
-          {Array.from({ length: 8 }, (_, ligne) => (
-            <div aria-hidden="true" className={styles.ligne} key={ligne}>
-              {Array.from({ length: COLONNES }, (_, colonne) => (
-                <span className={styles.cellule} key={colonne}>
-                  <span className={styles.barre} style={largeur(ligne, colonne)} />
-                </span>
-              ))}
-            </div>
-          ))}
-        </TableCard>
-      </AdminListPage>
-    </AdminScreen>
+        ))}
+      </TableCard>
+    </AdminListPage>
   );
 };
 
@@ -78,6 +88,14 @@ export type MobileScreenSkeletonProps =
 
 /** Un écran mobile en chargement (Leads) : le vrai en-tête, puis des lignes grises. */
 export const MobileScreenSkeleton: FC<MobileScreenSkeletonProps> = (props) => {
+  return (
+    <AdminScreen>
+      <MobileScreenSkeletonContent {...props} />
+    </AdminScreen>
+  );
+};
+
+const MobileScreenSkeletonContent: FC<MobileScreenSkeletonProps> = (props) => {
   const header =
     props.kind === "list" ? (
       <MobileHeader kind="list" title={props.title} />
@@ -86,28 +104,61 @@ export const MobileScreenSkeleton: FC<MobileScreenSkeletonProps> = (props) => {
     );
 
   return (
+    <MobileScreen header={header} isBusy>
+      {Array.from({ length: 6 }, (_, ligne) => (
+        <div aria-hidden="true" className={styles.ligneMobile} key={ligne}>
+          <span className={styles.rond} />
+          <span className={styles.barre} style={largeur(ligne, 2)} />
+        </div>
+      ))}
+    </MobileScreen>
+  );
+};
+
+/** La page Leads en chargement (blocs 2 et 5) : le tableau au bureau, la liste au téléphone. */
+export const LeadsPageSkeleton: FC = () => {
+  return (
     <AdminScreen>
-      <MobileScreen header={header} isBusy>
-        {Array.from({ length: 6 }, (_, ligne) => (
-          <div aria-hidden="true" className={styles.ligneMobile} key={ligne}>
-            <span className={styles.rond} />
-            <span className={styles.barre} style={largeur(ligne, 2)} />
-          </div>
-        ))}
-      </MobileScreen>
+      <DeuxMisesEnPage
+        bureau={<ListPageSkeletonContent title="Leads" />}
+        telephone={<MobileScreenSkeletonContent kind="list" title="Leads" />}
+      />
     </AdminScreen>
   );
 };
 
-/* L'écran Leads qui se trouve à ce chemin, `null` hors de Leads. Mêmes titres que les écrans
-   (LEAD-30). */
+export type SidePanelSkeletonProps = {
+  /** Le titre déjà connu (le nom du lead, lu dans le tableau). */
+  title: string;
+  onClose: () => void;
+};
+
+/** Un panneau de droite dont la fiche arrive : son titre, puis des champs gris. */
+export const SidePanelSkeleton: FC<SidePanelSkeletonProps> = ({ title, onClose }) => {
+  return (
+    <SidePanel
+      closeLabel="Close"
+      onClose={onClose}
+      onSubmit={() => undefined}
+      primaryAction={<Button disabled label="Save" tone="primary" type="submit" />}
+      title={title}
+    >
+      {Array.from({ length: 4 }, (_, champ) => (
+        <div aria-busy="true" className={styles.champ} key={champ}>
+          <span aria-hidden="true" className={styles.barre} style={{ width: "30%" }} />
+          <span aria-hidden="true" className={`${styles.barre} ${styles.saisie}`} />
+        </div>
+      ))}
+    </SidePanel>
+  );
+};
+
+/* L'écran Leads du téléphone qui se trouve à ce chemin, `null` hors de ces écrans (la page
+   `/leads` elle-même a son squelette à deux mises en page). Mêmes titres que les écrans (LEAD-30). */
 function squeletteDeLeads(chemin: string): MobileScreenSkeletonProps | null {
   const [, racine, segment, sousPage] = chemin.split("/");
-  if (racine !== "leads") {
+  if (racine !== "leads" || segment === undefined || segment === "") {
     return null;
-  }
-  if (segment === undefined || segment === "") {
-    return { kind: "list", title: "Leads" };
   }
   if (segment === "new") {
     return { kind: "inner", title: "New lead", backHref: CHEMIN_LEADS };
@@ -133,6 +184,9 @@ const TITRES_DES_LISTES: Readonly<Record<string, string>> = {
 
 /** Le squelette de l'écran qui se trouve à ce chemin. */
 export const RouteSkeleton: FC<{ chemin: string }> = ({ chemin }) => {
+  if (chemin === CHEMIN_LEADS) {
+    return <LeadsPageSkeleton />;
+  }
   const leads = squeletteDeLeads(chemin);
   if (leads !== null) {
     return <MobileScreenSkeleton {...leads} />;
