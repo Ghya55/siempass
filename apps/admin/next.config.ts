@@ -16,6 +16,15 @@ const nextConfig: NextConfig = {
     "@siempass/site-header",
     "@siempass/tokens",
   ],
+  // Leads (specs/leads.md, LEAD-30) : les anciennes adresses des écrans mobiles ouvrent la page,
+  // fiche ouverte (bottom sheet au téléphone, panneau au bureau). `/leads/new` donne `?lead=new`,
+  // la création. La modification s'ouvre en lecture : « Edit » est à un toucher.
+  async redirects() {
+    return [
+      { source: "/leads/:id/edit", destination: "/leads?lead=:id", permanent: false },
+      { source: "/leads/:id", destination: "/leads?lead=:id", permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -1,7 +1,7 @@
 /* Thème du back-office — collection Figma « Thème · Back-office » (fichier rmCEVKTs8zzTMOuSQFnXno),
    modes « clair » et « sombre ». Nom CSS = nom Figma (« / » -> « - »).
-   Les 53 variables de la collection, relues dans Figma mode par mode (51 le 28/11, `radius/check`
-   et `overlay/scrim` le 29/11) ; elles se remplacent en bloc à la prochaine livraison d'Alex,
+   Les 54 variables de la collection, relues dans Figma mode par mode (51 le 28/11, `radius/check`
+   et `overlay/scrim` le 29/11, `overlay/scrim-sheet` le 18/12) ; elles se remplacent en bloc à la prochaine livraison d'Alex,
    jamais à la main.
 
    Pourquoi un fichier à part, et une portée : `radius/control` (999) et `radius/card` existent
@@ -72,6 +72,7 @@
   --shadow-accent: #5843dd4d;
 
   --overlay-scrim: #1e173573;
+  --overlay-scrim-sheet: #1e173573;
 
   --radius-check: 6px;
   --radius-item: 12px;
@@ -134,4 +135,5 @@
   --shadow-accent: #00000073;
 
   --overlay-scrim: #00000099;
+  --overlay-scrim-sheet: #00000059;
 }

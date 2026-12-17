@@ -7,7 +7,7 @@ import styles from "./mobile-screen.module.css";
 export type MobileScreenProps = {
   /** Un `MobileHeader`. */
   header: ReactNode;
-  /** Un `MobileActionBar`, ou rien (la fiche d'un lead n'en a pas). */
+  /** Un `MobileActionBar`, ou rien. */
   actionBar?: ReactNode;
   /** Le corps, seule zone qui défile. */
   children: ReactNode;

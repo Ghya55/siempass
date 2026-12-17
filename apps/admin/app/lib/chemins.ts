@@ -18,22 +18,13 @@ export function cheminEditeurDuLieu(lieuId: string): string {
   return `${CHEMIN_VENUES}/${encodeURIComponent(lieuId)}/edit`;
 }
 
-/** Leads (specs/leads.md) : la liste, la création, la fiche d'un lead et sa modification. */
+/** Leads (specs/leads.md). */
 export const CHEMIN_LEADS = "/leads" as const;
-export const CHEMIN_NOUVEAU_LEAD = "/leads/new" as const;
-
-export function cheminDuLead(leadId: string): string {
-  return `${CHEMIN_LEADS}/${encodeURIComponent(leadId)}`;
-}
-
-export function cheminModificationDuLead(leadId: string): string {
-  return `${cheminDuLead(leadId)}/edit`;
-}
 
 /**
- * Leads au bureau (bloc 5) : la page `/leads` ouverte sur le panneau d'un lead, ou sur la
- * création. Sert aux adresses du téléphone (`/leads/new`, `/leads/<id>`, `/leads/<id>/edit`)
- * ouvertes sur un grand écran, qui y renvoient.
+ * La page `/leads` ouverte sur la fiche d'un lead, ou sur la création (`new`) : panneau au
+ * bureau, bottom sheet au téléphone. Les anciennes adresses des écrans mobiles (`/leads/new`,
+ * `/leads/<id>`, `/leads/<id>/edit`) y renvoient (`next.config.ts`).
  */
 export const PARAMETRE_LEAD = "lead" as const;
 export const PANNEAU_NOUVEAU_LEAD = "new" as const;

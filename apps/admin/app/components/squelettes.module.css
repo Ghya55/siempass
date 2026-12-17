@@ -94,8 +94,16 @@
   animation: pulsation 1.4s ease-in-out infinite;
 }
 
-/* Panneau de droite en chargement (Leads, bloc 5) : un libellé et une saisie aux mesures de
-   `Field` (284:593). FIGMA-MANQUANT: aucun panneau en chargement dessiné. */
+/* Fiche en chargement (Leads : panneau du bureau, sheet du téléphone) : des libellés et des
+   saisies aux mesures de `Field` (284:593), 16 px entre deux, comme le corps du panneau.
+   FIGMA-MANQUANT: ni panneau ni sheet en chargement dessinés. */
+.champs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+}
+
 .champ {
   display: flex;
   flex-direction: column;

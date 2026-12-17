@@ -122,7 +122,14 @@ const attendre = (ms) => new Promise((fini) => setTimeout(fini, ms));
 createServer(async (requete, reponse) => {
   const url = new URL(requete.url ?? "/", `http://localhost:${PORT}`);
   const repondre = (statut, corps, type = "application/json") => {
-    reponse.writeHead(statut, { "content-type": type, "access-control-allow-origin": "*", "access-control-allow-headers": "*" });
+    /* `PATCH` et `DELETE` (« Save » d'une modification, « Delete ») passent un pré-vol CORS : la
+       méthode doit y être permise, sans quoi le navigateur refuse l'appel. */
+    reponse.writeHead(statut, {
+      "content-type": type,
+      "access-control-allow-origin": "*",
+      "access-control-allow-headers": "*",
+      "access-control-allow-methods": "GET, POST, PATCH, DELETE, OPTIONS",
+    });
     reponse.end(typeof corps === "string" ? corps : JSON.stringify(corps));
   };
 

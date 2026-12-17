@@ -31,5 +31,23 @@
     left: 0;
     max-width: none;
     height: var(--hauteur-visible, 100dvh);
+    transform-origin: top center;
+    transition-property: scale, border-radius;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  /* Une `BottomSheet` ouverte (521:3020, « behind · liste ») : l'écran recule, réduit à 92 %
+     depuis le haut, coins arrondis, et se devine au-dessus de la sheet. Il revient dès que la
+     sheet commence à redescendre. */
+  :global(html):has(dialog[data-bottom-sheet][open]:not([data-sortie])) .ecran {
+    border-radius: var(--radius-item);
+    scale: 0.92;
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .ecran {
+    transition: none;
   }
 }

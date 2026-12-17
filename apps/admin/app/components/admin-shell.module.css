@@ -101,6 +101,11 @@
     background: var(--surface-page);
   }
 
+  /* Derrière l'écran en retrait sous une `BottomSheet` ouverte : le fond de la coque (521:3020). */
+  .coquille:has([data-ecran-mobile]):has(dialog[data-bottom-sheet][open]) {
+    background: var(--shell-bg);
+  }
+
   .coquille:has([data-ecran-mobile]) > :not(.colonne),
   .coquille:has([data-ecran-mobile]) .colonne > :not(.contenu) {
     display: none;

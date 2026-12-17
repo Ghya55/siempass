@@ -6,7 +6,8 @@ import { CHEMIN_LEADS } from "@/app/lib/chemins";
 import { lireLaFicheDuLead } from "./actions";
 import type { FicheDuLead } from "./leads-serveur";
 
-/* Le panneau de droite du bureau (bloc 5). `version` change à chaque fiche relue : le panneau
+/* La fiche d'un lead : panneau de droite au bureau (bloc 5), bottom sheet au téléphone (blocs 3 et
+   4, `LeadSheet`). `version` change à chaque fiche relue : le panneau
    repart alors de la fiche enregistrée. */
 export type PanneauDesLeads =
   | { readonly etat: "ferme" }
@@ -46,7 +47,8 @@ const FERME: PanneauDesLeads = { etat: "ferme" };
  * fraîches, LEAD-20 : un lead devenu invisible ne s'ouvre pas). Fermer ne demande rien (LEAD-19),
  * mais ce qui a été envoyé pendant la saisie et jamais enregistré est retiré.
  *
- * `ouvertAuDepart` : un lead ou la création, quand une adresse du téléphone a renvoyé ici.
+ * `ouvertAuDepart` : un lead ou la création, demandé par l'adresse (`?lead=`, ou une ancienne
+ * adresse des écrans mobiles qui y renvoie).
  */
 export function usePanneauDesLeads(ouvertAuDepart: OuvertAuDepart): PanneauDesLeadsActions {
   const router = useRouter();
@@ -150,7 +152,7 @@ export function usePanneauDesLeads(ouvertAuDepart: OuvertAuDepart): PanneauDesLe
     abandon.current = abandonner;
   }, []);
 
-  /* Une adresse du téléphone a renvoyé ici (`?lead=`) : le panneau s'ouvre une fois (voir
+  /* L'adresse demandait une fiche (`?lead=`) : elle s'ouvre une fois (voir
      `panneauDeDepart`), puis l'adresse redevient celle de la page, pour qu'un rechargement ne le
      rouvre pas. */
   useEffect(() => {
