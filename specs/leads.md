@@ -136,7 +136,8 @@ Sur le terrain, l'admin note en moins de 30 secondes un lieu repéré, une perso
 **LEAD-28 — Conforme au Figma.** Mobile et desktop suivent la maquette d'Alex validée par Ghya et l'associé.
 
 ## Ouvert pour Ghya
-*Sans objet.*
+1. **Navigation mobile en bottom sheets (décidée le 17/12, Figma à valider).** Les écrans « mobile · sheet · … » de l'en-tête remplacent les écrans plein écran : sheet toujours en plein écran, fermeture par la croix seule, « Discard changes? » en création comme en édition, « New lead » sans clavier, « Save » au-dessus du clavier, « Edit » qui transforme la sheet de lecture. Les blocs 3 et 4, [LEAD-19](#lead-19) et [LEAD-30](#lead-30) décrivent encore l'ancienne navigation : à réécrire une fois le Figma validé, avant le code.
+2. **À trancher sur le Figma** : « Edit » en pied de sheet à la place du « Save » ; la croix en édition ramène à la liste ; « Delete » de la confirmation en `tone=danger` dans le Figma comme dans le code ; fond plus sombre derrière la sheet en mode sombre.
 
 Hors périmètre (cadre du 15/12) : import du Notion existant, branchement du Claude de Clinton sur la base, suivi commercial ([LEAD-7](#lead-7)), conversion en lieu ou en partenaire ([bloc 6](#blocs)), accès des collaborateurs ([LEAD-10](#lead-10)), suppression en masse, recherche, tri, filtre (pas de « Mine / Shared » : la mention sur chaque ligne suffit, validé par Ghya le 15/12). Tant qu'on y est, non fait : raccourci sur l'écran d'accueil du téléphone, mode hors ligne, légendes de photos.
 
