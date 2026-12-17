@@ -22,6 +22,17 @@ figma:
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=467-1216  # mobile · photo agrandie
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=467-1235  # mobile · Delete this lead? (LEAD-8)
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=503-3361  # mobile · modification « Edit lead »
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=522-3232  # mobile · sheet · liste, sheet fermée (sombre à côté, 522-4434)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=521-3020  # mobile · sheet · New lead · vide, sans clavier
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=522-3244  # mobile · sheet · New lead · clavier ouvert, Save au-dessus
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=522-3491  # mobile · sheet · New lead · avec photos
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=522-3636  # mobile · sheet · New lead · Discard changes? (LEAD-19)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=522-3847  # mobile · sheet · Lead · privée, vue par l’auteur (Edit lead à droite)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=522-3985  # mobile · sheet · Edit lead (même sheet transformée)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=522-4132  # mobile · sheet · Lead · partagée, vue par l’auteur (+ conversion Not in v1 ; sombre à côté, 522-4446)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=522-4289  # mobile · sheet · Lead · partagée, vue par un autre admin
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=521-2988  # BottomSheet : keyboard=closed|open, title, body, actions, hasFooter (partagé back-office)
+  - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=284-482  # Button : size=lg, tone=danger ajoutés
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=467-1586  # desktop · tableau (sombre à côté, 467-2124)
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=467-2151  # desktop · vide
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=467-2383  # desktop · erreur de chargement
@@ -32,7 +43,7 @@ figma:
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=463-714  # MobileHeader : kind=list|inner (LEAD-30)
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=461-622  # LeadTypePicker : selected=venue|person|other (LEAD-2)
   - https://www.figma.com/design/rmCEVKTs8zzTMOuSQFnXno/Siempass?node-id=503-3324  # LeadTitle : nom en tête de la fiche
-maj: 2026-12-15
+maj: 2026-12-17
 ---
 *Préfixe des identifiants : `LEAD-`. Cadre décidé par Ghya le 15/12 d'après le besoin de l'associé (Clinton), qui prend aujourd'hui ses notes de prospection dans Notion. Écarts nommés avec `projet.md` : l'admin y « gère les lieux, les offres, les ventes, les validations », pas la prospection ; et `apps/admin` n'y a qu'un écran mobile à part entière, le scanner. Leads en est un deuxième. Les deux écarts sont demandés par un admin et vont dans le sens de « sans Notion ». Touche [Venues](venues.md), [Partenaire](partenaire.md), [Collaborateurs](collaborateurs.md).*
 
@@ -125,7 +136,8 @@ Sur le terrain, l'admin note en moins de 30 secondes un lieu repéré, une perso
 **LEAD-28 — Conforme au Figma.** Mobile et desktop suivent la maquette d'Alex validée par Ghya et l'associé.
 
 ## Ouvert pour Ghya
-*Sans objet.*
+1. **Navigation mobile en bottom sheets (décidée le 17/12, Figma à valider).** Les écrans « mobile · sheet · … » de l'en-tête remplacent les écrans plein écran : sheet toujours en plein écran, fermeture par la croix seule, « Discard changes? » en création comme en édition, « New lead » sans clavier, « Save » au-dessus du clavier, « Edit » qui transforme la sheet de lecture. Les blocs 3 et 4, [LEAD-19](#lead-19) et [LEAD-30](#lead-30) décrivent encore l'ancienne navigation : à réécrire une fois le Figma validé, avant le code.
+2. **À trancher sur le Figma** : « Edit » en pied de sheet à la place du « Save » ; la croix en édition ramène à la liste ; « Delete » de la confirmation en `tone=danger` dans le Figma comme dans le code ; fond plus sombre derrière la sheet en mode sombre.
 
 Hors périmètre (cadre du 15/12) : import du Notion existant, branchement du Claude de Clinton sur la base, suivi commercial ([LEAD-7](#lead-7)), conversion en lieu ou en partenaire ([bloc 6](#blocs)), accès des collaborateurs ([LEAD-10](#lead-10)), suppression en masse, recherche, tri, filtre (pas de « Mine / Shared » : la mention sur chaque ligne suffit, validé par Ghya le 15/12). Tant qu'on y est, non fait : raccourci sur l'écran d'accueil du téléphone, mode hors ligne, légendes de photos.
 
