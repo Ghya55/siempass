@@ -2,7 +2,7 @@ import type { CSSProperties, FC } from "react";
 import { AdminListPage, AdminScreen } from "./admin-screen";
 import { Button } from "./button";
 import { DeuxMisesEnPage } from "./deux-mises-en-page";
-import { CHEMIN_LEADS, cheminDuLead } from "../lib/chemins";
+import { CHEMIN_LEADS } from "../lib/chemins";
 import { MobileHeader } from "./mobile-header";
 import { MobileScreen } from "./mobile-screen";
 import { PageHeader } from "./page-header";
@@ -82,29 +82,10 @@ export const EditorPageSkeleton: FC = () => {
   );
 };
 
-export type MobileScreenSkeletonProps =
-  | { kind: "list"; title: string }
-  | { kind: "inner"; title: string; backHref: string };
-
-/** Un écran mobile en chargement (Leads) : le vrai en-tête, puis des lignes grises. */
-export const MobileScreenSkeleton: FC<MobileScreenSkeletonProps> = (props) => {
+/* L'écran mobile de la liste Leads en chargement : le vrai en-tête, puis des lignes grises. */
+const MobileScreenSkeletonContent: FC<{ title: string }> = ({ title }) => {
   return (
-    <AdminScreen>
-      <MobileScreenSkeletonContent {...props} />
-    </AdminScreen>
-  );
-};
-
-const MobileScreenSkeletonContent: FC<MobileScreenSkeletonProps> = (props) => {
-  const header =
-    props.kind === "list" ? (
-      <MobileHeader kind="list" title={props.title} />
-    ) : (
-      <MobileHeader back={{ href: props.backHref, label: "Back" }} kind="inner" title={props.title} />
-    );
-
-  return (
-    <MobileScreen header={header} isBusy>
+    <MobileScreen header={<MobileHeader kind="list" title={title} />} isBusy>
       {Array.from({ length: 6 }, (_, ligne) => (
         <div aria-hidden="true" className={styles.ligneMobile} key={ligne}>
           <span className={styles.rond} />
@@ -121,7 +102,7 @@ export const LeadsPageSkeleton: FC = () => {
     <AdminScreen>
       <DeuxMisesEnPage
         bureau={<ListPageSkeletonContent title="Leads" />}
-        telephone={<MobileScreenSkeletonContent kind="list" title="Leads" />}
+        telephone={<MobileScreenSkeletonContent title="Leads" />}
       />
     </AdminScreen>
   );
@@ -143,31 +124,24 @@ export const SidePanelSkeleton: FC<SidePanelSkeletonProps> = ({ title, onClose }
       primaryAction={<Button disabled label="Save" tone="primary" type="submit" />}
       title={title}
     >
-      {Array.from({ length: 4 }, (_, champ) => (
-        <div aria-busy="true" className={styles.champ} key={champ}>
-          <span aria-hidden="true" className={styles.barre} style={{ width: "30%" }} />
-          <span aria-hidden="true" className={`${styles.barre} ${styles.saisie}`} />
-        </div>
-      ))}
+      <FieldsSkeleton />
     </SidePanel>
   );
 };
 
-/* L'écran Leads du téléphone qui se trouve à ce chemin, `null` hors de ces écrans (la page
-   `/leads` elle-même a son squelette à deux mises en page). Mêmes titres que les écrans (LEAD-30). */
-function squeletteDeLeads(chemin: string): MobileScreenSkeletonProps | null {
-  const [, racine, segment, sousPage] = chemin.split("/");
-  if (racine !== "leads" || segment === undefined || segment === "") {
-    return null;
-  }
-  if (segment === "new") {
-    return { kind: "inner", title: "New lead", backHref: CHEMIN_LEADS };
-  }
-
-  return sousPage === "edit"
-    ? { kind: "inner", title: "Edit lead", backHref: cheminDuLead(segment) }
-    : { kind: "inner", title: "Lead", backHref: CHEMIN_LEADS };
-}
+/** Des champs gris : le corps d'une fiche qui arrive (panneau du bureau, bottom sheet du téléphone). */
+export const FieldsSkeleton: FC = () => {
+  return (
+    <div aria-busy="true" className={styles.champs}>
+      {Array.from({ length: 4 }, (_, champ) => (
+        <div className={styles.champ} key={champ}>
+          <span aria-hidden="true" className={styles.barre} style={{ width: "30%" }} />
+          <span aria-hidden="true" className={`${styles.barre} ${styles.saisie}`} />
+        </div>
+      ))}
+    </div>
+  );
+};
 
 /* Les titres des pages de liste, par chemin : la coque s'en sert pour le squelette d'une page qui
    n'est pas encore arrivée. L'ordre et les libellés sont ceux de la barre latérale. */
@@ -186,10 +160,6 @@ const TITRES_DES_LISTES: Readonly<Record<string, string>> = {
 export const RouteSkeleton: FC<{ chemin: string }> = ({ chemin }) => {
   if (chemin === CHEMIN_LEADS) {
     return <LeadsPageSkeleton />;
-  }
-  const leads = squeletteDeLeads(chemin);
-  if (leads !== null) {
-    return <MobileScreenSkeleton {...leads} />;
   }
   const titre = TITRES_DES_LISTES[chemin];
 

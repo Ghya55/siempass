@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FC } from "react";
+import { useEffect, useId, useState, type FC } from "react";
 import { Lock, Trash, Users } from "lucide-react";
 import { Button } from "@/app/components/button";
 import { Dialog } from "@/app/components/dialog";
@@ -13,6 +13,7 @@ import { ChampsDuLead } from "./champs-du-lead";
 import { changerLaVisibilite, supprimerLeLead } from "./enregistrer-le-lead";
 import { AUTEUR_INCONNU } from "./lead";
 import type { FicheDuLead } from "./leads-serveur";
+import { useAbandonConfie } from "./use-abandon-confie";
 import { useActionDuLead } from "./use-action-du-lead";
 import { useFormulaireDuLead, VALEURS_D_UN_NOUVEAU_LEAD, valeursDuLead } from "./use-formulaire-du-lead";
 import type { AbandonDuPanneau } from "./use-panneau-des-leads";
@@ -219,22 +220,3 @@ export const LeadPanel: FC<LeadPanelProps> = ({
     </>
   );
 };
-
-/* Le panneau confie à la page la dernière version de son abandon (les photos envoyées changent),
-   et la reprend en disparaissant. La page l'appelle elle-même au bon moment : un effet de
-   démontage ne saurait pas si la saisie vient d'être enregistrée. */
-function useAbandonConfie(abandonner: AbandonDuPanneau, inscrireAbandon: (abandon: AbandonDuPanneau | null) => void): void {
-  const dernier = useRef(abandonner);
-
-  useEffect(() => {
-    dernier.current = abandonner;
-  }, [abandonner]);
-
-  useEffect(() => {
-    inscrireAbandon(() => dernier.current());
-
-    return () => {
-      inscrireAbandon(null);
-    };
-  }, [inscrireAbandon]);
-}

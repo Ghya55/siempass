@@ -13,37 +13,48 @@ import { PageHeader } from "@/app/components/page-header";
 import { SidePanel } from "@/app/components/side-panel";
 import { SidePanelSkeleton } from "@/app/components/squelettes";
 import { TableCard } from "@/app/components/table-card";
+import { useEstAuTelephone } from "@/app/components/use-est-au-telephone";
 import { formatJourCourtInstant } from "@/app/lib/dates";
 import { AUTEUR_INCONNU, LIBELLE_DU_TYPE, TEXTES } from "./lead";
 import { LeadPanel } from "./lead-panel";
+import { LeadSheet } from "./lead-sheet";
 import { LeadsListScreen } from "./leads-list-screen";
 import type { ListeDesLeads } from "./leads-serveur";
 import { usePanneauDesLeads, type OuvertAuDepart, type PanneauDesLeadsActions } from "./use-panneau-des-leads";
 
 export type LeadsScreenProps = {
   liste: ListeDesLeads;
-  /* Le panneau à ouvrir en arrivant (une adresse du téléphone a renvoyé ici), ou `null`. */
+  /* La fiche à ouvrir en arrivant (`?lead=`, ou une ancienne adresse du téléphone), ou `null`. */
   ouvertAuDepart: OuvertAuDepart;
 };
 
 /* Page « Leads » : une adresse, deux mises en page (specs/leads.md, détails techniques). Au
-   téléphone, la liste du bloc 2 ; au bureau, le tableau et le panneau du bloc 5 (467:1586 tableau,
-   467:2151 vide, 467:2383 erreur, 467:5363 panneau d'un lead, 467:5889 création). */
+   téléphone, la liste du bloc 2 et la fiche en bottom sheet (blocs 3 et 4, LEAD-30) ; au bureau,
+   le tableau et le panneau du bloc 5 (467:1586 tableau, 467:2151 vide, 467:2383 erreur, 467:5363
+   panneau d'un lead, 467:5889 création). Un seul état de fiche pour les deux (`usePanneauDesLeads`),
+   présenté selon la largeur : sa saisie ne doit exister qu'une fois, la largeur est donc lue dans
+   le navigateur, et ni le panneau ni la sheet ne sont rendus avant (rendu serveur, hydratation).
+   C'est aussi ce qui place l'entrée d'historique de la sheet après le nettoyage de `?lead=` à
+   l'arrivée (`usePanneauDesLeads`). */
 export const LeadsScreen: FC<LeadsScreenProps> = ({ liste, ouvertAuDepart }) => {
   const panneau = usePanneauDesLeads(ouvertAuDepart);
+  const telephone = useEstAuTelephone();
 
   return (
     <AdminScreen
       panneau={
-        <SurLeBureau>
-          <PanneauDuBureau panneau={panneau} />
-        </SurLeBureau>
+        telephone === false && (
+          <SurLeBureau>
+            <PanneauDuBureau panneau={panneau} />
+          </SurLeBureau>
+        )
       }
     >
       <DeuxMisesEnPage
         bureau={<TableauDesLeads liste={liste} panneau={panneau} />}
-        telephone={<LeadsListScreen liste={liste} />}
+        telephone={<LeadsListScreen liste={liste} panneau={panneau} />}
       />
+      {telephone === true && <LeadSheet panneau={panneau} />}
     </AdminScreen>
   );
 };
