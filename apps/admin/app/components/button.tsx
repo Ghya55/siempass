@@ -3,16 +3,11 @@
 import type { FC, MouseEventHandler, ReactNode } from "react";
 import styles from "./button.module.css";
 
-/* « danger » : la confirmation d'une action définitive (« Delete »).
-   FIGMA-MANQUANT: `Button` (284:482) n'a pas de variante tone=danger ; ton posé à la demande de
-   Ghya (16/12) avec les variables `status/danger` existantes, à dessiner dans le composant. */
+/* « danger » : la confirmation d'une action définitive (« Delete »). */
 export type ToneBouton = "primary" | "secondary" | "danger";
 
 /* « md » : 36 px, les actions d'une page. « sm » : 30 px, l'action d'une ligne de tableau.
-   « lg » : 48 px, l'action d'une barre mobile (`MobileActionBar`, 463:727).
-   FIGMA-MANQUANT: `Button` (284:482) n'a pas de variante size=lg. Ses mesures sont relevées sur
-   l'instance de `MobileActionBar`, la seule qui les dessine (« Button is 48 px high here, above
-   size=md ») : 48 px, marges du md, texte de 14 px. Attend Alex pour en faire une variante. */
+   « lg » : 48 px, l'action d'une barre ou d'une sheet mobile (`MobileActionBar`, `BottomSheet`). */
 export type TailleBouton = "lg" | "md" | "sm";
 
 export type ButtonProps = {
@@ -26,6 +21,9 @@ export type ButtonProps = {
   onClick?: MouseEventHandler<HTMLButtonElement>;
   disabled?: boolean;
   type?: "button" | "submit";
+  /* L'identifiant du formulaire qu'envoie un bouton de type submit posé hors de ce formulaire
+     (le « Save » du pied d'une `BottomSheet`). Attribut HTML, pas une propriété du Figma. */
+  form?: string;
   /* Le bouton mène à une adresse hors du back-office (« Open in Google Maps », LEAD-3) : rendu en
      lien, ouvert à côté. Même apparence ; `onClick`, `disabled` et `type` ne s'y appliquent pas. */
   href?: string;
@@ -54,6 +52,7 @@ export const Button: FC<ButtonProps> = ({
   onClick,
   disabled = false,
   type = "button",
+  form,
   href,
 }) => {
   const classes = [styles.button, CLASSE_TON[tone], CLASSE_TAILLE[size], icon === undefined ? "" : styles.avecIcone];
@@ -68,7 +67,7 @@ export const Button: FC<ButtonProps> = ({
   }
 
   return (
-    <button className={classes.join(" ")} disabled={disabled} onClick={onClick} type={type}>
+    <button className={classes.join(" ")} disabled={disabled} form={form} onClick={onClick} type={type}>
       {icon}
       {label}
     </button>

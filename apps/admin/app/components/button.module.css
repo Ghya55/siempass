@@ -21,8 +21,7 @@
   transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* size=lg : 48 px, relevé sur `MobileActionBar` (463:716). FIGMA-MANQUANT: pas de variante
-   size=lg dans `Button` (284:482) ; marges et texte sont ceux du md, seule la hauteur change. */
+/* size=lg (520:2947) : 48 px ; marges et texte du md. */
 .lg {
   height: 48px;
   padding: 0 18px;
@@ -137,8 +136,8 @@
   color: var(--text-muted);
 }
 
-/* tone=danger. FIGMA-MANQUANT: variante absente de `Button` (284:482) ; fond et texte des
-   variables `status/danger`, anneau de focus des autres tons. */
+/* tone=danger (520:3007) : fond `status/danger-bg`, texte et bordure `status/danger-text`, sans
+   ombre ; inversés au survol et à l'appui (520:3009, 520:3011). */
 .danger {
   border-color: var(--status-danger-text);
   background-color: var(--status-danger-bg);
