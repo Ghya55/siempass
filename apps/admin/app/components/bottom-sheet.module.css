@@ -1,0 +1,161 @@
+/* Figma `BottomSheet` (521:2988), posée dans les écrans 521:3020 et suivants : 12 px sous le haut
+   de l'écran (sous la barre d'état quand l'app est ouverte depuis l'écran d'accueil), jusqu'en bas
+   de la zone visible. Clavier ouvert (keyboard=open, 521:2989), elle est raccourcie de la hauteur
+   du clavier : `--hauteur-visible` et `--decalage-visible` viennent de `useZoneVisible`. */
+.bottomSheet {
+  --retrait-du-haut: calc(env(safe-area-inset-top) + var(--space-sm));
+
+  position: fixed;
+  top: calc(var(--decalage-visible, 0px) + var(--retrait-du-haut));
+  right: 0;
+  bottom: auto;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: calc(var(--hauteur-visible, 100dvh) - var(--retrait-du-haut));
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--radius-surface) var(--radius-surface) 0 0;
+  background: var(--surface-page);
+  box-shadow: 0 -8px 32px 0 var(--shadow-shell);
+  color: var(--text-primary);
+}
+
+/* Seulement ouverte : fermée, le navigateur la cache (`display: none`). */
+.bottomSheet[open] {
+  display: flex;
+  flex-direction: column;
+  animation: monter 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* `scrim` (522:3910) : le voile entre l'écran d'origine et la sheet, plus léger que celui des
+   boîtes de dialogue (`overlay/scrim`). */
+.bottomSheet::backdrop {
+  background: var(--overlay-scrim-sheet);
+}
+
+.bottomSheet[open]::backdrop {
+  animation: apparaitre 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* La sortie : la sheet redescend entièrement (elle rend l'écran d'origine), plus vite. */
+.bottomSheet[open][data-sortie] {
+  animation: descendre 200ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.bottomSheet[open][data-sortie]::backdrop {
+  animation: disparaitre 200ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes monter {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes descendre {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes apparaitre {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes disparaitre {
+  to {
+    opacity: 0;
+  }
+}
+
+/* La page derrière ne défile pas tant que la sheet est ouverte. */
+:global(html):has(.bottomSheet[open]) {
+  overflow: hidden;
+}
+
+/* `header` (521:2975) : 6 px au-dessus et au-dessous, 8 px sur les côtés, 4 px entre la croix, le
+   titre et l'espace de droite. */
+.header {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-2xs);
+  align-items: center;
+  width: 100%;
+  padding: 6px var(--space-xs);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+}
+
+.close,
+.trailingSpacer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+/* 521:2981. */
+.title {
+  flex: 1 0 0;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: normal;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* `body` (521:2983) : 16 px de marge, seule zone qui défile. */
+.body {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-md);
+}
+
+/* `footer` (521:2984) : 12 px au-dessus, 16 px sur les côtés ; en bas, la marge de sécurité de
+   l'écran (barre d'accueil de l'iPhone, 34 px dans le Figma), 12 px au moins. Clavier ouvert
+   (521:2996) : 12 px, la barre d'accueil est sous le clavier. */
+.footer {
+  flex-shrink: 0;
+  width: 100%;
+  padding: var(--space-sm) var(--space-md) max(var(--space-sm), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+}
+
+.bottomSheet[data-keyboard="open"] .footer {
+  padding-bottom: var(--space-sm);
+}
+
+/* `actions` (521:2985) : le bouton prend toute la largeur. */
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottomSheet[open],
+  .bottomSheet[open]::backdrop,
+  .bottomSheet[open][data-sortie],
+  .bottomSheet[open][data-sortie]::backdrop {
+    animation: none;
+  }
+}
