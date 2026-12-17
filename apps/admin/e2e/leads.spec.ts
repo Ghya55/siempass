@@ -1,9 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/* Leads (specs/leads.md) : au téléphone (PR 2/3), l'écran mobile à part entière sous le point de
-   rupture, sans la coque ; au bureau (PR 3/3), le tableau et son panneau. Les règles de la fiche
-   qui se voient sans base réelle (LEAD-6, LEAD-27) ; la saisie refusée à l'écran (LEAD-14,
-   LEAD-15). Faux Supabase : voir faux-supabase.mjs. */
+/* Leads (specs/leads.md) : au téléphone, la liste à part entière sous le point de rupture, sans la
+   coque, et la fiche en bottom sheet par-dessus (LEAD-30) ; au bureau, le tableau et son panneau.
+   Les règles de la fiche qui se voient sans base réelle (LEAD-6, LEAD-27) ; la saisie refusée à
+   l'écran (LEAD-14, LEAD-15) ; la sortie d'une saisie (LEAD-19). Faux Supabase : voir
+   faux-supabase.mjs. */
 
 const SUPABASE = "http://localhost:54399";
 const TELEPHONE = { width: 390, height: 844 };
@@ -110,7 +111,7 @@ test("au bureau, « New lead » ouvre le panneau de création, sans action en ha
   await expect(page.getByRole("complementary")).toHaveCount(0);
 });
 
-test("au bureau, une adresse du téléphone ouvre le panneau du même lead", async ({ page }) => {
+test("au bureau, une ancienne adresse du téléphone ouvre le panneau du même lead", async ({ page }) => {
   await page.setViewportSize(BUREAU);
   await ouvrirConnecte(page, `${LEAD_PRIVE}/edit`);
 
@@ -119,68 +120,159 @@ test("au bureau, une adresse du téléphone ouvre le panneau du même lead", asy
   await expect(page.getByRole("button", { name: /Mango Bar/ })).toHaveAttribute("aria-pressed", "true");
 });
 
-test("fiche de l'auteur : partage et suppression, jamais de conversion (LEAD-6, LEAD-27)", async ({ page }) => {
+test("au téléphone, une ancienne adresse ouvre la fiche en sheet : partage et suppression, jamais de conversion (LEAD-6, LEAD-27)", async ({
+  page,
+}) => {
   await page.setViewportSize(TELEPHONE);
   await ouvrirConnecte(page, LEAD_PRIVE);
 
-  await expect(page.getByRole("heading", { level: 2, name: "Mango Bar" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Open in Google Maps" })).toHaveAttribute("href", "https://maps.app.goo.gl/test");
-  await expect(page.getByRole("button", { name: "Share with team" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Delete" })).toBeVisible();
+  await expect(page).toHaveURL(/\/leads$/);
+  const feuille = page.getByRole("dialog", { name: "Lead" });
+  await expect(feuille.getByRole("heading", { level: 2, name: "Mango Bar" })).toBeVisible();
+  await expect(feuille.getByRole("link", { name: "Open in Google Maps" })).toHaveAttribute(
+    "href",
+    "https://maps.app.goo.gl/test",
+  );
+  await expect(feuille.getByRole("button", { name: "Share with team" })).toBeVisible();
+  await expect(feuille.getByRole("button", { name: "Edit" })).toBeVisible();
   await expect(page.getByText(/Convert to/)).toHaveCount(0);
 
-  await page.getByRole("button", { name: "Photo 2" }).click();
+  await feuille.getByRole("button", { name: "Photo 2" }).click();
   await expect(page.getByRole("dialog", { name: "Photo" })).toBeVisible();
   await expect(page.getByText("2 / 2")).toBeVisible();
-  await page.getByRole("button", { name: "Close" }).click();
+  await page.getByRole("dialog", { name: "Photo" }).getByRole("button", { name: "Close" }).click();
   await expect(page.getByRole("dialog", { name: "Photo" })).toBeHidden();
+  await expect(feuille).toBeVisible();
 
-  await page.getByRole("button", { name: "Delete" }).click();
+  await feuille.getByRole("button", { name: "Delete" }).click();
   await expect(page.getByRole("dialog", { name: "Delete this lead?" })).toBeVisible();
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(feuille).toBeVisible();
 });
 
-test("création : un nom, « Save », retour à la liste (LEAD-22)", async ({ page }) => {
+test("au téléphone, « Edit » transforme la sheet sur place, « Save » ramène à la lecture (bloc 4)", async ({ page }) => {
+  await page.setViewportSize(TELEPHONE);
+  await ouvrirConnecte(page, "/leads");
+  await page.getByRole("link", { name: /Riverside Jazz Café/ }).click();
+
+  const feuille = page.locator("dialog[data-bottom-sheet]");
+  await expect(feuille.getByRole("heading", { level: 2, name: "Lead", exact: true })).toBeVisible();
+  /* Le même élément tout du long : la sheet ne se ferme pas pour se rouvrir. */
+  await feuille.evaluate((element) => {
+    element.setAttribute("data-test-meme-feuille", "");
+  });
+
+  await feuille.getByRole("button", { name: "Edit" }).click();
+  await expect(feuille.getByRole("heading", { level: 2, name: "Edit lead" })).toBeVisible();
+  await expect(feuille.getByLabel("Name")).toHaveValue("Riverside Jazz Café");
+  await expect(feuille).toHaveAttribute("data-test-meme-feuille", "");
+
+  await feuille.getByRole("button", { name: "Save" }).click();
+  await expect(feuille.getByRole("heading", { level: 2, name: "Lead", exact: true })).toBeVisible();
+  await expect(feuille.getByRole("heading", { level: 2, name: "Riverside Jazz Café" })).toBeVisible();
+  await expect(feuille).toHaveAttribute("data-test-meme-feuille", "");
+
+  /* La croix, depuis l'édition aussi, ramène à la liste. */
+  await feuille.getByRole("button", { name: "Edit" }).click();
+  await feuille.getByRole("button", { name: "Close" }).click();
+  await expect(feuille).toBeHidden();
+  await expect(page.getByRole("heading", { level: 1, name: "Leads" })).toBeVisible();
+});
+
+test("au téléphone, création : un nom, « Save », retour à la liste (LEAD-22)", async ({ page }) => {
   await page.setViewportSize(TELEPHONE);
   await ouvrirConnecte(page, "/leads/new");
-  await page.getByLabel("Name").fill("Night market stand");
-  await page.getByRole("button", { name: "Save" }).click();
 
+  const feuille = page.getByRole("dialog", { name: "New lead" });
+  await feuille.getByLabel("Name").fill("Night market stand");
+  await feuille.getByRole("button", { name: "Save" }).click();
+
+  await expect(feuille).toBeHidden();
   await expect(page).toHaveURL(/\/leads$/);
   await expect(page.getByRole("heading", { level: 1, name: "Leads" })).toBeVisible();
 });
 
-test("lead partagé d'un autre : « Edit » seulement (LEAD-6)", async ({ page }) => {
+test("au téléphone, lead partagé d'un autre : « Edit » seulement (LEAD-6)", async ({ page }) => {
   await page.setViewportSize(TELEPHONE);
   await ouvrirConnecte(page, LEAD_PARTAGE_PAR_UN_AUTRE);
 
-  await expect(page.getByRole("button", { name: "Edit" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Delete" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Make private" })).toHaveCount(0);
+  const feuille = page.getByRole("dialog", { name: "Lead" });
+  await expect(feuille.getByRole("button", { name: "Edit" })).toBeVisible();
+  await expect(feuille.getByRole("button", { name: "Delete" })).toHaveCount(0);
+  await expect(feuille.getByRole("button", { name: "Make private" })).toHaveCount(0);
   await expect(page.getByText(/Convert to/)).toHaveCount(0);
 });
 
-test("création : le nom et le lien sont vérifiés à l'écran (LEAD-14, LEAD-15), le retour demande (LEAD-19)", async ({
+test("au téléphone, « New lead » : sans clavier, nom et lien vérifiés (LEAD-14, LEAD-15), la croix demande (LEAD-19)", async ({
   page,
 }) => {
   await page.setViewportSize(TELEPHONE);
   await ouvrirConnecte(page, "/leads");
   await page.getByRole("button", { name: "New lead" }).click();
 
-  await expect(page.getByRole("heading", { level: 1, name: "New lead" })).toBeVisible();
-  await expect(page.getByLabel("Name")).toBeFocused();
-  await expect(page.getByRole("radio", { name: "Venue" })).toBeChecked();
+  const feuille = page.getByRole("dialog", { name: "New lead" });
+  await expect(feuille.getByRole("heading", { level: 2, name: "New lead" })).toBeVisible();
+  /* Bloc 3 : ni curseur ni clavier dans « Name » à l'ouverture. */
+  await expect(feuille.getByLabel("Name")).not.toBeFocused();
+  await expect(feuille.getByRole("radio", { name: "Venue" })).toBeChecked();
 
-  await page.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByText("Add a name")).toBeVisible();
+  await feuille.getByRole("button", { name: "Save" }).click();
+  await expect(feuille.getByText("Add a name")).toBeVisible();
 
-  await page.getByLabel("Name").fill("Mango Bar");
-  await page.getByLabel("Google Maps link").fill("Mango Bar, Pub Street");
-  await page.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByText("Paste a link", { exact: true }).last()).toBeVisible();
-  await expect(page.getByLabel("Google Maps link")).toHaveAttribute("aria-invalid", "true");
+  await feuille.getByLabel("Name").fill("Mango Bar");
+  await feuille.getByLabel("Google Maps link").fill("Mango Bar, Pub Street");
+  await feuille.getByRole("button", { name: "Save" }).click();
+  await expect(feuille.getByText("Paste a link", { exact: true }).last()).toBeVisible();
+  await expect(feuille.getByLabel("Google Maps link")).toHaveAttribute("aria-invalid", "true");
 
-  await page.getByRole("link", { name: "Back" }).click();
+  await feuille.getByRole("button", { name: "Close" }).click();
   await expect(page.getByRole("dialog", { name: "Discard changes?" })).toBeVisible();
+  await page.getByRole("button", { name: "Keep editing" }).click();
+  await expect(feuille.getByLabel("Name")).toHaveValue("Mango Bar");
+
+  /* Échap vaut la croix. */
+  await feuille.getByLabel("Name").press("Escape");
+  await expect(page.getByRole("dialog", { name: "Discard changes?" })).toBeVisible();
+  await page.getByRole("button", { name: "Discard" }).click();
+  await expect(feuille).toBeHidden();
+  await expect(page.getByRole("heading", { level: 1, name: "Leads" })).toBeVisible();
+});
+
+test("au téléphone, le retour ferme la sheet sans quitter la page, et demande s'il y a une saisie (LEAD-19)", async ({
+  page,
+}) => {
+  await page.setViewportSize(TELEPHONE);
+  await ouvrirConnecte(page, "/leads");
+
+  /* Sans saisie : la sheet se ferme, la liste reste. */
+  await page.getByRole("link", { name: /Kandal Rooftop/ }).click();
+  const fiche = page.getByRole("dialog", { name: "Lead" });
+  await expect(fiche).toBeVisible();
+  await page.evaluate(() => {
+    window.history.back();
+  });
+  await expect(fiche).toBeHidden();
+  await expect(page).toHaveURL(/\/leads$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Leads" })).toBeVisible();
+
+  /* Avec une saisie : « Discard changes? », la sheet reste tant qu'on ne confirme pas. */
+  await page.getByRole("button", { name: "New lead" }).click();
+  const creation = page.getByRole("dialog", { name: "New lead" });
+  await creation.getByLabel("Name").fill("Lotus Lounge");
+  await page.evaluate(() => {
+    window.history.back();
+  });
+  await expect(page.getByRole("dialog", { name: "Discard changes?" })).toBeVisible();
+  await page.getByRole("button", { name: "Keep editing" }).click();
+  await expect(creation.getByLabel("Name")).toHaveValue("Lotus Lounge");
+
+  await page.evaluate(() => {
+    window.history.back();
+  });
+  await page.getByRole("button", { name: "Discard" }).click();
+  await expect(creation).toBeHidden();
+  await expect(page).toHaveURL(/\/leads$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Leads" })).toBeVisible();
 });
 
 test("la connexion tient sur un téléphone", async ({ page }) => {
